@@ -231,7 +231,8 @@ async function funktion(browser) {
   await warte(4200); // Zeitsperre (mindestens 4 Sekunden)
   await page.click('[data-senden]');
   await page.waitForSelector('.formular__status.ist-ok, .formular__status.ist-fehler', { timeout: 8000 });
-  pruefe('Formular: Erfolgsmeldung ohne Seitenwechsel', await page.isVisible('.formular__status.ist-ok'), await page.textContent('[data-status]'));
+  const okSichtbar = await page.waitForSelector('[data-hauptformular] .formular__status.ist-ok', { state: 'visible', timeout: 5000 }).then(() => true).catch(() => false);
+  pruefe('Formular: Erfolgsmeldung ohne Seitenwechsel', okSichtbar, await page.textContent('[data-hauptformular] [data-status]'));
   const m = mails();
   pruefe('Mail in Testausgabe: Empfänger, Betreff, Reply-To, Umlaute', m.includes('"an": "clearwebdesignstudio@gmail.com"') && m.includes('Neue Anfrage über die Website: Website (unbegrenzte Seiten), Google-Unternehmensprofil einrichten/pflegen') && m.includes('https://www.alte-seite-beispiel.de') && m.includes('"Reply-To": "test@example.org"') && m.includes('ß ä ö ü €'), m.slice(0, 300));
   await ctx.close();

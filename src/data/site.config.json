@@ -6,7 +6,7 @@
   "FIRMENNAME_OFFIZIELL": "Clearwebdesign Studio, Inhaber Andrej Matic (Rechtsform: Angabe folgt nach Gewerbeanmeldung)",
   "INHABER": "Andrej Matic",
   "INHABER_HINWEIS": "",
-  "DOMAIN": "[DOMAIN]",
+  "DOMAIN": "clearwebstudio.de",
   "MIT_WWW": false,
   "BASIS_PFAD": "/",
   "TELEFON_ANZEIGE": "0176 62524849",
@@ -14,7 +14,7 @@
   "TELEFON_LINK": "tel:+4917662524849",
   "WHATSAPP_LINK": "https://wa.me/4917662524849",
   "EMAIL": "clearwebdesignstudio@gmail.com",
-  "ABSENDER_EMAIL": "noreply@[DOMAIN]",
+  "ABSENDER_EMAIL": "noreply@clearwebstudio.de",
   "ANSCHRIFT_IMPRESSUM": {
     "strasse": "Goce Deceva 23",
     "plz": "(PLZ: Angabe folgt)",
