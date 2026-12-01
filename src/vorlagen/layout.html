@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,7 +13,7 @@
 <meta name="color-scheme" content="dark light">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
+<meta property="og:locale" content="{{locale}}">
 <meta property="og:site_name" content="{{cfg.FIRMENNAME}}">
 <meta property="og:title" content="{{ogtitel}}">
 <meta property="og:description" content="{{beschreibung}}">
@@ -36,6 +36,7 @@
 <script src="{{thema}}"></script>
 <script src="{{js}}" defer></script>
 <script type="application/ld+json">{{{schema}}}</script>
+<script type="application/json" id="cw-texte">{{{jstexte}}}</script>
 </head>
 <body class="{{bodyklasse}}" data-modus="{{modus}}" data-demo="{{demo}}" data-consent="{{cfg.CONSENT_AKTIV}}" data-consent-version="{{cfg.CONSENT_VERSION}}">
 <a class="skip" href="#inhalt">{{t.skip}}</a>

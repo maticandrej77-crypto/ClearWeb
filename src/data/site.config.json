@@ -214,7 +214,7 @@
       "code": "en",
       "name": "English",
       "pfad": "en/",
-      "aktiv": false
+      "aktiv": true
     }
   ],
   "SAME_AS": [],

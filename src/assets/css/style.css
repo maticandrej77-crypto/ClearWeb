@@ -170,6 +170,16 @@ mark.ph, .ph-mini { background: rgba(255, 196, 0, .16); color: #FFD54A; border: 
   .menue-knopf { display: none; }
 }
 
+/* ---------- Sprachschalter DE | EN ---------- */
+.sprache { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid rgba(201,211,230,.2); background: rgba(255,255,255,.04); font-size: .78rem; font-weight: 700; letter-spacing: .06em; flex: none; }
+.sprache a, .sprache__aktiv { display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; padding: 0 8px; border-radius: 999px; text-decoration: none; color: var(--text-dunkel); }
+.sprache a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.sprache__aktiv { background: var(--verlauf); color: #04101F; }
+.kopf__innen > .sprache { display: none; }
+@media (min-width: 560px) { .kopf__innen > .sprache { display: inline-flex; } }
+.hauptnav__sprache { display: none; }
+@media (max-width: 1099.98px) { .js .hauptnav__sprache { display: flex; justify-content: center; margin-top: 22px; } .js .hauptnav__sprache .sprache a, .js .hauptnav__sprache .sprache__aktiv { min-width: 64px; min-height: 48px; font-size: .95rem; } }
+
 /* ---------- Brotkrumen ---------- */
 .brotkrumen { position: relative; z-index: 2; }
 .brotkrumen ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 0; padding-top: 16px; padding-bottom: 0; margin: 0 auto; font-size: .875rem; color: var(--text-dunkel-2); }
@@ -1096,3 +1106,7 @@ html[data-theme="hell"] .maus-licht { display: none; }
 /* Grid-Spalten dürfen schrumpfen (verhindert horizontales Scrollen auf kleinen Handys) */
 .kontakt-layout > *, .start-anfrage__innen > *, .split > *, .layout-artikel > * { min-width: 0; }
 .wahl span { flex-wrap: wrap; white-space: normal; }
+
+/* Sprachschalter im Handy-Menü nicht wie Menüeinträge darstellen */
+.js .hauptnav .sprache a { display: inline-grid; width: auto; min-height: 48px; padding: 0 8px; border-bottom: 0; border-radius: 999px; font-family: var(--schrift-text); font-size: .95rem; font-weight: 700; color: var(--text-dunkel); }
+.js .hauptnav .sprache a::before, .js .hauptnav .sprache a::after { display: none; }

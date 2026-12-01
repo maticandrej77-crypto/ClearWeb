@@ -23,7 +23,7 @@ const W = (url, t) => warnungen.push(`${url}: ${t}`);
 const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 
 // Seiten, auf denen sichtbare Platzhalter erwartet werden (bis der Inhaber Angaben liefert)
-const PH_ERLAUBT = ['/impressum/', '/datenschutz/', '/agb/', '/widerruf/', '/preise/', '/webdesign-festpreis-ohne-abo/', '/ratgeber/was-kostet-eine-website/',
+const PH_ERLAUBT = ['/en/legal-notice/', '/en/privacy/', '/impressum/', '/datenschutz/', '/agb/', '/widerruf/', '/preise/', '/webdesign-festpreis-ohne-abo/', '/ratgeber/was-kostet-eine-website/',
   '/one-page-website-erstellen-lassen/', '/website-unbegrenzte-seiten/', '/website-erstellen-lassen/', '/'];
 const PREISE_OK = new Set(Object.values(cfg.PREISE).map((p) => String(p.ab)));
 
@@ -37,7 +37,7 @@ for (const s of bericht) {
   const main = (html.match(/<main[^>]*>([\s\S]*?)<\/main>/) || [, ''])[1];
 
   // Grundgerüst
-  if (!/^<!doctype html>\s*<html lang="de">/i.test(html)) F(s.url, 'doctype/lang="de" fehlt');
+  if (!/^<!doctype html>\s*<html lang="(de|en)">/i.test(html) || (s.url.startsWith('/en/') !== /<html lang="en">/.test(html))) F(s.url, 'doctype/lang fehlt oder falsch');
   if (!/<meta charset="utf-8">/.test(html)) F(s.url, 'charset fehlt');
   if (/Ã¤|Ã¶|Ã¼|ÃŸ|â‚¬/.test(html)) F(s.url, 'Kodierungsfehler (kaputte Umlaute)');
   const h1 = (main.match(/<h1[\s>]/g) || []).length + (html.replace(main, '').match(/<h1[\s>]/g) || []).length;
@@ -86,7 +86,7 @@ for (const s of bericht) {
       page.mainEntity.forEach((q, i) => { if (antworten[i] !== undefined && q.acceptedAnswer.text !== antworten[i]) F(s.url, `FAQ-Antwort ${i + 1} weicht vom sichtbaren Text ab`); });
     } else if (sichtbar.length) F(s.url, 'sichtbare FAQ ohne FAQPage-Schema');
     const bc = (j['@graph'] || []).find((n) => n['@type'] === 'BreadcrumbList');
-    if (s.url !== '/' && !s.url.endsWith('.html') && !bc) F(s.url, 'BreadcrumbList fehlt');
+    if (s.url !== '/' && s.url !== '/en/' && !s.url.endsWith('.html') && !bc) F(s.url, 'BreadcrumbList fehlt');
     const svc = (j['@graph'] || []).find((n) => n['@type'] === 'Service');
     if (svc && svc.offers && !cfg.PREISE_BESTAETIGT) F(s.url, 'Offer-Schema obwohl Preise nicht bestätigt');
   }

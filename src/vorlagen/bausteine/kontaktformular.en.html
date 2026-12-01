@@ -1,0 +1,99 @@
+<form class="formular" action="/kontakt-senden.php" method="post" accept-charset="UTF-8" novalidate data-formular data-hauptformular>
+  <p class="form-demo" hidden data-demo-hinweis>{{@icon info}} <span>{{t.form.demo}}</span></p>
+  <div class="formular__kopf">
+    <span class="formular__kopf-ic">{{@icon bolt}}</span>
+    <span><strong>Your free draft in 1 minute</strong><small>Draft within 1–2 days · you only pay once you are happy</small></span>
+  </div>
+
+  <details class="auswahl" data-auswahl>
+    <summary class="auswahl__kopf">
+      <span class="auswahl__titel">What can I build for you?<small data-auswahl-info>Tap to choose – multiple selection possible</small></span>
+      <span class="auswahl__zahl" data-auswahl-zahl hidden>0</span>
+      <span class="auswahl__pfeil" aria-hidden="true"></span>
+    </summary>
+    <div class="auswahl__panel">
+      <fieldset class="auswahl__gruppe">
+        <legend>{{@icon device}} Websites</legend>
+        <div class="wahl-chips">
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="onepage"><span>One-page website <em>from {{@preis onepage}}</em></span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="website"><span>Website, unlimited pages <em>from {{@preis website}}</em></span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="ki"><span>Website + AI systems <em>from {{@preis ki}}</em></span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="landingpage"><span>Landingpage</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="relaunch"><span>Replace my old website</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="auswahl__gruppe">
+        <legend>{{@icon spark}} AI &amp; systems</legend>
+        <div class="wahl-chips">
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="chatbot"><span>AI chatbot</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="ki-system"><span>AI automation</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="portal"><span>Admin / login area</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="rechner"><span>Calculator / booking system</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="shop"><span>Online-Shop</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="auswahl__gruppe">
+        <legend>{{@icon search}} Visibility &amp; advertising</legend>
+        <div class="wahl-chips">
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="seo"><span>Top SEO / Google</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="google-profil"><span>Google Business Profile setup &amp; care</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="meta-ads"><span>Meta Ads</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="google-ads"><span>Google Ads</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="auswahl__gruppe">
+        <legend>{{@icon chat}} Other</legend>
+        <div class="wahl-chips">
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="check"><span>Free website check</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="frage"><span>Just a question first</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </details>
+
+  <div class="formular__raster">
+    <div class="feld feld--ic feld--ic-name">
+      <label for="f-name">{{t.form.name}} <span class="pflicht" aria-hidden="true">*</span></label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="f-name-fehler">
+      <p class="feld__fehler" id="f-name-fehler">Please enter your name.</p>
+    </div>
+    <div class="feld feld--ic feld--ic-mail">
+      <label for="f-email">{{t.form.email}} <span class="pflicht" aria-hidden="true">*</span></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" aria-describedby="f-email-fehler">
+      <p class="feld__fehler" id="f-email-fehler">Please enter a valid email address.</p>
+    </div>
+    <div class="feld feld--ic feld--ic-tel">
+      <label for="f-telefon">{{t.form.telefon}}</label>
+      <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+    </div>
+    <div class="feld feld--ic feld--ic-web">
+      <label for="f-website-url">Your current website (optional)</label>
+      <input id="f-website-url" name="website_url" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="www.your-company.com" aria-describedby="f-website-url-fehler">
+      <p class="feld__fehler" id="f-website-url-fehler">Please check the address, e.g. www.your-company.com</p>
+    </div>
+    <div class="feld feld--breit feld--ic feld--ic-branche">
+      <label for="f-branche">{{t.form.branche}}</label>
+      <input id="f-branche" name="branche" type="text" maxlength="100" autocomplete="organization-title" placeholder="e.g. painter, restaurant, online shop">
+    </div>
+    <div class="feld feld--breit">
+      <label for="f-nachricht">{{t.form.nachricht}} <span class="pflicht" aria-hidden="true">*</span></label>
+      <textarea id="f-nachricht" name="nachricht" rows="5" required minlength="10" maxlength="5000" placeholder="For example: I run a painting business and need a website with online appointment requests." aria-describedby="f-nachricht-fehler"></textarea>
+      <p class="feld__fehler" id="f-nachricht-fehler">Please briefly describe what it is about (at least 10 characters).</p>
+    </div>
+    <div class="feld feld--hp" aria-hidden="true">
+      <label for="f-website">Please leave this field empty</label>
+      <input id="f-website" name="firmen_webadresse" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <input type="hidden" name="token" value="" data-token>
+    <input type="hidden" name="quelle" value="Kontaktformular (EN)">
+    <input type="hidden" name="sprache" value="en">
+    <div class="feld feld--breit feld--check">
+      <input id="f-datenschutz" name="datenschutz" type="checkbox" value="ja" required aria-describedby="f-datenschutz-fehler">
+      <label for="f-datenschutz">{{{t.form.datenschutz}}} <span class="pflicht" aria-hidden="true">*</span></label>
+      <p class="feld__fehler" id="f-datenschutz-fehler">Please confirm the privacy notice.</p>
+    </div>
+  </div>
+  <p class="formular__pflicht"><span aria-hidden="true">*</span> {{t.form.pflicht}}</p>
+  <button class="btn btn--primary btn--gross btn--glanz magnet" type="submit" data-senden>{{@icon arrow}} <span>Request free draft</span></button>
+  <div class="formular__status" role="status" aria-live="polite" tabindex="-1" data-status></div>
+</form>

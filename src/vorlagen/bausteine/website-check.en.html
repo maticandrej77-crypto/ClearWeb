@@ -1,0 +1,52 @@
+<div class="check-box" data-shared>
+  <div class="check-box__scan reveal" aria-hidden="true">
+    <div class="check-box__fenster">
+      <div class="check-box__leiste"><i></i><i></i><i></i></div>
+      <div class="check-box__inhalt"><span></span><span></span><span class="kurz"></span><span></span><span class="kurz"></span></div>
+      <i class="check-box__strahl"></i>
+    </div>
+    <ul class="check-box__ergebnis">
+      <li><b style="--w:.92"></b>Mobile view</li>
+      <li><b style="--w:.64"></b>Loading speed</li>
+      <li><b style="--w:.48"></b>Google optimisation</li>
+      <li><b style="--w:.75"></b>Trust &amp; contact</li>
+    </ul>
+  </div>
+  <form class="formular formular--check" action="/kontakt-senden.php" method="post" accept-charset="UTF-8" novalidate data-formular>
+    <p class="form-demo" hidden data-demo-hinweis>{{@icon info}} <span>{{t.form.demo}}</span></p>
+    <div class="feld feld--breit feld--ic feld--ic-web feld--gross">
+      <label for="c-website-url">Your website address <span class="pflicht" aria-hidden="true">*</span></label>
+      <input id="c-website-url" name="website_url" type="text" inputmode="url" autocomplete="url" required maxlength="200" placeholder="www.your-company.com" aria-describedby="c-website-url-fehler">
+      <p class="feld__fehler" id="c-website-url-fehler">Please enter your website address, e.g. www.your-company.com</p>
+    </div>
+    <div class="formular__raster">
+      <div class="feld feld--ic feld--ic-name">
+        <label for="c-name">Name <span class="pflicht" aria-hidden="true">*</span></label>
+        <input id="c-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="c-name-fehler">
+        <p class="feld__fehler" id="c-name-fehler">Please enter your name.</p>
+      </div>
+      <div class="feld feld--ic feld--ic-mail">
+        <label for="c-email">Email <span class="pflicht" aria-hidden="true">*</span></label>
+        <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" aria-describedby="c-email-fehler">
+        <p class="feld__fehler" id="c-email-fehler">Please enter a valid email address.</p>
+      </div>
+      <div class="feld feld--breit feld--ic feld--ic-tel">
+        <label for="c-telefon">Phone (optional)</label>
+        <input id="c-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+      </div>
+      <div class="feld feld--hp" aria-hidden="true"><label for="c-hp">Please leave empty</label><input id="c-hp" name="firmen_webadresse" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="token" value="" data-token>
+      <input type="hidden" name="leistungen[]" value="check">
+      <input type="hidden" name="kurzform" value="1">
+      <input type="hidden" name="quelle" value="Website-Check (EN)">
+      <input type="hidden" name="sprache" value="en">
+      <div class="feld feld--breit feld--check">
+        <input id="c-datenschutz" name="datenschutz" type="checkbox" value="ja" required aria-describedby="c-datenschutz-fehler">
+        <label for="c-datenschutz">{{{t.form.datenschutz}}} <span class="pflicht" aria-hidden="true">*</span></label>
+        <p class="feld__fehler" id="c-datenschutz-fehler">Please confirm the privacy notice.</p>
+      </div>
+    </div>
+    <button class="btn btn--primary btn--gross btn--glanz magnet" type="submit" data-senden>{{@icon search}} <span>Get my website checked for free</span></button>
+    <div class="formular__status" role="status" aria-live="polite" tabindex="-1" data-status></div>
+  </form>
+</div><!--/shared-->

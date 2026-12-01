@@ -1,0 +1,30 @@
+<div class="chatdemo" data-chatdemo>
+  <div class="chatdemo__geraet">
+    <div class="chatdemo__kopf">
+      <span class="chatdemo__avatar" aria-hidden="true"><span class="chatdemo__ring"></span>{{@icon spark}}</span>
+      <span class="chatdemo__wer"><strong>Sample Electrics Assistant</strong><small><i class="chatdemo__puls"></i> online · replies instantly</small></span>
+      <span class="chatdemo__badge">Demo</span>
+    </div>
+    <div class="chatdemo__verlauf" data-chat-verlauf aria-live="polite">
+      <div class="msg msg--bot"><p>Hi! I am the digital assistant of <strong>Sample Electrics</strong> (a made-up example business). How can I help?</p><time>now</time></div>
+    </div>
+    <div class="chatdemo__fragen" data-chat-fragen>
+      <dl class="chatdemo__liste">
+        <div class="chatdemo__paar"><dt><button type="button" class="chip" data-frage="termin">{{@icon calendar}} Book appointment</button></dt>
+          <dd>Sure! Here are the next free slots for a site visit:<span class="cd-slots"><button type="button" class="cd-slot" data-folge="slot">Tue · 09:00</button><button type="button" class="cd-slot" data-folge="slot">Wed · 14:30</button><button type="button" class="cd-slot" data-folge="slot">Fri · 08:00</button></span></dd></div>
+        <div class="chatdemo__paar"><dt><button type="button" class="chip" data-frage="preis">{{@icon euro}} How much is a wallbox?</button></dt>
+          <dd>That depends on your house. As a rough guide (example values):<span class="cd-karte"><span class="cd-karte__zeile"><b>Wallbox incl. installation</b><em>from €1,290</em></span><span class="cd-balken"><i style="--w:.55"></i></span><span class="cd-karte__zeile"><b>With new cable</b><em>from €1,790</em></span><span class="cd-balken"><i style="--w:.8"></i></span><small>The team gives you the exact fixed price after seeing a photo of your meter cabinet.</small></span></dd></div>
+        <div class="chatdemo__paar"><dt><button type="button" class="chip" data-frage="notdienst">{{@icon alert}} Emergency: power out!</button></dt>
+          <dd><span class="cd-warnung">{{@icon alert}} <span><strong>Safety first:</strong> If you smell burning or see sparks, switch off the fuse and call 112 in an emergency.</span></span>For faults you can reach the emergency service (example) around the clock:<span class="cd-aktionen"><span class="cd-aktion">{{@icon phone}} Call emergency service</span></span></dd></div>
+        <div class="chatdemo__paar"><dt><button type="button" class="chip" data-frage="rueckruf">{{@icon phone}} Request call back</button></dt>
+          <dd>No problem. I have noted your request and passed it to the team – you will get a call back today.<span class="cd-bestaetigt">{{@icon check}} Call back requested · ticket #2481</span></dd></div>
+        <div class="chatdemo__paar chatdemo__paar--folge"><dt>Slot chosen</dt>
+          <dd data-antwort="slot"><span class="cd-bestaetigt">{{@icon check}} Slot reserved</span>Perfect, the appointment is reserved for you. You will receive a confirmation by email shortly.</dd></div>
+      </dl>
+    </div>
+    <div class="chatdemo__eingabe" aria-hidden="true">
+      <span>Write a message …</span><span class="chatdemo__senden">{{@icon arrow}}</span>
+    </div>
+  </div>
+  <p class="chatdemo__hinweis">{{@icon lock}} <span><strong>Sample demo:</strong> this is how a chatbot on your website can reply. The demo runs only in your browser, uses no AI service and transmits no data. Business and prices are made up.</span></p>
+</div>

@@ -1,0 +1,49 @@
+<!--META
+{
+  "url": "/en/contact/",
+  "de": "/kontakt/",
+  "titel": "Contact: request your free website draft | Clearwebdesign",
+  "beschreibung": "Request a website, web app or AI chatbot: via WhatsApp, phone +49 176 62524849, email or form. Free draft within 1–2 days, no obligation.",
+  "crumb": "Contact",
+  "linktext": "Contact",
+  "keyword": "contact web designer",
+  "neben": ["request website quote", "free website draft"],
+  "seitentyp": "ContactPage",
+  "aenderung": "2026-12-01"
+}
+-->
+<header class="seitenkopf">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1 class="text-reveal">Write to me – I reply personally</h1>
+    <p class="lead">Whether a concrete project or a first question: choose whatever is most convenient. No obligation, no sales pressure – in English or German.</p>
+  </div>
+</header>
+
+<section class="band band--light" id="formular" aria-labelledby="k-form">
+  <div class="wrap kontakt-layout">
+    <div>
+      <h2 id="k-form">Send an enquiry</h2>
+      <p>Fill in what you can already answer. We will clarify the rest together.</p>
+      {{@kontaktformular}}
+    </div>
+    <aside aria-labelledby="k-wege">
+      <h2 id="k-wege">Reach me directly</h2>
+      <div class="kontaktwege">
+        <a class="kontaktweg kontaktweg--wa" href="{{cfg.WHATSAPP_LINK}}" rel="noopener"><span class="card__icon">{{@icon whatsapp}}</span><span><strong>WhatsApp</strong><span>Fastest – just write</span></span></a>
+        <a class="kontaktweg" href="{{cfg.TELEFON_LINK}}"><span class="card__icon">{{@icon phone}}</span><span><strong>{{cfg.TELEFON_INTERNATIONAL}}</strong><span>Call</span></span></a>
+        <a class="kontaktweg" href="mailto:{{cfg.EMAIL}}"><span class="card__icon">{{@icon mail}}</span><span><strong>Email</strong><span>{{cfg.EMAIL}}</span></span></a>
+      </div>
+      <p class="note" style="margin-top:1.4rem">{{@icon lock}} <span>I only use your details to answer your enquiry. Details in the <a href="/en/privacy/">privacy policy</a>. When you click WhatsApp, WhatsApp's privacy terms apply.</span></p>
+    </aside>
+  </div>
+</section>
+
+{{#if cfg.SHOW_REVIEWS}}
+<section class="band band--dark" aria-labelledby="k-stimmen">
+  <div class="wrap">
+    <div class="abschnitt-kopf"><p class="eyebrow">What my clients say</p><h2 id="k-stimmen">Real messages after go-live</h2></div>
+    {{@galerie band}}
+  </div>
+</section>
+{{/if}}

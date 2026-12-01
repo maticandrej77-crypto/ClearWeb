@@ -55,16 +55,14 @@ Interne Links immer mit Schrägstrich am Anfang schreiben (z. B. `/preise/`) –
 Siehe README.md, Abschnitt 4. Kurz: alle Platzhalter ersetzen, Schalter in `site.config.json` auf `true`, `node build.js`.
 Der Build gibt die Seite nur frei, wenn wirklich alles erfüllt ist; sonst zeigt er eine Liste.
 
-## Eine weitere Sprache ergänzen (z. B. Englisch)
+## Englische Version (aktiv)
 
-Vorbereitet ist:
-- Alle festen Oberflächentexte stehen in `src/lang/de.json`.
-- `SPRACHEN` in `site.config.json` enthält bereits `en` mit Pfad `en/` (inaktiv).
-- Sobald mehr als eine Sprache aktiv ist, setzt der Build automatisch `hreflang`-Verweise (inkl. `x-default`).
-- Ein unaufdringlicher Hinweis „This page is also available in English“ erscheint nur, wenn eine englische Version existiert und der
-  Browser Englisch bevorzugt. **Keine** automatische Weiterleitung nach IP oder Browsersprache.
+- Englische Seiten liegen in `src/seiten-en/` (Startseite, Services, Pricing, Web applications, AI chatbot, About, FAQ, Contact, Legal notice, Privacy).
+- Im META-Block steht bei jeder englischen Seite `"de": "/deutsche-url/"`. Daraus entstehen automatisch der Sprachschalter DE | EN und die `hreflang`-Verweise.
+- Feste englische Texte und die englischen Fassungen der Konfigurationswerte (Pakete, Versprechen, Hinweise) stehen in `src/lang/en.json` (Abschnitt `cfg`).
+- Englische Bausteine: `src/vorlagen/bausteine/*.en.html`, Kopf/Fuß: `src/vorlagen/kopf.en.html`, `fuss.en.html`.
+- Preise und Kontaktdaten kommen weiter aus `site.config.json` und sind damit in beiden Sprachen identisch.
+- Branchenseiten und Ratgeber gibt es nur auf Deutsch; dort führt der Schalter zur englischen Startseite.
+- Neue englische Seite: Datei in `src/seiten-en/` anlegen (eine bestehende kopieren), `url` mit `/en/…` und `de` setzen.
+- Vor dem Livegang auch in `en.json` die Werte mit „to be added“ ersetzen – die Go-live-Prüfung kontrolliert das.
 
-Noch zu tun, wenn Englisch kommen soll (ehrlich: das ist ein eigener Arbeitsschritt):
-1. `src/lang/de.json` nach `src/lang/en.json` kopieren und übersetzen.
-2. Englische Seiteninhalte anlegen (z. B. `src/seiten-en/`) – übersetzt, nicht maschinell eingefügt.
-3. `build.js` um die Schleife über die Sprachen erweitern (Ausgabe nach `dist/en/…`) und `SPRACHEN.en.aktiv` auf `true` setzen.

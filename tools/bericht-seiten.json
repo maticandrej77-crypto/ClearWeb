@@ -441,6 +441,147 @@
     "datei": "src/seiten/widerruf.html"
   },
   {
+    "url": "/en/about/",
+    "titel": "About: Andrej Matic & Clearwebdesign Studio",
+    "beschreibung": "Andrej Matic has been coding websites and AI systems for years: 50+ projects, 100% happy clients, many referrals. Personal and reachable 24/7.",
+    "keyword": "Clearwebdesign Studio about",
+    "neben": [
+      "Andrej Matic web developer",
+      "freelance web designer"
+    ],
+    "index": true,
+    "datei": "src/seiten-en/about.html"
+  },
+  {
+    "url": "/en/ai-chatbot/",
+    "titel": "AI Chatbot for Your Website from €699 | Clearwebdesign",
+    "beschreibung": "AI chatbot for your website: answers questions, books appointments and takes enquiries around the clock. Honest about limits and privacy. From €699.",
+    "keyword": "AI chatbot for website",
+    "neben": [
+      "chatbot for business",
+      "AI automation small business",
+      "website chatbot development"
+    ],
+    "index": true,
+    "datei": "src/seiten-en/ai-chatbot.html"
+  },
+  {
+    "url": "/en/contact/error/",
+    "titel": "Enquiry could not be sent | Clearwebdesign Studio",
+    "beschreibung": "Your enquiry could not be sent. Please reach me via WhatsApp, phone or email.",
+    "keyword": "",
+    "neben": [],
+    "index": false,
+    "datei": "src/seiten-en/contact-error.html"
+  },
+  {
+    "url": "/en/contact/thank-you/",
+    "titel": "Thank you for your enquiry | Clearwebdesign Studio",
+    "beschreibung": "Your enquiry has arrived. I will get back to you personally as soon as possible.",
+    "keyword": "",
+    "neben": [],
+    "index": false,
+    "datei": "src/seiten-en/contact-thank-you.html"
+  },
+  {
+    "url": "/en/contact/",
+    "titel": "Contact: request your free website draft | Clearwebdesign",
+    "beschreibung": "Request a website, web app or AI chatbot: via WhatsApp, phone +49 176 62524849, email or form. Free draft within 1–2 days, no obligation.",
+    "keyword": "contact web designer",
+    "neben": [
+      "request website quote",
+      "free website draft"
+    ],
+    "index": true,
+    "datei": "src/seiten-en/contact.html"
+  },
+  {
+    "url": "/en/faq/",
+    "titel": "FAQ: Websites, Pricing & AI | Clearwebdesign Studio",
+    "beschreibung": "Frequently asked questions: what does a website cost, when do I pay, how fast is the free draft, what is possible with AI? Short answers.",
+    "keyword": "website design questions",
+    "neben": [
+      "web design FAQ",
+      "website cost questions"
+    ],
+    "index": true,
+    "datei": "src/seiten-en/faq.html"
+  },
+  {
+    "url": "/en/",
+    "titel": "Website from €299, personally built | Clearwebdesign Studio",
+    "beschreibung": "Websites & AI systems for businesses: from €299, hand-coded. Free draft within 1–2 days, you only pay once you are happy. Reachable 24/7.",
+    "keyword": "website design from 299 euros",
+    "neben": [
+      "web designer Germany",
+      "custom website no subscription",
+      "AI chatbot for website",
+      "free website draft"
+    ],
+    "index": true,
+    "datei": "src/seiten-en/index.html"
+  },
+  {
+    "url": "/en/legal-notice/",
+    "titel": "Legal notice | Clearwebdesign Studio",
+    "beschreibung": "Legal notice (Impressum) of Clearwebdesign Studio: provider identification, contact and information according to § 5 DDG.",
+    "keyword": "",
+    "neben": [],
+    "index": true,
+    "datei": "src/seiten-en/legal-notice.html"
+  },
+  {
+    "url": "/en/pricing/",
+    "titel": "Website Pricing: from €299, €499, €699 | Clearwebdesign",
+    "beschreibung": "Three website packages compared: one-page from €299, unlimited pages from €499, with AI from €699. Pay once, no subscription, pay only when happy.",
+    "keyword": "website pricing",
+    "neben": [
+      "website cost",
+      "website package price",
+      "website no subscription",
+      "affordable web design"
+    ],
+    "index": true,
+    "datei": "src/seiten-en/pricing.html"
+  },
+  {
+    "url": "/en/privacy/",
+    "titel": "Privacy policy | Clearwebdesign Studio",
+    "beschreibung": "Privacy policy of Clearwebdesign Studio: which data is processed when you visit the website or send an enquiry, and what rights you have.",
+    "keyword": "",
+    "neben": [],
+    "index": true,
+    "datei": "src/seiten-en/privacy.html"
+  },
+  {
+    "url": "/en/services/",
+    "titel": "Web Design, Web Apps & AI Services | Clearwebdesign",
+    "beschreibung": "All services at a glance: websites, landing pages, online shops, web applications, AI chatbots, SEO and advertising. Hand-coded, free draft in 1–2 days.",
+    "keyword": "web design services",
+    "neben": [
+      "website development",
+      "custom web application",
+      "AI chatbot development",
+      "SEO for small business"
+    ],
+    "index": true,
+    "datei": "src/seiten-en/services.html"
+  },
+  {
+    "url": "/en/web-applications/",
+    "titel": "Custom Web Application Development | Clearwebdesign",
+    "beschreibung": "Admin area, customer portal, login, price calculator, booking system or online shop – hand-coded, no builder limits. Free draft within 1–2 days.",
+    "keyword": "custom web application development",
+    "neben": [
+      "admin dashboard development",
+      "customer portal",
+      "booking system for website",
+      "price calculator website"
+    ],
+    "index": true,
+    "datei": "src/seiten-en/web-applications.html"
+  },
+  {
     "url": "/ratgeber/was-kostet-eine-website/",
     "titel": "Was kostet eine Website? Preise & was zählt | Clearwebdesign",
     "beschreibung": "Was kostet eine Website wirklich? Preismodelle, laufende Kosten, versteckte Posten und woran Sie ein faires Angebot erkennen. Mit unseren eigenen Preisen.",

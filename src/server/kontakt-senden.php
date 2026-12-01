@@ -34,7 +34,10 @@ function antwort(bool $ok, string $meldung = '', int $code = 200): never {
         exit;
     }
     // Ohne JavaScript: Weiterleitung auf Bestätigungs- bzw. Fehlerseite (relativ, funktioniert auch im Unterordner)
-    $ziel = $ok ? 'kontakt/danke/' : ($code === 422 ? 'kontakt/?fehler=felder#formular' : 'kontakt/fehler/');
+    $en = ($_POST['sprache'] ?? '') === 'en';
+    $ziel = $en
+        ? ($ok ? 'en/contact/thank-you/' : ($code === 422 ? 'en/contact/?fehler=felder#formular' : 'en/contact/error/'))
+        : ($ok ? 'kontakt/danke/' : ($code === 422 ? 'kontakt/?fehler=felder#formular' : 'kontakt/fehler/'));
     header('Location: ' . $ziel, true, 303);
     exit;
 }

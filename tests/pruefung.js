@@ -84,6 +84,39 @@ async function funktion(browser) {
   pruefe('Seitenübergang führt zur Zielseite', kp.url().endsWith('/preise/'));
   await kc.close();
 
+  // Englische Version
+  const ec = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 } });
+  const ep = await ec.newPage();
+  await ep.goto(LIVE + '/preise/', { waitUntil: 'networkidle' });
+  pruefe('Sprachschalter DE | EN in der Kopfzeile', await ep.isVisible('.kopf__innen > .sprache a[hreflang="en"]'));
+  await ep.click('.kopf__innen > .sprache a[hreflang="en"]');
+  await ep.waitForURL(/\/en\/pricing\/$/);
+  pruefe('Schalter führt von /preise/ zur englischen Preisseite', ep.url().endsWith('/en/pricing/'));
+  pruefe('Englische Seite hat lang="en" und hreflang de/en/x-default', (await ep.getAttribute('html', 'lang')) === 'en' && (await ep.locator('link[rel="alternate"][hreflang]').count()) === 3);
+  const enSeiten = seiten.filter((x) => x.url.startsWith('/en/'));
+  let deutschReste = [];
+  for (const x of enSeiten) {
+    await ep.goto(LIVE + x.url, { waitUntil: 'load' });
+    const txt = await ep.evaluate(() => { const m = document.querySelector('main').cloneNode(true); m.querySelectorAll('[lang="de"], .rband, .galerie, .branchen-chips, .marquee').forEach((e) => e.remove()); return m.innerText; });
+    const treffer = txt.match(/\b(Sie|Ihre|und|für|oder|bitte|Kostenlos|Anfrage)\b/g);
+    if (treffer && treffer.length > 2) deutschReste.push(x.url + ': ' + [...new Set(treffer)].join(','));
+  }
+  pruefe(`Englische Seiten (${enSeiten.length}) ohne deutsche Textreste`, deutschReste.length === 0, deutschReste.join(' | '));
+  await ep.goto(LIVE + '/en/', { waitUntil: 'networkidle' });
+  pruefe('Englische Startseite: Menü, Formular und Chatbot englisch', (await ep.textContent('.kopf')).includes('Pricing') && (await ep.textContent('#anfrage')).includes('What can I build for you?') && (await ep.textContent('.chatdemo')).includes('Book appointment'));
+  await ep.click('.kopf__innen > .sprache a[hreflang="de"]');
+  await ep.waitForURL((u) => new URL(u).pathname === '/');
+  pruefe('Schalter führt von /en/ zurück zur deutschen Startseite', new URL(ep.url()).pathname === '/');
+  await ec.close();
+  fs.writeFileSync(MAIL, '');
+  const en2 = await browser.newContext({ ignoreHTTPSErrors: true, javaScriptEnabled: false, reducedMotion: 'reduce' });
+  const enp = await en2.newPage();
+  await enp.goto(LIVE + '/en/contact/');
+  await enp.fill('#f-name', 'English Client'); await enp.fill('#f-email', 'en@example.org'); await enp.fill('#f-nachricht', 'I need a website for my company, please.'); await enp.check('#f-datenschutz');
+  await Promise.all([enp.waitForNavigation(), enp.click('[data-senden]')]);
+  pruefe('Englisches Formular ohne JS → englische Danke-Seite + Mail', enp.url().endsWith('/en/contact/thank-you/') && mails().includes('en@example.org'), enp.url());
+  await en2.close();
+
   // Cookie-Hinweis
   const cb = await browser.newContext({ ignoreHTTPSErrors: true, mitBanner: true });
   const cp = await cb.newPage();

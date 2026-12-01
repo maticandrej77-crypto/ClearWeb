@@ -1,0 +1,51 @@
+<!--META
+{
+  "url": "/en/about/",
+  "de": "/ueber-uns/",
+  "titel": "About: Andrej Matic & Clearwebdesign Studio",
+  "beschreibung": "Andrej Matic has been coding websites and AI systems for years: 50+ projects, 100% happy clients, many referrals. Personal and reachable 24/7.",
+  "crumb": "About",
+  "linktext": "About",
+  "keyword": "Clearwebdesign Studio about",
+  "neben": ["Andrej Matic web developer", "freelance web designer"],
+  "seitentyp": "AboutPage",
+  "aenderung": "2026-12-01"
+}
+-->
+<header class="seitenkopf">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h1 class="text-reveal">Behind Clearwebdesign Studio is a person who codes everything himself</h1>
+    <p class="lead">I am {{cfg.INHABER}}. For years I have been coding websites and AI systems for businesses and freelancers – personally, fast and with the goal that every client is happy in the end.</p>
+  </div>
+</header>
+
+<section class="band band--dark band--kompakt" aria-label="Facts and figures">
+  <div class="wrap">{{@fakten}}</div>
+</section>
+
+<div class="band band--light">
+  <div class="wrap layout-artikel">
+    <article class="prose">
+      <h2>Experience you can see</h2>
+      <p>I have been doing this for many years and have completed more than 50 projects – from small one-page sites to systems with admin areas and AI. All my clients were happy in the end, and many new projects come through referrals. I am proud of that, and it is the standard I set for every new project.</p>
+      <h2>I code everything myself</h2>
+      <p>No builders, no templates, no outsourcing to strangers: I code every website and every system myself. That means anything is possible – and you always know who is working on your project.</p>
+      <h2>Working with me is easy</h2>
+      <ul class="check">
+        <li>{{@icon check}}<span><strong>Free draft within 1–2 days,</strong> usually after just one day.</span></li>
+        <li>{{@icon check}}<span><strong>No texts or images needed:</strong> I take care of them.</span></li>
+        <li>{{@icon check}}<span><strong>No tech stress:</strong> I handle domain, hosting and publishing.</span></li>
+        <li>{{@icon check}}<span><strong>You pay at the end,</strong> once you are happy.</span></li>
+        <li>{{@icon check}}<span><strong>Reachable 24/7</strong> via WhatsApp, phone or email – in English or German.</span></li>
+        <li>{{@icon check}}<span><strong>Compromises are always possible:</strong> want something from another package? We find a solution.</span></li>
+      </ul>
+      <h2>Always by your side</h2>
+      <p>A website does not end on launch day. Questions, ideas and wishes come up – and I am there for you personally, not a call centre.</p>
+      <div class="btn-reihe"><a class="btn btn--primary magnet" href="{{cfg.WHATSAPP_LINK}}" rel="noopener">{{@icon whatsapp}} Message on WhatsApp</a><a class="btn btn--ghost" href="/en/contact/">Contact form</a></div>
+    </article>
+    {{@seitenleiste - /en/services/ /en/pricing/ /en/faq/ /en/contact/}}
+  </div>
+</div>
+
+{{@baustein cta-abschluss}}

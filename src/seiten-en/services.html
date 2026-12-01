@@ -1,0 +1,67 @@
+<!--META
+{
+  "url": "/en/services/",
+  "de": "/leistungen/",
+  "titel": "Web Design, Web Apps & AI Services | Clearwebdesign",
+  "beschreibung": "All services at a glance: websites, landing pages, online shops, web applications, AI chatbots, SEO and advertising. Hand-coded, free draft in 1–2 days.",
+  "crumb": "Services",
+  "linktext": "All services",
+  "keyword": "web design services",
+  "neben": ["website development", "custom web application", "AI chatbot development", "SEO for small business"],
+  "seitentyp": "CollectionPage",
+  "aenderung": "2026-12-01",
+  "faq": [
+    { "f": "Do you only build websites?", "a": "No. Besides websites I build landing pages, online shops, web applications with admin and login areas, calculators, booking systems and AI systems. Because I code everything myself, almost anything is possible." },
+    { "f": "Do I need to deliver content?", "a": "No. I write texts, source images and plan the structure. If you have your own material, I am happy to use it." },
+    { "f": "Can you help with Google?", "a": "Yes. Every website from €499 comes with top SEO. On request I also set up and maintain your Google Business Profile and run Google Ads or Meta Ads." }
+  ]
+}
+-->
+<header class="seitenkopf">
+  <div class="wrap">
+    <p class="eyebrow">Services</p>
+    <h1 class="text-reveal">Web design, web apps and AI – everything from one hand</h1>
+    <p class="lead">Websites, shops, web applications and AI systems – all hand-coded by me, which is why anything is possible. Here is an overview of what I can do for your business.</p>
+    {{@versprechen leiste 4}}
+  </div>
+</header>
+
+<div class="band band--light">
+  <div class="wrap layout-artikel">
+    <article class="prose" data-unique>
+      <div class="kurzantwort"><p class="kurzantwort__label">In short</p><p>I build websites from {{@preis onepage}}, websites with unlimited pages and top SEO from {{@preis website}}, and websites with AI systems or custom functions from {{@preis ki}}. You get a free draft within 1–2 days and only pay once you are happy.</p></div>
+
+      <h2>Websites and landing pages</h2>
+      <ul class="check">
+        <li>{{@icon check}}<span><strong>One-page website:</strong> everything important on one page – ideal for a fast, professional start.</span></li>
+        <li>{{@icon check}}<span><strong>Company website with unlimited pages:</strong> a page for every service, location and question, optimised for Google.</span></li>
+        <li>{{@icon check}}<span><strong>Landing pages:</strong> one page, one goal – built for your Meta or Google ads.</span></li>
+        <li>{{@icon check}}<span><strong>Relaunch:</strong> your old website rebuilt in a modern way, with clean redirects so nothing is lost.</span></li>
+        <li>{{@icon check}}<span><strong>Multilingual websites:</strong> German, English or other languages.</span></li>
+      </ul>
+
+      <h2>Web applications and AI</h2>
+      <p>Because I code everything myself, your website can do much more than show information. Admin areas, customer portals, calculators, booking systems, online shops and AI chatbots are all possible. <a href="/en/web-applications/">More about web applications</a> and <a href="/en/ai-chatbot/">AI chatbots</a>.</p>
+
+      <h2 id="marketing">SEO, advertising and Google Business Profile</h2>
+      <p>Every website from {{@preis website}} gets top SEO: keyword research, page structure, structured data, fast loading and local SEO. Several of my clients already rank first on Google for their most important search terms. On request, separately from the packages, I also offer:</p>
+      {{@weitereleistungen}}
+      <p>Prices for these services are on request. Ad budgets are paid directly to Meta or Google. Nobody can seriously guarantee a specific ranking – but I create the best possible conditions for it.</p>
+
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Enquiry</strong> via form, WhatsApp or phone – a few sentences are enough.</li>
+        <li><strong>Free draft</strong> within 1–2 days.</li>
+        <li><strong>Fine-tuning</strong> together until everything fits.</li>
+        <li><strong>Go-live</strong> – I handle domain, hosting and publishing.</li>
+        <li><strong>Payment</strong> only once you are happy – and I stay available afterwards.</li>
+      </ol>
+
+      <h2>FAQ</h2>
+      {{@faq}}
+    </article>
+    {{@seitenleiste website /en/pricing/ /en/web-applications/ /en/ai-chatbot/ /en/about/}}
+  </div>
+</div>
+
+{{@baustein cta-abschluss}}

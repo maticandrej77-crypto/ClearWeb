@@ -1,0 +1,69 @@
+<!--META
+{
+  "url": "/en/pricing/",
+  "de": "/preise/",
+  "titel": "Website Pricing: from €299, €499, €699 | Clearwebdesign",
+  "beschreibung": "Three website packages compared: one-page from €299, unlimited pages from €499, with AI from €699. Pay once, no subscription, pay only when happy.",
+  "crumb": "Pricing",
+  "linktext": "Pricing and packages",
+  "keyword": "website pricing",
+  "neben": ["website cost", "website package price", "website no subscription", "affordable web design"],
+  "seitentyp": "WebPage",
+  "aenderung": "2026-12-01",
+  "faq": [
+    { "f": "Are these fixed prices?", "a": "They are starting prices. You receive the exact price for your project before we start." },
+    { "f": "When do I pay?", "a": "Only at the end, once you are happy with your website. Before that you receive a free draft within 1–2 days." },
+    { "f": "Can I combine services from different packages?", "a": "Yes. Talk to me – we always find a solution, without having to switch to the bigger package right away." },
+    { "f": "Are there monthly fees?", "a": "No subscription for building your website. Whether the hosting provider charges ongoing fees is discussed openly beforehand." }
+  ]
+}
+-->
+<header class="seitenkopf">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h1 class="text-reveal">Website pricing: three packages, clear prices</h1>
+    <p class="lead">Pay once, no subscription – and only at the end, once you are happy. Here you can see what each package includes. If you want something from another package, we always find a solution.</p>
+    {{@versprechen leiste 4}}
+  </div>
+</header>
+
+<section class="band band--dark band--naht" aria-labelledby="p-pakete">
+  <div class="wrap">
+    <h2 class="sr" id="p-pakete">The three packages</h2>
+    {{@pakete}}
+  </div>
+</section>
+
+<section class="band band--light" aria-labelledby="p-vergleich">
+  <div class="wrap">
+    <div class="abschnitt-kopf"><p class="eyebrow">Comparison</p><h2 id="p-vergleich">What is included in which package?</h2></div>
+    {{@vergleich}}
+    <div class="nur-mobil">
+      <ul class="check">
+        <li>{{@icon check}}<span><strong>One-page from {{@preis onepage}}:</strong> all essentials on one page, basic SEO.</span></li>
+        <li>{{@icon check}}<span><strong>Website from {{@preis website}}:</strong> unlimited pages and top SEO.</span></li>
+        <li>{{@icon check}}<span><strong>Website + AI from {{@preis ki}}:</strong> plus AI chatbot, admin area, calculator or booking system.</span></li>
+      </ul>
+    </div>
+    <div class="grid-2" style="margin-top:clamp(40px,5vw,64px)">
+      <div class="card"><h3>Not included in the packages</h3>{{@nichtenthalten}}</div>
+      <div class="card"><h3>Domain and hosting</h3><p>{{@cfg HOSTING_DOMAIN_HINWEIS}}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--dark" aria-labelledby="p-finder">
+  <div class="wrap split">
+    <div><p class="eyebrow">Not sure?</p><h2 id="p-finder">Find your package in four questions</h2><p class="lead">The package finder gives you a first recommendation. Your answers stay in your browser.</p></div>
+    {{@baustein paketfinder}}
+  </div>
+</section>
+
+<section class="band band--light" aria-labelledby="p-faq">
+  <div class="wrap wrap--schmal">
+    <h2 id="p-faq">Pricing questions</h2>
+    {{@faq}}
+  </div>
+</section>
+
+{{@baustein cta-abschluss}}

@@ -37,8 +37,22 @@ function rmrf(p) { fs.rmSync(p, { recursive: true, force: true }); }
 function get(obj, pfad) { return pfad.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj); }
 function euro(n) { return `${n} €`; }
 
-const cfg = liesJson(path.join(SRC, 'data', 'site.config.json'));
-const t = liesJson(path.join(SRC, 'lang', 'de.json'));
+const cfgDe = liesJson(path.join(SRC, 'data', 'site.config.json'));
+const tDe = liesJson(path.join(SRC, 'lang', 'de.json'));
+const tEn = fs.existsSync(path.join(SRC, 'lang', 'en.json')) ? liesJson(path.join(SRC, 'lang', 'en.json')) : null;
+function tiefMischen(a, b) {
+  if (Array.isArray(b) || typeof b !== 'object' || b === null) return b;
+  const o = { ...a };
+  for (const k of Object.keys(b)) o[k] = (a && typeof a[k] === 'object' && !Array.isArray(a[k])) ? tiefMischen(a[k], b[k]) : b[k];
+  return o;
+}
+const cfgEn = tEn ? tiefMischen(cfgDe, tEn.cfg || {}) : cfgDe;
+// Aktive Sprache (wird je Seite umgeschaltet)
+let cfg = cfgDe;
+let t = tDe;
+let sprache = 'de';
+function setzeSprache(l) { sprache = l === 'en' && tEn ? 'en' : 'de'; cfg = sprache === 'en' ? cfgEn : cfgDe; t = sprache === 'en' ? tEn : tDe; }
+const T = (k, de) => (get(t, k) !== undefined ? get(t, k) : de);
 const branchenDaten = liesJson(path.join(SRC, 'data', 'branchen.json'));
 const bewertungen = liesJson(path.join(SRC, 'data', 'bewertungen.json'));
 const referenzen = liesJson(path.join(SRC, 'data', 'referenzen.json'));
@@ -55,8 +69,12 @@ const VORLAGEN = path.join(SRC, 'vorlagen');
 const BAUSTEINE = path.join(VORLAGEN, 'bausteine');
 const bausteinCache = {};
 function baustein(name) {
-  if (!bausteinCache[name]) bausteinCache[name] = lies(path.join(BAUSTEINE, name + '.html'));
-  return bausteinCache[name];
+  const key = sprache + ':' + name;
+  if (!bausteinCache[key]) {
+    const en = path.join(BAUSTEINE, name + '.en.html');
+    bausteinCache[key] = lies(sprache === 'en' && fs.existsSync(en) ? en : path.join(BAUSTEINE, name + '.html'));
+  }
+  return bausteinCache[key];
 }
 
 /** Liest eine Seitendatei: <!--META { json } --> danach HTML */
@@ -79,7 +97,18 @@ function registriere(s) {
 for (const datei of fs.readdirSync(path.join(SRC, 'seiten')).filter((f) => f.endsWith('.html')).sort()) {
   const { meta, html } = liesSeite(path.join(SRC, 'seiten', datei));
   if (meta.nurWenn && !cfg[meta.nurWenn]) continue;
+  meta.lang = 'de';
   registriere({ url: meta.url, meta, html, art: 'seite', datei: 'src/seiten/' + datei });
+}
+// Englische Seiten (src/seiten-en): META "de" verweist auf das deutsche Gegenstück
+const PAARE = {};
+if (tEn && fs.existsSync(path.join(SRC, 'seiten-en'))) {
+  for (const datei of fs.readdirSync(path.join(SRC, 'seiten-en')).filter((f) => f.endsWith('.html')).sort()) {
+    const { meta, html } = liesSeite(path.join(SRC, 'seiten-en', datei));
+    meta.lang = 'en';
+    registriere({ url: meta.url, meta, html, art: 'seite', datei: 'src/seiten-en/' + datei });
+    if (meta.de) { PAARE[meta.url] = meta.de; PAARE[meta.de] = meta.url; }
+  }
 }
 
 const ratgeberDateien = fs.readdirSync(path.join(SRC, 'data', 'ratgeber')).filter((f) => f.endsWith('.html')).sort();
@@ -156,7 +185,7 @@ const helfer = {
   email: () => `<a href="mailto:${cfg.EMAIL}">${esc(cfg.EMAIL)}</a>`,
   baustein: (a, ctx) => renderTpl(baustein(a[0]), ctx),
   fussbranchen: () => aktiveBranchen().slice(0, 8).map((x) => `<li><a href="${x.url}">${esc(x.branche.name)}</a></li>`).join(''),
-  fussleistungen: () => ['/website-erstellen-lassen/', '/one-page-website-erstellen-lassen/', '/website-unbegrenzte-seiten/', '/landingpage-erstellen-lassen/', '/ki-chatbot-fuer-website/', '/individuelle-webanwendungen/', '/weitere-leistungen/'].map((u) => { const x = seiteNach(u); return x ? `<li><a href="${u}">${esc(x.meta.linktext || x.meta.crumb)}</a></li>` : ''; }).join(''),
+  fussleistungen: () => T('fuss_leistungen', ['/website-erstellen-lassen/', '/one-page-website-erstellen-lassen/', '/website-unbegrenzte-seiten/', '/landingpage-erstellen-lassen/', '/ki-chatbot-fuer-website/', '/individuelle-webanwendungen/', '/weitere-leistungen/']).map((u) => { const x = seiteNach(u); return x ? `<li><a href="${u}">${esc(x.meta.linktext || x.meta.crumb)}</a></li>` : ''; }).join(''),
   jahr: () => String(new Date().getFullYear()),
   versprechen(a) {
     const art = a[0] || 'karten';
@@ -166,7 +195,8 @@ const helfer = {
   },
   fakten() {
     const f = cfg.FAKTEN;
-    const z = [[f.referenzen, 'Projekte und Referenzen'], [f.zufriedenheit, 'zufriedene Kunden'], [f.entwurf_tage + ' Tage', 'bis zum kostenlosen Entwurf'], ['24/7', 'für Sie erreichbar']];
+    const L = T('fakten', ['Projekte und Referenzen', 'zufriedene Kunden', 'bis zum kostenlosen Entwurf', 'für Sie erreichbar', 'Tage']);
+    const z = [[f.referenzen, L[0]], [f.zufriedenheit, L[1]], [f.entwurf_tage + ' ' + L[4], L[2]], ['24/7', L[3]]];
     return `<dl class="fakten" data-shared>${z.map(([w, l], i) => `<div class="fakt reveal" style="--i:${i}"><dt class="fakt__wert" data-zaehlen>${esc(w)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl><!--/shared-->`;
   },
   seitenleiste(a) {
@@ -174,10 +204,10 @@ const helfer = {
     let html = '<div class="seitenleiste" data-shared>';
     if (pk && pk !== '-' && cfg.PREISE[pk]) {
       const p = cfg.PREISE[pk];
-      html += `<aside class="b-paket" aria-label="Passendes Paket"><p class="eyebrow">Passendes Paket</p><p class="b-paket__name">${esc(p.name)} <span>${t.ab} ${euro(p.ab)}</span></p><p>${esc(p.kurz)}.</p><div class="btn-reihe"><a class="btn btn--primary magnet" href="/kontakt/?paket=${pk}">${t.cta_anfrage}</a><a class="btn btn--ghost" href="/preise/">Alle Preise</a></div></aside>`;
+      html += `<aside class="b-paket" aria-label="${T('ui.passendes_paket', 'Passendes Paket')}"><p class="eyebrow">${T('ui.passendes_paket', 'Passendes Paket')}</p><p class="b-paket__name">${esc(p.name)} <span>${t.ab} ${euro(p.ab)}</span></p><p>${esc(p.kurz)}.</p><div class="btn-reihe"><a class="btn btn--primary magnet" href="${T('urls.kontakt', '/kontakt/')}?paket=${pk}">${t.cta_anfrage}</a><a class="btn btn--ghost" href="${T('urls.preise', '/preise/')}">${T('ui.alle_preise', 'Alle Preise')}</a></div></aside>`;
     }
     if (urls.length) {
-      html += `<nav class="b-verwandt" aria-label="Verwandte Seiten"><p class="eyebrow">Passend dazu</p><ul>${urls.map((u) => { const x = seiteNach(u); if (!x) { warnung('Seitenleiste: Seite nicht vorhanden, übersprungen: ' + u); return ''; } return `<li><a href="${u}">${esc(x.meta.linktext || x.meta.crumb)}</a></li>`; }).join('')}</ul></nav>`;
+      html += `<nav class="b-verwandt" aria-label="${T('ui.verwandte', 'Verwandte Seiten')}"><p class="eyebrow">${T('ui.passend_dazu', 'Passend dazu')}</p><ul>${urls.map((u) => { const x = seiteNach(u); if (!x) { warnung('Seitenleiste: Seite nicht vorhanden, übersprungen: ' + u); return ''; } return `<li><a href="${u}">${esc(x.meta.linktext || x.meta.crumb)}</a></li>`; }).join('')}</ul></nav>`;
     }
     return html + '</div><!--/shared-->';
   }
@@ -224,28 +254,28 @@ function renderPakete(kompakt) {
     const items = cfg.INKLUSIVLEISTUNGEN.filter((x) => x.pakete.includes(k)).slice(0, kompakt ? 7 : 99);
     const hervor = k === 'website';
     return `<article class="paket${hervor ? ' paket--hervor' : ''} tilt reveal" style="--i:${i}">
-  ${hervor ? '<span class="paket__badge">Alles dabei</span>' : ''}
+  ${hervor ? `<span class="paket__badge">${T('pakete.badge', 'Alles dabei')}</span>` : ''}
   <h3 class="paket__name">${esc(p.name)}</h3>
   <p class="paket__preis"><span class="paket__ab">${t.ab}</span> <span class="paket__zahl">${p.ab}</span><span class="paket__eur"> €</span></p>
   <p class="paket__kurz">${esc(p.kurz)}</p>
-  <p class="paket__text">${texte[k]}</p>
+  <p class="paket__text">${T('pakete.' + k, texte[k])}</p>
   <ul class="check check--klein">${items.map((x) => `<li>${icon('check')}<span>${esc(x.text)}</span></li>`).join('')}</ul>
   <p class="paket__kompromiss">${icon('handshake')} <span>${esc(cfg.KOMPROMISS_HINWEIS)}</span></p>
   <div class="paket__aktionen">
-    <a class="btn ${hervor ? 'btn--primary' : 'btn--ghost'} magnet" href="/kontakt/?paket=${k}">${t.paket_waehlen}</a>
-    <a class="paket__mehr" href="${p.url}">Details zum Paket ${icon('arrow')}</a>
+    <a class="btn ${hervor ? 'btn--primary' : 'btn--ghost'} magnet" href="${T('urls.kontakt', '/kontakt/')}?paket=${k}">${t.paket_waehlen}</a>
+    <a class="paket__mehr" href="${p.url}">${T('pakete.details', 'Details zum Paket')} ${icon('arrow')}</a>
   </div>
 </article>`;
   });
   return `<div class="pakete">${karten.join('')}</div>
-<p class="preishinweis">${icon('info')} <span>Alle Preise sind „ab“-Preise. ${esc(cfg.PREISHINWEIS)}</span></p>`;
+<p class="preishinweis">${icon('info')} <span>${T('pakete.hinweis', 'Alle Preise sind „ab“-Preise.')} ${esc(cfg.PREISHINWEIS)}</span></p>`;
 }
 
 function renderVergleich() {
   const ks = ['onepage', 'website', 'ki'];
   const kopf = ks.map((k) => `<th scope="col"><span class="vgl__name">${esc(cfg.PREISE[k].name)}</span><span class="vgl__preis">${t.ab} ${euro(cfg.PREISE[k].ab)}</span></th>`).join('');
-  const zeilen = cfg.INKLUSIVLEISTUNGEN.map((i) => `<tr><th scope="row">${esc(i.text)}${platzhalterBadge(i)}</th>${ks.map((k) => `<td>${i.pakete.includes(k) ? `${icon('check', 'ic ic--ja')}<span class="sr">enthalten</span>` : `${icon('minus', 'ic ic--nein')}<span class="sr">nicht enthalten</span>`}</td>`).join('')}</tr>`).join('');
-  const tabelle = `<div class="vgl-wrap"><table class="vgl"><caption class="sr">Paketvergleich der drei Website-Pakete</caption><thead><tr><td></td>${kopf}</tr></thead><tbody>${zeilen}</tbody></table></div>`;
+  const zeilen = cfg.INKLUSIVLEISTUNGEN.map((i) => `<tr><th scope="row">${esc(i.text)}${platzhalterBadge(i)}</th>${ks.map((k) => `<td>${i.pakete.includes(k) ? `${icon('check', 'ic ic--ja')}<span class="sr">${T('pakete.enthalten', 'enthalten')}</span>` : `${icon('minus', 'ic ic--nein')}<span class="sr">${T('pakete.nicht_enthalten', 'nicht enthalten')}</span>`}</td>`).join('')}</tr>`).join('');
+  const tabelle = `<div class="vgl-wrap"><table class="vgl"><caption class="sr">${T('pakete.vergleich', 'Paketvergleich der drei Website-Pakete')}</caption><thead><tr><td></td>${kopf}</tr></thead><tbody>${zeilen}</tbody></table></div>`;
   return tabelle;
 }
 
@@ -285,7 +315,7 @@ function renderBranchenLinks(limit) {
 }
 
 function renderMarquee() {
-  const namen = branchenDaten.branchen.map((b) => b.name);
+  const namen = T('marquee', null) || branchenDaten.branchen.map((b) => b.name);
   const reihe = namen.map((n) => `<span>${esc(n)}</span>`).join('<i aria-hidden="true">✦</i>');
   return `<div class="marquee" aria-hidden="true"><div class="marquee__spur"><div class="marquee__inhalt">${reihe}<i aria-hidden="true">✦</i></div><div class="marquee__inhalt">${reihe}<i aria-hidden="true">✦</i></div></div></div>`;
 }
@@ -304,15 +334,15 @@ function renderGalerie(limit) {
   if (!cfg.SHOW_REVIEWS) return '';
   const liste = bewertungen.bewertungen.filter((b) => b.aktiv !== false).slice(0, limit || 999);
   return `<ul class="galerie" data-galerie>${liste.map((b, i) => `<li class="galerie__item reveal" style="--i:${i % 4}">
-  <a class="galerie__link" href="/assets/bewertungen/${b.datei}-1080.jpg" data-gross="/assets/bewertungen/${b.datei}-1080.webp" data-index="${i}" aria-label="Screenshot vergrößern: ${esc(b.alt)}">
+  <a class="galerie__link" href="/assets/bewertungen/${b.datei}-1080.jpg" data-gross="/assets/bewertungen/${b.datei}-1080.webp" data-index="${i}" aria-label="${T('ui.vergroessern', 'Screenshot vergrößern')}: ${esc(T('bewertung_alt.' + b.datei, b.alt))}">
     <picture>
       <source type="image/webp" srcset="/assets/bewertungen/${b.datei}-540.webp 540w, /assets/bewertungen/${b.datei}-1080.webp 1080w" sizes="(min-width: 1000px) 360px, (min-width: 640px) 45vw, 92vw">
-      <img src="/assets/bewertungen/${b.datei}-540.jpg" srcset="/assets/bewertungen/${b.datei}-540.jpg 540w, /assets/bewertungen/${b.datei}-1080.jpg 1080w" sizes="(min-width: 1000px) 360px, (min-width: 640px) 45vw, 92vw" width="540" height="${Math.round(b.hoehe * 540 / b.breite)}" alt="${esc(b.alt)}" loading="lazy" decoding="async">
+      <img src="/assets/bewertungen/${b.datei}-540.jpg" srcset="/assets/bewertungen/${b.datei}-540.jpg 540w, /assets/bewertungen/${b.datei}-1080.jpg 1080w" sizes="(min-width: 1000px) 360px, (min-width: 640px) 45vw, 92vw" width="540" height="${Math.round(b.hoehe * 540 / b.breite)}" alt="${esc(T('bewertung_alt.' + b.datei, b.alt))}" loading="lazy" decoding="async">
     </picture>
   </a>
   ${b.branche || b.monat ? `<p class="galerie__meta">${[b.branche, b.monat].filter(Boolean).map(esc).join(' · ')}</p>` : ''}
 </li>`).join('')}</ul>
-<p class="galerie__hinweis">${icon('shield')} <span>Mit Zustimmung der Kunden veröffentlicht, persönliche Daten unkenntlich gemacht.</span></p>`;
+<p class="galerie__hinweis">${icon('shield')} <span>${T('ui.bewertung_hinweis', 'Mit Zustimmung der Kunden veröffentlicht, persönliche Daten unkenntlich gemacht.')}</span></p>`;
 }
 
 function renderBand() {
@@ -321,14 +351,14 @@ function renderBand() {
   const haelfte = Math.ceil(liste.length / 2);
   const reihen = [liste.slice(0, haelfte), liste.slice(haelfte)];
   const karte = (b, kopie) => `<li class="rband__item"${kopie ? ' aria-hidden="true"' : ''}>
-  <a class="galerie__link rband__link" href="/assets/bewertungen/${b.datei}-1080.jpg" data-gross="/assets/bewertungen/${b.datei}-1080.webp" data-index="${b.i}"${kopie ? ' tabindex="-1"' : ''} aria-label="Screenshot vergrößern: ${esc(b.alt)}">
-    <picture><source type="image/webp" srcset="/assets/bewertungen/${b.datei}-540.webp"><img src="/assets/bewertungen/${b.datei}-540.jpg" width="540" height="${Math.round(b.hoehe * 540 / b.breite)}" alt="${kopie ? '' : esc(b.alt)}" loading="lazy" decoding="async"></picture>
+  <a class="galerie__link rband__link" href="/assets/bewertungen/${b.datei}-1080.jpg" data-gross="/assets/bewertungen/${b.datei}-1080.webp" data-index="${b.i}"${kopie ? ' tabindex="-1"' : ''} aria-label="${T('ui.vergroessern', 'Screenshot vergrößern')}: ${esc(T('bewertung_alt.' + b.datei, b.alt))}">
+    <picture><source type="image/webp" srcset="/assets/bewertungen/${b.datei}-540.webp"><img src="/assets/bewertungen/${b.datei}-540.jpg" width="540" height="${Math.round(b.hoehe * 540 / b.breite)}" alt="${kopie ? '' : esc(T('bewertung_alt.' + b.datei, b.alt))}" loading="lazy" decoding="async"></picture>
   </a>
 </li>`;
   return `<div class="rband" data-galerie>
 ${reihen.map((r, n) => `<div class="rband__reihe rband__reihe--${n ? 'links' : 'rechts'}"><ul class="rband__spur">${r.map((b) => karte(b, false)).join('')}${r.map((b) => karte(b, true)).join('')}</ul></div>`).join('\n')}
 </div>
-<p class="galerie__hinweis">${icon('shield')} <span>Mit Zustimmung der Kunden veröffentlicht, persönliche Daten unkenntlich gemacht. Antippen zum Vergrößern.</span></p>`;
+<p class="galerie__hinweis">${icon('shield')} <span>${T('ui.bewertung_hinweis', 'Mit Zustimmung der Kunden veröffentlicht, persönliche Daten unkenntlich gemacht.')} ${T('ui.antippen', 'Antippen zum Vergrößern.')}</span></p>`;
 }
 
 function renderReferenzen() {
@@ -455,7 +485,7 @@ function schemaFuer(s, crumbs, titel, beschreibung) {
   const m = s.meta;
   const url = abs(s.url);
   const graph = [orgSchema(), {
-    '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: cfg.FIRMENNAME, inLanguage: 'de-DE', publisher: { '@id': abs('/#organisation') }
+    '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: cfg.FIRMENNAME, inLanguage: sprache === 'en' ? 'en' : 'de-DE', publisher: { '@id': abs('/#organisation') }
   }];
   const typen = [m.seitentyp === 'Article' ? 'WebPage' : (m.seitentyp || 'WebPage')];
   const sichtbareFaq = (m.faq || []).filter((f) => !f.gruppe);
@@ -463,7 +493,7 @@ function schemaFuer(s, crumbs, titel, beschreibung) {
   const page = {
     '@type': typen.length === 1 ? typen[0] : typen,
     '@id': url + '#seite',
-    url, name: titel, description: beschreibung, inLanguage: 'de-DE',
+    url, name: titel, description: beschreibung, inLanguage: sprache === 'en' ? 'en' : 'de-DE',
     isPartOf: { '@id': abs('/#website') },
     about: { '@id': abs('/#organisation') },
     dateModified: m.aenderung || HEUTE,
@@ -496,7 +526,7 @@ function schemaFuer(s, crumbs, titel, beschreibung) {
       '@type': 'Article', '@id': url + '#artikel', headline: m.h1, description: beschreibung,
       author: { '@type': 'Person', name: cfg.INHABER, url: abs('/ueber-uns/') },
       publisher: { '@id': abs('/#organisation') },
-      datePublished: m.datum, dateModified: m.aenderung, inLanguage: 'de-DE',
+      datePublished: m.datum, dateModified: m.aenderung, inLanguage: sprache === 'en' ? 'en' : 'de-DE',
       mainEntityOfPage: { '@id': url + '#seite' }, image: abs(ogBildPfad(s))
     });
   }
@@ -511,12 +541,12 @@ function ogBildPfad(s) {
 
 // ---------------------------------------------------------------- Seite in Layout packen
 const layoutTpl = lies(path.join(VORLAGEN, 'layout.html'));
-const kopfTpl = lies(path.join(VORLAGEN, 'kopf.html'));
-const fussTpl = lies(path.join(VORLAGEN, 'fuss.html'));
+const vorlage = (n) => { const en = path.join(VORLAGEN, n + '.en.html'); return lies(sprache === 'en' && fs.existsSync(en) ? en : path.join(VORLAGEN, n + '.html')); };
 
 function breadcrumbs(s) {
-  if (s.url === '/' || s.meta.keineBrotkrumen) return [];
-  return [{ name: t.breadcrumb_start, url: '/' }, ...(s.meta.eltern || []), { name: s.meta.crumb || s.meta.h1 || s.meta.titel, url: s.url }];
+  const start = sprache === 'en' ? '/en/' : '/';
+  if (s.url === start || s.url === '/' || s.meta.keineBrotkrumen) return [];
+  return [{ name: t.breadcrumb_start, url: start }, ...(s.meta.eltern || []), { name: s.meta.crumb || s.meta.h1 || s.meta.titel, url: s.url }];
 }
 
 function markierePlatzhalter(html) {
@@ -526,6 +556,7 @@ function markierePlatzhalter(html) {
 }
 
 function seiteRendern(s, modus, assets) {
+  setzeSprache(s.meta.lang);
   const m = s.meta;
   let body;
   if (s.art === 'branche') body = renderBranche(s);
@@ -542,24 +573,29 @@ function seiteRendern(s, modus, assets) {
   const robots = indexierbar ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
   const og = ogBildPfad(s);
   const sprachen = cfg.SPRACHEN.filter((x) => x.aktiv);
-  const hreflang = sprachen.length > 1 ? sprachen.map((x) => `<link rel="alternate" hreflang="${x.code}" href="${abs('/' + x.pfad + s.url.slice(1))}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${abs(s.url)}">` : '';
+  const gegen = PAARE[s.url];
+  const deUrl = sprache === 'de' ? s.url : gegen, enUrl = sprache === 'en' ? s.url : gegen;
+  const hreflang = (tEn && gegen && sprachen.length > 1) ? `<link rel="alternate" hreflang="de" href="${abs(deUrl)}">\n<link rel="alternate" hreflang="en" href="${abs(enUrl)}">\n<link rel="alternate" hreflang="x-default" href="${abs(deUrl)}">` : '';
+  const ziel = gegen || (sprache === 'de' ? '/en/' : '/');
+  const sprachschalter = tEn ? `<div class="sprache" role="group" aria-label="${sprache === 'en' ? 'Language' : 'Sprache'}">${sprache === 'de' ? `<span class="sprache__aktiv" aria-current="true" lang="de">DE</span><a href="${ziel}" hreflang="en" lang="en" aria-label="English version">EN</a>` : `<a href="${ziel}" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a><span class="sprache__aktiv" aria-current="true" lang="en">EN</span>`}</div>` : '';
 
   const ctx = {
     titel, beschreibung, robots, hreflang, og: abs(og), ogtitel: m.ogtitel || titel,
+    lang: sprache, locale: sprache === 'en' ? 'en_US' : 'de_DE', sprachschalter, jstexte: JSON.stringify(t.js || {}).replace(/</g, '\\u003c'),
     canonical: abs(s.url), css: assets.css, js: assets.js, thema: assets.thema, body, brotkrumen: crumbHtml,
     schema: schemaFuer(s, crumbs, titel, beschreibung),
     bodyklasse: (m.bodyklasse || '') + (s.url === '/' ? ' ist-start' : ''),
     modus: modus.name, demo: modus.name === 'preview' ? 'true' : 'false',
     kopf: '', fuss: '', aktuell: s.url
   };
-  ctx.kopf = renderTpl(kopfTpl, { ...ctx, nav: navFuer(s.url) });
-  ctx.fuss = renderTpl(fussTpl, ctx);
+  ctx.kopf = renderTpl(vorlage('kopf'), { ...ctx, nav: navFuer(s.url) });
+  ctx.fuss = renderTpl(vorlage('fuss'), ctx);
   let html = renderTpl(layoutTpl, ctx);
   return html;
 }
 
 function navFuer(url) {
-  const punkte = [
+  const punkte = sprache === 'en' ? t.nav_urls : [
     ['leistungen', '/leistungen/'], ['preise', '/preise/'], ['branchen', '/branchen/'],
     ...(cfg.SHOW_REFERENZEN ? [['referenzen', '/referenzen/']] : []),
     ...(cfg.SHOW_REVIEWS ? [['bewertungen', '/bewertungen/']] : []),
@@ -686,6 +722,7 @@ function baue() {
   // 3) Go-live-Prüfung auf Basis der gerenderten Seiten
   const probeHtml = {};
   for (const s of seiten) probeHtml[s.url] = seiteRendern(s, probe, assets);
+  setzeSprache('de');
   const golive = pruefeGoLive(cfg, probeHtml);
   const indexierbar = golive.indexierbar;
 
@@ -713,6 +750,7 @@ function baue() {
       mkdirp(path.dirname(ziel));
       fs.writeFileSync(ziel, html);
     }
+    setzeSprache('de');
     // robots.txt, sitemap.xml, llms.txt, manifest
     const idx = modus.indexierbar;
     fs.writeFileSync(path.join(modus.ordner, 'robots.txt'), idx
@@ -739,6 +777,7 @@ function baue() {
     console.log(`  ${modus.name.padEnd(8)} ${seiten.length} Seiten → ${path.relative(ROOT, modus.ordner)}/  (${n} Dateien in ${path.basename(modus.zip)})`);
   }
 
+  setzeSprache('de');
   // 5) Berichte
   fs.writeFileSync(path.join(ROOT, 'tools', 'bericht-branchen.json'), JSON.stringify({ grenze: AEHNLICHKEIT_GRENZE, hoechsteAehnlichkeit: maxPaar, branchen: branchenBericht }, null, 2));
   fs.writeFileSync(path.join(ROOT, 'tools', 'bericht-seiten.json'), JSON.stringify(seiten.map((s) => ({ url: s.url, titel: s.meta.titel, beschreibung: s.meta.beschreibung, keyword: s.meta.keyword || '', neben: s.meta.neben || [], index: s.meta.index !== false, datei: s.datei })), null, 2));

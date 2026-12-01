@@ -62,6 +62,15 @@ cfg.KLEINUNTERNEHMER_HINWEIS = '';
 cfg.INKLUSIVLEISTUNGEN.forEach((x) => (x.bestaetigt = true));
 cfg.NICHT_ENTHALTEN.forEach((x) => (x.bestaetigt = true));
 fs.writeFileSync(cfgPfad, JSON.stringify(cfg, null, 2));
+const enPfad = path.join(d, 'src', 'lang', 'en.json');
+if (fs.existsSync(enPfad)) {
+  const en = JSON.parse(fs.readFileSync(enPfad, 'utf8'));
+  Object.assign(en.cfg, { FIRMENNAME_OFFIZIELL: 'Testfirma', GEWERBE_ANGABEN: 'Test', STEUERNUMMER_USTID: 'Test' });
+  en.cfg.ANSCHRIFT_IMPRESSUM.plz = '15316';
+  fs.writeFileSync(enPfad, JSON.stringify(en, null, 2));
+  const ep = path.join(d, 'src', 'seiten-en', 'privacy.html');
+  fs.writeFileSync(ep, fs.readFileSync(ep, 'utf8').replace(/to be added/g, 'Test Ltd'));
+}
 const ds = path.join(d, 'src', 'seiten', 'datenschutz.html');
 fs.writeFileSync(ds, fs.readFileSync(ds, 'utf8').replace(/\[[A-ZÄÖÜ]{2,}[^\]]*\]/g, 'Testtext').replace(/Angabe folgt/g, 'Test GmbH'));
 const out3 = bauen(d);

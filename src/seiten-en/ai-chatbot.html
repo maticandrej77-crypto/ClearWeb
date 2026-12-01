@@ -1,0 +1,58 @@
+<!--META
+{
+  "url": "/en/ai-chatbot/",
+  "de": "/ki-chatbot-fuer-website/",
+  "titel": "AI Chatbot for Your Website from €699 | Clearwebdesign",
+  "beschreibung": "AI chatbot for your website: answers questions, books appointments and takes enquiries around the clock. Honest about limits and privacy. From €699.",
+  "crumb": "AI chatbot",
+  "linktext": "AI chatbot for websites",
+  "eltern": [{ "name": "Services", "url": "/en/services/" }],
+  "keyword": "AI chatbot for website",
+  "neben": ["chatbot for business", "AI automation small business", "website chatbot development"],
+  "seitentyp": "WebPage",
+  "service": { "name": "Website with AI chatbot", "typ": "AI chatbot development", "preis": "ki" },
+  "aenderung": "2026-12-01",
+  "faq": [
+    { "f": "What can an AI chatbot do on my website?", "a": "It answers recurring questions based on the information you approve, books appointments, takes enquiries in a structured way and forwards them to you." },
+    { "f": "Can the chatbot give wrong answers?", "a": "AI systems can make mistakes. That is why I limit the chatbot to your verified content, label it clearly as AI and let it hand over to a human when unsure." },
+    { "f": "Is the demo on this website a real AI?", "a": "No. The demo is rule-based: it shows prepared answers, runs only in your browser and transmits no data." }
+  ]
+}
+-->
+<header class="seitenkopf">
+  <div class="wrap">
+    <p class="eyebrow">Website + AI from {{@preis ki}}</p>
+    <h1 class="text-reveal">AI chatbot for your website that really helps</h1>
+    <p class="lead">Many customer questions repeat every day. An AI chatbot answers them while you are on site, in the shop or with a client – and AI can do much more: sort enquiries, prepare replies, automate workflows.</p>
+    <div class="btn-reihe"><a class="btn btn--primary magnet" href="/en/contact/?paket=chatbot">Request chatbot</a></div>
+  </div>
+</header>
+
+<section class="band band--tief band--naht" aria-label="Demo">
+  <div class="wrap split split--umgekehrt">
+    <div><p class="eyebrow">Try it</p><h2>Book, ask, report – in seconds</h2><p class="lead">This demo shows how a chatbot can feel on your website. Your real chatbot is built with your own information.</p></div>
+    {{@baustein chatbot-demo}}
+  </div>
+</section>
+
+<div class="band band--light">
+  <div class="wrap layout-artikel">
+    <article class="prose" data-unique>
+      <div class="kurzantwort"><p class="kurzantwort__label">In short</p><p>An AI chatbot answers frequent questions on your website based on your own information and takes enquiries in a structured way. With me it comes in the Website + AI systems package from {{@preis ki}}, with honest advice on limits and privacy.</p></div>
+      <h2>Where a chatbot saves you work</h2>
+      <ul class="check">
+        <li>{{@icon check}}<span><strong>Recurring questions:</strong> opening hours, service area, process, prices.</span></li>
+        <li>{{@icon check}}<span><strong>Appointments and enquiries:</strong> collects the details you need and forwards them.</span></li>
+        <li>{{@icon check}}<span><strong>Out of hours:</strong> visitors get a first answer in the evening and at weekends.</span></li>
+        <li>{{@icon check}}<span><strong>Connected:</strong> with admin area, calendar and email if you wish.</span></li>
+      </ul>
+      <h2>Limits and privacy, openly</h2>
+      <p>AI chatbots are helpful but not infallible. I set clear rules: answers only from your approved information, no binding prices or legal advice, clear labelling as AI, and hand-over to a human when unsure. When visitors type into a chatbot, data is processed – depending on the solution by an external AI provider. We choose a provider and server location together, a data processing agreement is signed where required and your privacy policy is updated.</p>
+      <h2>FAQ</h2>
+      {{@faq}}
+    </article>
+    {{@seitenleiste ki /en/web-applications/ /en/services/ /en/pricing/ /en/contact/}}
+  </div>
+</div>
+
+{{@baustein cta-abschluss}}

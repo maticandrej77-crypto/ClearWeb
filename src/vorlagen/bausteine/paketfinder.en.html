@@ -1,0 +1,63 @@
+<div class="finder" data-finder>
+  <form class="finder__form" action="/en/contact/" method="get" data-finder-form>
+    <div class="finder__kopf">
+      <p class="finder__schritt" data-finder-zaehler aria-live="polite">4 short questions</p>
+      <div class="finder__balken" aria-hidden="true"><span data-finder-balken></span></div>
+    </div>
+
+    <fieldset class="finder__frage" data-schritt="1">
+      <legend>What do you need?</legend>
+      <div class="finder__optionen">
+        <label class="option"><input type="radio" name="bedarf" value="neu" required><span class="option__box">{{@icon rocket}}<span><strong>First own website</strong><small>I am starting fresh</small></span></span></label>
+        <label class="option"><input type="radio" name="bedarf" value="relaunch"><span class="option__box">{{@icon layers}}<span><strong>New website instead of old</strong><small>Relaunch</small></span></span></label>
+        <label class="option"><input type="radio" name="bedarf" value="werbung"><span class="option__box">{{@icon target}}<span><strong>Page for advertising</strong><small>Landing page for ads</small></span></span></label>
+        <label class="option"><input type="radio" name="bedarf" value="unsicher"><span class="option__box">{{@icon chat}}<span><strong>Not sure yet</strong><small>Please advise me</small></span></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="finder__frage" data-schritt="2">
+      <legend>How much content do you have?</legend>
+      <div class="finder__optionen">
+        <label class="option"><input type="radio" name="seiten" value="eine"><span class="option__box">{{@icon page}}<span><strong>Compact</strong><small>Everything fits on one page</small></span></span></label>
+        <label class="option"><input type="radio" name="seiten" value="einige"><span class="option__box">{{@icon layers}}<span><strong>Several services</strong><small>One page per service</small></span></span></label>
+        <label class="option"><input type="radio" name="seiten" value="viele"><span class="option__box">{{@icon map}}<span><strong>Lots of content</strong><small>Services, locations, guides</small></span></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="finder__frage" data-schritt="3">
+      <legend>Do you want AI features?</legend>
+      <div class="finder__optionen">
+        <label class="option"><input type="radio" name="ki" value="ja"><span class="option__box">{{@icon chat}}<span><strong>Yes, please</strong><small>e.g. chatbot for frequent questions</small></span></span></label>
+        <label class="option"><input type="radio" name="ki" value="spaeter"><span class="option__box">{{@icon clock}}<span><strong>Maybe later</strong><small>Website first</small></span></span></label>
+        <label class="option"><input type="radio" name="ki" value="nein"><span class="option__box">{{@icon minus}}<span><strong>No</strong><small>Not needed</small></span></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="finder__frage" data-schritt="4">
+      <legend>When should we start?</legend>
+      <div class="finder__optionen">
+        <label class="option"><input type="radio" name="zeit" value="sofort"><span class="option__box">{{@icon bolt}}<span><strong>As soon as possible</strong></span></span></label>
+        <label class="option"><input type="radio" name="zeit" value="monat"><span class="option__box">{{@icon calendar}}<span><strong>In the coming weeks</strong></span></span></label>
+        <label class="option"><input type="radio" name="zeit" value="offen"><span class="option__box">{{@icon clock}}<span><strong>Not decided yet</strong></span></span></label>
+      </div>
+    </fieldset>
+
+    <div class="finder__ergebnis" data-finder-ergebnis hidden tabindex="-1">
+      <p class="eyebrow">My recommendation for you</p>
+      <p class="finder__paket"><span data-ergebnis-name></span> <span class="finder__preis">from <span data-ergebnis-preis></span>&nbsp;€</span></p>
+      <p data-ergebnis-text></p>
+      <div class="btn-reihe">
+        <a class="btn btn--primary magnet" href="/en/contact/" data-ergebnis-link>Enquire with this selection</a>
+        <button class="btn btn--ghost" type="button" data-finder-neu>Start again</button>
+      </div>
+      <p class="finder__klein">A recommendation, not a commitment. In a personal conversation we clarify what really fits.</p>
+    </div>
+
+    <div class="finder__nav">
+      <button class="btn btn--ghost" type="button" data-finder-zurueck hidden>{{@icon left}} Back</button>
+      <button class="btn btn--primary" type="submit" data-finder-weiter>Next {{@icon arrow}}</button>
+    </div>
+    <noscript><p class="finder__klein">Without JavaScript your selection is sent to me directly. All packages are compared on the <a href="/en/pricing/">pricing page</a>.</p></noscript>
+  </form>
+  <script type="application/json" data-finder-daten>{"onepage":{"name":"{{cfg.PREISE.onepage.name}}","preis":{{cfg.PREISE.onepage.ab}}},"website":{"name":"{{cfg.PREISE.website.name}}","preis":{{cfg.PREISE.website.ab}}},"ki":{"name":"{{cfg.PREISE.ki.name}}","preis":{{cfg.PREISE.ki.ab}}}}</script>
+</div>

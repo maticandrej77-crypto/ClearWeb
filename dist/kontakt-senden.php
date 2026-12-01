@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 const EMPFAENGER   = 'clearwebdesignstudio@gmail.com';
 const ABSENDER     = 'noreply@example.invalid';
-const GEHEIM       = '68c5c38f484764b24079e3d5404d0560192e8046a6ff5b76';      // zufälliger Schlüssel nur für das Zeit-Token, kein Passwort
+const GEHEIM       = '803003a710ab25790ee6e9996cb3638194c75d4a97d99b99';      // zufälliger Schlüssel nur für das Zeit-Token, kein Passwort
 const MIN_SEKUNDEN = 4;                 // schneller kann ein Mensch das Formular nicht ausfüllen
 const MAX_ALTER    = 7200;              // Token ist 2 Stunden gültig
 const MAX_PRO_SITZUNG = 3;              // höchstens 3 Anfragen …
@@ -34,7 +34,10 @@ function antwort(bool $ok, string $meldung = '', int $code = 200): never {
         exit;
     }
     // Ohne JavaScript: Weiterleitung auf Bestätigungs- bzw. Fehlerseite (relativ, funktioniert auch im Unterordner)
-    $ziel = $ok ? 'kontakt/danke/' : ($code === 422 ? 'kontakt/?fehler=felder#formular' : 'kontakt/fehler/');
+    $en = ($_POST['sprache'] ?? '') === 'en';
+    $ziel = $en
+        ? ($ok ? 'en/contact/thank-you/' : ($code === 422 ? 'en/contact/?fehler=felder#formular' : 'en/contact/error/'))
+        : ($ok ? 'kontakt/danke/' : ($code === 422 ? 'kontakt/?fehler=felder#formular' : 'kontakt/fehler/'));
     header('Location: ' . $ziel, true, 303);
     exit;
 }

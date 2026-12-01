@@ -9,6 +9,9 @@
   var body = document.body;
   var weniger = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var feinerZeiger = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var TX = {};
+  try { TX = JSON.parse(document.getElementById('cw-texte').textContent) || {}; } catch (e) {}
+  var tx = function (k, d) { return TX[k] !== undefined ? TX[k] : d; };
   var $ = function (s, k) { return (k || document).querySelector(s); };
   var $$ = function (s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
 
@@ -37,7 +40,7 @@
     var setze = function (offen) {
       kopf.classList.toggle('ist-offen', offen);
       menueKnopf.setAttribute('aria-expanded', String(offen));
-      if (text) text.textContent = offen ? 'Schließen' : 'Menü';
+      if (text) text.textContent = offen ? tx('menue_zu', 'Schließen') : tx('menue_auf', 'Menü');
       body.style.overflow = offen ? 'hidden' : '';
       if (offen) { var erster = $('a', nav); if (erster) erster.focus(); }
     };
@@ -172,8 +175,8 @@
       ergebnis.hidden = true;
       weiter.hidden = false;
       zurueck.hidden = n === 0;
-      weiter.lastChild.previousSibling && (weiter.firstChild.textContent = n === fragen.length - 1 ? 'Empfehlung zeigen ' : 'Weiter ');
-      zaehler.textContent = 'Frage ' + (n + 1) + ' von ' + fragen.length;
+      weiter.lastChild.previousSibling && (weiter.firstChild.textContent = n === fragen.length - 1 ? tx('finder_zeigen', 'Empfehlung zeigen') + ' ' : tx('finder_weiter', 'Weiter') + ' ');
+      zaehler.textContent = tx('finder_frage', 'Frage') + ' ' + (n + 1) + ' ' + tx('von', 'von') + ' ' + fragen.length;
       balkenF.style.setProperty('--f', ((n + 1) / (fragen.length + 1)).toFixed(3));
     }
     function wert(name) { var x = $('input[name="' + name + '"]:checked', form); return x ? x.value : ''; }
@@ -182,23 +185,23 @@
       var paket = 'website';
       if (ki === 'ja') paket = 'ki';
       else if (seiten === 'eine' && bedarf !== 'relaunch') paket = 'onepage';
-      var texte = {
+      var texte = tx('finder_texte', null) || {
         onepage: 'Eine kompakte One-Page-Website passt gut, wenn Ihre Inhalte übersichtlich sind und Kunden Sie schnell erreichen sollen. Wenn Sie später wachsen, lässt sie sich erweitern.',
         website: 'Mit mehreren Leistungen oder viel Inhalt lohnt sich die Website mit unbegrenzt vielen Seiten: Jede Leistung bekommt ihre eigene Seite und kann so besser gefunden werden.',
         ki: 'Sie möchten KI-Funktionen nutzen. Das Paket Website + KI-Systeme verbindet Ihre Website mit einem Chatbot, der häufige Fragen beantwortet und Anfragen vorsortiert.'
       };
-      if (bedarf === 'werbung' && paket !== 'ki') texte[paket] += ' Für Werbeanzeigen planen wir die Seite gezielt als Landingpage.';
-      var labels = { bedarf: { neu: 'Erste eigene Website', relaunch: 'Neue Website statt alter', werbung: 'Seite für Werbung', unsicher: 'Noch unsicher' }, seiten: { eine: 'Kompakt', einige: 'Mehrere Leistungen', viele: 'Viel Inhalt' }, ki: { ja: 'KI gewünscht', spaeter: 'KI vielleicht später', nein: 'Keine KI' }, zeit: { sofort: 'Start so schnell wie möglich', monat: 'Start in den nächsten Wochen', offen: 'Zeitpunkt offen' } };
+      if (bedarf === 'werbung' && paket !== 'ki') texte[paket] += ' ' + tx('finder_werbung', 'Für Werbeanzeigen planen wir die Seite gezielt als Landingpage.');
+      var labels = tx('finder_labels', null) || { bedarf: { neu: 'Erste eigene Website', relaunch: 'Neue Website statt alter', werbung: 'Seite für Werbung', unsicher: 'Noch unsicher' }, seiten: { eine: 'Kompakt', einige: 'Mehrere Leistungen', viele: 'Viel Inhalt' }, ki: { ja: 'KI gewünscht', spaeter: 'KI vielleicht später', nein: 'Keine KI' }, zeit: { sofort: 'Start so schnell wie möglich', monat: 'Start in den nächsten Wochen', offen: 'Zeitpunkt offen' } };
       var info = ['bedarf', 'seiten', 'ki', 'zeit'].map(function (k) { return labels[k][wert(k)]; }).filter(Boolean).join(', ');
       $('[data-ergebnis-name]', finder).textContent = daten[paket].name;
       $('[data-ergebnis-preis]', finder).textContent = daten[paket].preis;
       $('[data-ergebnis-text]', finder).textContent = texte[paket];
       var link = $('[data-ergebnis-link]', finder);
       var basis = link.getAttribute('href').split('?')[0];
-      link.setAttribute('href', basis + '?paket=' + paket + '&info=' + encodeURIComponent('Paket-Finder: ' + info));
+      link.setAttribute('href', basis + '?paket=' + paket + '&info=' + encodeURIComponent(tx('finder_info', 'Paket-Finder') + ': ' + info));
       fragen.forEach(function (f) { f.classList.remove('ist-aktiv'); });
       weiter.hidden = true; zurueck.hidden = false;
-      zaehler.textContent = 'Ihre Empfehlung';
+      zaehler.textContent = tx('finder_empfehlung', 'Ihre Empfehlung');
       balkenF.style.setProperty('--f', 1);
       ergebnis.hidden = false;
       ergebnis.focus({ preventScroll: true });
@@ -238,7 +241,7 @@
     };
     var antworten = function (frageText, antwortHtml) {
       blase('ich', null, frageText);
-      var tippt = document.createElement('div'); tippt.className = 'msg msg--tippt'; tippt.setAttribute('aria-label', 'Assistent schreibt'); tippt.innerHTML = '<i></i><i></i><i></i>';
+      var tippt = document.createElement('div'); tippt.className = 'msg msg--tippt'; tippt.setAttribute('aria-label', tx('chat_tippt', 'Assistent schreibt')); tippt.innerHTML = '<i></i><i></i><i></i>';
       verlauf.appendChild(tippt); verlauf.scrollTop = verlauf.scrollHeight;
       setTimeout(function () { tippt.remove(); blase('bot', antwortHtml); }, weniger ? 50 : 950);
     };
@@ -269,15 +272,15 @@
     bilder = bilder.filter(Boolean);
     var lb = document.createElement('div');
     lb.className = 'lightbox'; lb.hidden = true;
-    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Screenshot-Ansicht');
-    lb.innerHTML = '<button type="button" class="lightbox__vor" aria-label="Vorheriges Bild"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><img class="lightbox__bild" alt=""><button type="button" class="lightbox__nach" aria-label="Nächstes Bild"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="lightbox__zu" aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="lightbox__zaehler" aria-live="polite"></p>';
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', tx('lb_titel', 'Screenshot-Ansicht'));
+    lb.innerHTML = '<button type="button" class="lightbox__vor" aria-label="' + tx('lb_vor', 'Vorheriges Bild') + '"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><img class="lightbox__bild" alt=""><button type="button" class="lightbox__nach" aria-label="' + tx('lb_nach', 'Nächstes Bild') + '"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="lightbox__zu" aria-label="' + tx('menue_zu', 'Schließen') + '"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="lightbox__zaehler" aria-live="polite"></p>';
     body.appendChild(lb);
     var bild = $('.lightbox__bild', lb), zaehlerLb = $('.lightbox__zaehler', lb);
     var aktuell = 0, zuletzt = null;
     var oeffne = function (i) {
       aktuell = (i + bilder.length) % bilder.length;
       bild.src = bilder[aktuell].src; bild.alt = bilder[aktuell].alt;
-      zaehlerLb.textContent = 'Bild ' + (aktuell + 1) + ' von ' + bilder.length;
+      zaehlerLb.textContent = tx('lb_bild', 'Bild') + ' ' + (aktuell + 1) + ' ' + tx('von', 'von') + ' ' + bilder.length;
       if (lb.hidden) { zuletzt = document.activeElement; lb.hidden = false; body.style.overflow = 'hidden'; $('.lightbox__zu', lb).focus(); }
     };
     var schliesse = function () { lb.hidden = true; body.style.overflow = ''; if (zuletzt) zuletzt.focus(); };
@@ -329,7 +332,7 @@
   var params = new URLSearchParams(window.location.search);
   var waLink = ($('.handyleiste__wa') || { href: 'https://wa.me/4917662524849' }).href;
   var telLink = ($('.handyleiste a') || { href: 'tel:+4917662524849' }).href;
-  var alternativen = ' <a href="' + waLink + '" rel="noopener">WhatsApp</a> · <a href="' + telLink + '">Anrufen</a>';
+  var alternativen = ' <a href="' + waLink + '" rel="noopener">WhatsApp</a> · <a href="' + telLink + '">' + tx('anrufen', 'Anrufen') + '</a>';
   var tokenGeholt = null;
   var holeToken = function (formular) {
     var feld = $('[data-token]', formular);
@@ -356,7 +359,7 @@
       var br = $('[name="branche"]', formular), na = $('[name="nachricht"]', formular);
       if (params.get('branche') && br) br.value = params.get('branche').slice(0, 100);
       if (params.get('info') && na) na.value = params.get('info').slice(0, 600) + '\n\n';
-      if (params.get('fehler') && status) { status.className = 'formular__status ist-fehler'; status.innerHTML = '<strong>Bitte prüfen Sie Ihre Eingaben.</strong> Pflichtfelder fehlen oder sind ungültig. Alternativ erreichen Sie mich direkt:' + alternativen; }
+      if (params.get('fehler') && status) { status.className = 'formular__status ist-fehler'; status.innerHTML = tx('f_eingaben', '<strong>Bitte prüfen Sie Ihre Eingaben.</strong> Pflichtfelder fehlen oder sind ungültig. Alternativ erreichen Sie mich direkt:') + alternativen; }
     }
 
     var gueltig = function (f) {
@@ -390,23 +393,23 @@
     };
     formular.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!pruefe()) { zeigeStatus('fehler', 'Bitte prüfen Sie die markierten Felder.'); return; }
-      if (demo) { zeigeStatus('fehler', '<strong>Vorschau:</strong> Die Anfrage wird hier nicht versendet. Bitte schreiben Sie mir direkt:' + alternativen); return; }
+      if (!pruefe()) { zeigeStatus('fehler', tx('f_felder', 'Bitte prüfen Sie die markierten Felder.')); return; }
+      if (demo) { zeigeStatus('fehler', tx('f_demo', '<strong>Vorschau:</strong> Die Anfrage wird hier nicht versendet. Bitte schreiben Sie mir direkt:') + alternativen); return; }
       senden.disabled = true;
-      var label = $('span', senden); var alt = label.textContent; label.textContent = 'Wird gesendet …';
+      var label = $('span', senden); var alt = label.textContent; label.textContent = tx('f_sendet', 'Wird gesendet …');
       fetch(formular.getAttribute('action'), { method: 'POST', body: new FormData(formular), headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (d) {
           if (d && d.ok) {
             formular.reset();
             $$('[data-auswahl]', formular).forEach(function (x) { if (x.aktualisiere) x.aktualisiere(); });
-            zeigeStatus('ok', '<strong>Danke, Ihre Anfrage ist angekommen.</strong> Ich melde mich so schnell wie möglich persönlich – Ihren kostenlosen Entwurf bekommen Sie in 1–2 Tagen.');
+            zeigeStatus('ok', tx('f_ok', '<strong>Danke, Ihre Anfrage ist angekommen.</strong> Ich melde mich so schnell wie möglich persönlich – Ihren kostenlosen Entwurf bekommen Sie in 1–2 Tagen.'));
             try { localStorage.setItem('cw-kurz', 'gesendet'); } catch (x) {}
           } else {
-            zeigeStatus('fehler', '<strong>Das hat leider nicht geklappt.</strong> ' + ((d && d.meldung) ? d.meldung.replace(/</g, '&lt;') + ' ' : '') + 'Bitte schreiben Sie mir direkt:' + alternativen);
+            zeigeStatus('fehler', tx('f_fehler', '<strong>Das hat leider nicht geklappt.</strong> Bitte schreiben Sie mir direkt:') + alternativen);
           }
         })
-        .catch(function () { zeigeStatus('fehler', '<strong>Das hat leider nicht geklappt.</strong> Bitte schreiben Sie mir direkt:' + alternativen); })
+        .catch(function () { zeigeStatus('fehler', tx('f_fehler', '<strong>Das hat leider nicht geklappt.</strong> Bitte schreiben Sie mir direkt:') + alternativen); })
         .then(function () { senden.disabled = false; label.textContent = alt; });
     });
   });
@@ -414,7 +417,7 @@
   /* ---------- Kurzanfrage-Fenster (beim Verlassen bzw. nach einiger Zeit, höchstens 1× in 7 Tagen) ---------- */
   var kurz = $('[data-kurzanfrage]');
   if (kurz) {
-    var darf = !/\/(kontakt|impressum|datenschutz|agb|widerruf)\//.test(location.pathname);
+    var darf = !/\/(kontakt|impressum|datenschutz|agb|widerruf|contact|legal-notice|privacy)\//.test(location.pathname);
     try { var zuletztGez = parseInt(localStorage.getItem('cw-kurz-zeit') || '0', 10); if (Date.now() - zuletztGez < 7 * 864e5 || localStorage.getItem('cw-kurz') === 'gesendet') darf = false; } catch (e) {}
     var vorher = null;
     var zeigeKurz = function () {
@@ -441,7 +444,7 @@
   if (themaKnopf) {
     var setzeThema = function (hell) {
       if (hell) doc.setAttribute('data-theme', 'hell'); else doc.removeAttribute('data-theme');
-      themaKnopf.setAttribute('aria-label', hell ? 'Dunkle Ansicht einschalten' : 'Helle Ansicht einschalten');
+      themaKnopf.setAttribute('aria-label', hell ? tx('thema_dunkel', 'Dunkle Ansicht einschalten') : tx('thema_hell', 'Helle Ansicht einschalten'));
       themaKnopf.setAttribute('aria-pressed', String(hell));
       try { localStorage.setItem('cw-thema', hell ? 'hell' : 'dunkel'); } catch (e) {}
     };
@@ -543,7 +546,7 @@
   }
 
   /* ---------- Sprachhinweis (nur wenn eine englische Version existiert; keine automatische Weiterleitung) ---------- */
-  var alt = document.querySelector('link[rel="alternate"][hreflang="en"]');
+  var alt = document.querySelector('.kopf .sprache a[hreflang="en"]');
   if (alt && /^en\b/i.test(navigator.language || '') && !/^en/i.test(doc.lang)) {
     var weg = false;
     try { weg = sessionStorage.getItem('cw-sprache') === 'nein'; } catch (e) {}

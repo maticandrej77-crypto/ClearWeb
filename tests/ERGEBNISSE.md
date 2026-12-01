@@ -1,5 +1,9 @@
 # Testergebnisse (Abschlussprüfung)
 
+## Update v4 (Englische Version + Sprachschalter)
+- Browser-Tests gesamt: alle bestanden (neu: Sprachschalter DE | EN, hreflang de/en/x-default, 12 englische Seiten ohne deutsche Textreste, englisches Formular ohne JS → englische Danke-Seite)
+- Go-live-Prüfung umfasst jetzt auch die englischen Rechtsseiten („to be added“ blockiert)
+
 ## Update v3 (Bewertungs-Laufband, 3D-Handy, Website-Check, Kurzanfrage, Hell/Dunkel)
 - Browser-Tests gesamt: **89/89 bestanden** (neu: Laufband 2 Reihen gegenläufig, 3D-Handy dreht beim Scrollen, Buchstaben-Überschriften, aufklappbare Leistungs-Auswahl mit Zähler, Website-Check-Mail mit klickbarer Adresse, Kurzanfrage-Fenster sendet direkt und erscheint nur einmal, Hell/Dunkel merkt sich die Wahl, Seitenübergang mit Logo)
 - Gefunden und behoben: Buchstaben-Überschriften blieben unsichtbar, Feld-Symbole überschrieben, dunkle Checkboxen, helle Ansicht verschob fixierte Elemente, Kurzanfrage-Fenster stand in einer Liste (Barrierefreiheit)

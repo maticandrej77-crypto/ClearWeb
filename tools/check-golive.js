@@ -11,8 +11,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const PH = /\[[A-ZÄÖÜ]{2,}[^\]]*\]|[^.;:()]{0,40}Angabe folgt[^.;)]{0,40}/g;
-const PRUEFSEITEN = { '/impressum/': 'Impressum', '/datenschutz/': 'Datenschutzerklärung', '/preise/': 'Preisseite', '/kontakt/': 'Kontaktseite' };
+const PH = /\[[A-ZÄÖÜ]{2,}[^\]]*\]|[^.;:()]{0,40}(?:Angabe folgt|to be added)[^.;)]{0,40}/g;
+const PRUEFSEITEN = { '/impressum/': 'Impressum', '/datenschutz/': 'Datenschutzerklärung', '/preise/': 'Preisseite', '/kontakt/': 'Kontaktseite', '/en/legal-notice/': 'Legal notice (EN)', '/en/privacy/': 'Privacy policy (EN)' };
 
 function sichtbarerText(html) {
   const m = html.match(/<main[^>]*>([\s\S]*?)<\/main>/);
@@ -38,7 +38,7 @@ function pruefeGoLive(cfg, htmlBySeite) {
 
   for (const [url, name] of Object.entries(PRUEFSEITEN)) {
     const html = htmlBySeite[url];
-    if (!html) { offen.push(`${name} (${url}) fehlt.`); continue; }
+    if (!html) { if (!url.startsWith('/en/')) offen.push(`${name} (${url}) fehlt.`); continue; }
     const treffer = sichtbarerText(html).match(PH);
     if (treffer) offen.push(`${name}: noch ${treffer.length} Platzhalter, z. B. ${[...new Set(treffer)].slice(0, 4).join(' | ')}`);
   }

@@ -70,6 +70,16 @@ Automatisch aus den Seitendaten erzeugt (`node tools/doku-erzeugen.js`). Title-Z
 | `/website-fuer-selbststaendige/` | Website für Selbstständige | Homepage für Selbstständige, Webdesign für Selbstständige, Website Solo-Selbstständige, Onlinepräsenz Selbstständige | Website für Selbstständige: einfach & bezahlbar | Clearwebdesign (64) | 152 |
 | `/website-unbegrenzte-seiten/` | Website mit unbegrenzten Seiten | Firmenwebsite erstellen lassen, mehrseitige Website, Website mit Unterseiten, Website alles inklusive | Website mit unbegrenzt vielen Seiten ab 499 € | Clearwebdesign (62) | 148 |
 | `/weitere-leistungen/` | Online-Marketing für kleine Unternehmen | Werbung für Handwerker, Social Media Werbung, Sichtbarkeit bei Google, Google-Unternehmensprofil einrichten lassen | Ads, SEO & Google-Profil auf Anfrage | Clearwebdesign (53) | 147 |
+| `/en/about/` | Clearwebdesign Studio about | Andrej Matic web developer, freelance web designer | About: Andrej Matic & Clearwebdesign Studio (43) | 142 |
+| `/en/ai-chatbot/` | AI chatbot for website | chatbot for business, AI automation small business, website chatbot development | AI Chatbot for Your Website from €699 | Clearwebdesign (54) | 148 |
+| `/en/contact/` | contact web designer | request website quote, free website draft | Contact: request your free website draft | Clearwebdesign (57) | 137 |
+| `/en/faq/` | website design questions | web design FAQ, website cost questions | FAQ: Websites, Pricing & AI | Clearwebdesign Studio (51) | 137 |
+| `/en/` | website design from 299 euros | web designer Germany, custom website no subscription, AI chatbot for website, free website draft | Website from €299, personally built | Clearwebdesign Studio (59) | 137 |
+| `/en/legal-notice/` | – | – | Legal notice | Clearwebdesign Studio (36) | 121 |
+| `/en/pricing/` | website pricing | website cost, website package price, website no subscription, affordable web design | Website Pricing: from €299, €499, €699 | Clearwebdesign (55) | 146 |
+| `/en/privacy/` | – | – | Privacy policy | Clearwebdesign Studio (38) | 137 |
+| `/en/services/` | web design services | website development, custom web application, AI chatbot development, SEO for small business | Web Design, Web Apps & AI Services | Clearwebdesign (51) | 152 |
+| `/en/web-applications/` | custom web application development | admin dashboard development, customer portal, booking system for website, price calculator website | Custom Web Application Development | Clearwebdesign (51) | 144 |
 | `/ratgeber/was-kostet-eine-website/` | was kostet eine Website | Website Kosten, Homepage Kosten, Kosten Webdesigner, laufende Kosten Website | Was kostet eine Website? Preise & was zählt | Clearwebdesign (60) | 154 |
 | `/ratgeber/one-page-oder-mehrseitige-website/` | One-Page oder mehrseitige Website | Onepager Vor- und Nachteile, One Page SEO, mehrseitige Website Vorteile | One-Page oder mehrseitige Website? | Clearwebdesign (51) | 152 |
 | `/ratgeber/homepage-webseite-landingpage-unterschiede/` | Unterschied Homepage Webseite Website | Was ist eine Landingpage, Website oder Webseite, Onepager Bedeutung, Internetseite Begriff | Homepage, Webseite, Landingpage: Unterschiede | Clearwebdesign (62) | 153 |
@@ -96,7 +106,7 @@ Automatisch aus den Seitendaten erzeugt (`node tools/doku-erzeugen.js`). Title-Z
 | `/website-fuer-immobilienmakler/` | Website für Immobilienmakler | Homepage Makler, Webseite Immobilienmakler erstellen lassen, Webdesign Immobilien, Maklerbüro Internetseite | Website für Immobilienmakler: Verkäufer gewinnen | Clearwebdesign (65) | 155 |
 | `/website-fuer-fitnessstudio-und-personal-trainer/` | Website für Fitnessstudio | Homepage Personal Trainer, Webseite Fitnessstudio erstellen lassen, Webdesign Fitness, Personal Trainer Internetseite | Website für Fitnessstudios & Personal Trainer | Clearwebdesign (62) | 154 |
 
-Nicht indexiert (bewusst `noindex`): `/404.html`, `/agb/`, `/kontakt/danke/`, `/kontakt/fehler/`, `/widerruf/`.
+Nicht indexiert (bewusst `noindex`): `/404.html`, `/agb/`, `/kontakt/danke/`, `/kontakt/fehler/`, `/widerruf/`, `/en/contact/error/`, `/en/contact/thank-you/`.
 
 Branchenseiten: 20 aktiv, höchste Ähnlichkeit zweier Branchenseiten 2.5 % (Grenze 30 %).
 <!-- TABELLE-ENDE -->
