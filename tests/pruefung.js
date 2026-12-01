@@ -53,6 +53,37 @@ async function funktion(browser) {
   const r404 = await ctx.request.get(LIVE + '/gibt-es-nicht/');
   pruefe('eigene 404-Seite mit Status 404', r404.status() === 404 && (await r404.text()).includes('Diese Seite gibt es leider nicht'));
 
+  // Kurzanfrage-Fenster
+  fs.writeFileSync(MAIL, '');
+  const kc = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 } });
+  const kp = await kc.newPage();
+  await kp.goto(LIVE + '/preise/', { waitUntil: 'networkidle' });
+  pruefe('Kurzanfrage-Fenster ist anfangs geschlossen', !(await kp.isVisible('[data-kurzanfrage]')));
+  await kp.evaluate(() => document.dispatchEvent(new MouseEvent('mouseout', { clientY: -2, relatedTarget: null, bubbles: true })));
+  await warte(400);
+  pruefe('Kurzanfrage-Fenster öffnet beim Verlassen der Seite', await kp.isVisible('[data-kurzanfrage]'));
+  await kp.fill('#p-name', 'Popup Kunde'); await kp.fill('#p-email', 'popup@example.org'); await kp.fill('#p-telefon', '0151 1234567'); await kp.check('#p-datenschutz');
+  await warte(4200);
+  await kp.click('[data-kurzanfrage] [data-senden]');
+  await kp.waitForSelector('[data-kurzanfrage] .formular__status.ist-ok, [data-kurzanfrage] .formular__status.ist-fehler', { timeout: 8000 });
+  const mk = mails();
+  pruefe('Kurzanfrage wird direkt verschickt (Name, E-Mail, Telefon)', await kp.isVisible('[data-kurzanfrage] .ist-ok') && mk.includes('popup@example.org') && mk.includes('0151 1234567') && mk.includes('Kurzanfrage-Fenster'), mk.slice(0, 200));
+  await kp.goto(LIVE + '/leistungen/', { waitUntil: 'networkidle' });
+  await kp.evaluate(() => document.dispatchEvent(new MouseEvent('mouseout', { clientY: -2, relatedTarget: null, bubbles: true })));
+  pruefe('Kurzanfrage-Fenster erscheint danach nicht erneut', !(await kp.isVisible('[data-kurzanfrage]')));
+  // Hell/Dunkel
+  await kp.click('[data-thema-knopf]');
+  pruefe('Hell/Dunkel-Umschalter wechselt und merkt sich die Wahl', (await kp.getAttribute('html', 'data-theme')) === 'hell' && (await kp.evaluate(() => localStorage.getItem('cw-thema'))) === 'hell');
+  await kp.reload({ waitUntil: 'networkidle' });
+  pruefe('Helle Ansicht bleibt nach Neuladen aktiv', (await kp.getAttribute('html', 'data-theme')) === 'hell');
+  await kp.click('[data-thema-knopf]');
+  // Seitenübergang
+  await kp.click('.kopf a[href="../preise/"]');
+  pruefe('Seitenübergang mit Logo wird angezeigt', await kp.evaluate(() => document.querySelector('.wechsel') && document.querySelector('.wechsel').classList.contains('ist-aktiv')));
+  await kp.waitForURL(/\/preise\/$/);
+  pruefe('Seitenübergang führt zur Zielseite', kp.url().endsWith('/preise/'));
+  await kc.close();
+
   // Cookie-Hinweis
   const cb = await browser.newContext({ ignoreHTTPSErrors: true, mitBanner: true });
   const cp = await cb.newPage();
@@ -107,6 +138,21 @@ async function funktion(browser) {
   pruefe('Hero: „Websites + KI-Systeme für Unternehmen“ ohne „lokale“', (await page.textContent('.hero__pille')).trim() === 'Websites + KI-Systeme für Unternehmen');
   pruefe('Keine Erwähnung „lokale Unternehmen“ auf der Startseite', !/lokale(n)? Unternehmen/i.test(await page.textContent('body')));
   pruefe('„Alles ist möglich“-Bereich mit 7 Karten', (await page.locator('.mglk__karte').count()) === 7);
+  pruefe('Bewertungen laufen als Band (2 Reihen, gegenläufig animiert)', (await page.locator('.rband__reihe').count()) === 2 && await page.evaluate(() => { const a = getComputedStyle(document.querySelector('.rband__reihe--rechts .rband__spur')).animationName; const b = getComputedStyle(document.querySelector('.rband__reihe--links .rband__spur')).animationName; return a === 'rband-rechts' && b === 'rband-links'; }));
+  pruefe('3D-Handy im Hero mit 3 Beispielseiten', (await page.locator('[data-handy3d] [data-screen]').count()) === 3);
+  await page.evaluate(() => window.scrollTo({ top: 500, behavior: 'instant' })); await warte(800);
+  pruefe('3D-Handy dreht sich beim Scrollen', (await page.evaluate(() => getComputedStyle(document.querySelector('[data-handy3d]')).getPropertyValue('--dreh'))).trim() !== '0.00deg');
+  pruefe('Überschriften bauen sich Buchstabe für Buchstabe auf', (await page.locator('.abschnitt-kopf h2 .z').count()) > 50);
+  // Website-Check
+  fs.writeFileSync(MAIL, '');
+  await page.locator('#website-check').scrollIntoViewIfNeeded();
+  await page.fill('#c-website-url', 'meine-firma-test.de');
+  await page.fill('#c-name', 'Check Kunde'); await page.fill('#c-email', 'check@example.org'); await page.check('#c-datenschutz');
+  await warte(4200);
+  await page.click('#website-check [data-senden]');
+  await page.waitForSelector('#website-check .formular__status.ist-ok, #website-check .formular__status.ist-fehler', { timeout: 8000 });
+  const mc = mails();
+  pruefe('Website-Check: Anfrage mit klickbarer Website-Adresse in der Mail', mc.includes('Website-Check: meine-firma-test.de') && mc.includes('https://meine-firma-test.de'), mc.slice(0, 300));
 
   // Chatbot-Demo
   await page.goto(LIVE + '/', { waitUntil: 'networkidle' });
@@ -123,7 +169,7 @@ async function funktion(browser) {
 
   // Lightbox
   await page.goto(LIVE + '/bewertungen/', { waitUntil: 'networkidle' });
-  await page.locator('.galerie__link').first().click();
+  await page.locator('ul.galerie .galerie__link').first().click();
   await warte(300);
   pruefe('Bewertungs-Lightbox öffnet', await page.isVisible('.lightbox'));
   await page.keyboard.press('ArrowRight');
@@ -140,8 +186,12 @@ async function funktion(browser) {
   pruefe('Formular: Datenschutz-Checkbox nicht vorausgewählt', !(await page.isChecked('#f-datenschutz')));
   await page.fill('#f-name', 'Testkunde Ümlaut');
   await page.fill('#f-email', 'test@example.org');
-  await page.check('input[name="leistungen[]"][value="website"]', { force: true });
-  await page.check('input[name="leistungen[]"][value="chatbot"]', { force: true });
+  pruefe('Leistungs-Auswahl ist zugeklappt, bis man sie antippt', !(await page.isVisible('[data-hauptformular] input[value="website"] + span')));
+  await page.click('[data-hauptformular] .auswahl__kopf');
+  await page.check('[data-hauptformular] input[name="leistungen[]"][value="website"]', { force: true });
+  await page.check('[data-hauptformular] input[name="leistungen[]"][value="google-profil"]', { force: true });
+  pruefe('Auswahl zeigt Anzahl und gewählte Leistungen im Kopf', (await page.textContent('[data-auswahl-zahl]')).trim() === '2' && (await page.textContent('[data-auswahl-info]')).includes('Google-Unternehmensprofil'));
+  await page.fill('#f-website-url', 'www.alte-seite-beispiel.de');
   await page.fill('#f-branche', 'Elektriker');
   await page.fill('#f-nachricht', 'Ich brauche eine Website für meinen Betrieb. Grüße, ß ä ö ü €');
   await page.check('#f-datenschutz');
@@ -150,7 +200,7 @@ async function funktion(browser) {
   await page.waitForSelector('.formular__status.ist-ok, .formular__status.ist-fehler', { timeout: 8000 });
   pruefe('Formular: Erfolgsmeldung ohne Seitenwechsel', await page.isVisible('.formular__status.ist-ok'), await page.textContent('[data-status]'));
   const m = mails();
-  pruefe('Mail in Testausgabe: Empfänger, Betreff, Reply-To, Umlaute', m.includes('"an": "clearwebdesignstudio@gmail.com"') && m.includes('Neue Anfrage über die Website: Website (unbegrenzte Seiten), KI-Chatbot') && m.includes('"Reply-To": "test@example.org"') && m.includes('ß ä ö ü €'), m.slice(0, 300));
+  pruefe('Mail in Testausgabe: Empfänger, Betreff, Reply-To, Umlaute', m.includes('"an": "clearwebdesignstudio@gmail.com"') && m.includes('Neue Anfrage über die Website: Website (unbegrenzte Seiten), Google-Unternehmensprofil einrichten/pflegen') && m.includes('https://www.alte-seite-beispiel.de') && m.includes('"Reply-To": "test@example.org"') && m.includes('ß ä ö ü €'), m.slice(0, 300));
   await ctx.close();
 
   // Kontaktformular ohne JavaScript

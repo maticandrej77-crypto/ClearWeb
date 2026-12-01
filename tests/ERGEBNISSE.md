@@ -1,5 +1,10 @@
 # Testergebnisse (Abschlussprüfung)
 
+## Update v3 (Bewertungs-Laufband, 3D-Handy, Website-Check, Kurzanfrage, Hell/Dunkel)
+- Browser-Tests gesamt: **89/89 bestanden** (neu: Laufband 2 Reihen gegenläufig, 3D-Handy dreht beim Scrollen, Buchstaben-Überschriften, aufklappbare Leistungs-Auswahl mit Zähler, Website-Check-Mail mit klickbarer Adresse, Kurzanfrage-Fenster sendet direkt und erscheint nur einmal, Hell/Dunkel merkt sich die Wahl, Seitenübergang mit Logo)
+- Gefunden und behoben: Buchstaben-Überschriften blieben unsichtbar, Feld-Symbole überschrieben, dunkle Checkboxen, helle Ansicht verschob fixierte Elemente, Kurzanfrage-Fenster stand in einer Liste (Barrierefreiheit)
+- Lighthouse mobil Startseite: Performance 93–94, Barrierefreiheit 100, Best Practices 100, CLS 0
+
 ## Update v2 (Dezember 2026, nach Änderungswünschen des Inhabers)
 - Browser-Tests gesamt: **74/74 bestanden** (neu u. a.: Handy-Menü füllt den Bildschirm und alle Punkte sind sichtbar, Cookie-Hinweis mit gleichwertigem Ablehnen/Speichern/Wiederöffnen, Kontaktformular mit Leistungs-Chips auf Start- und Kontaktseite, Chatbot-Terminauswahl mit Bestätigung, keine „lokale Unternehmen“ mehr)
 - Go-live-Test 14/14 (erkennt jetzt auch „Angabe folgt“), SEO-Prüfung ohne Fehler, Ähnlichkeit max. 2,5 % / 5,8 %

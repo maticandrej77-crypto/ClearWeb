@@ -1,58 +1,95 @@
-<form class="formular" action="/kontakt-senden.php" method="post" accept-charset="UTF-8" novalidate data-formular>
+<form class="formular" action="/kontakt-senden.php" method="post" accept-charset="UTF-8" novalidate data-formular data-hauptformular>
   <p class="form-demo" hidden data-demo-hinweis>{{@icon info}} <span>{{t.form.demo}}</span></p>
-  <div class="formular__vorteil">{{@icon bolt}} <span><strong>Kostenloser Entwurf in 1–2 Tagen.</strong> Unverbindlich – bezahlt wird erst, wenn Sie zufrieden sind.</span></div>
-  <fieldset class="formular__wahl">
-    <legend>Was darf ich für Sie umsetzen? <small>(Mehrfachauswahl möglich)</small></legend>
-    <div class="wahl-chips">
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="onepage"><span>One-Page-Website <em>ab {{@preis onepage}}</em></span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="website"><span>Website, unbegrenzte Seiten <em>ab {{@preis website}}</em></span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="ki"><span>Website + KI-Systeme <em>ab {{@preis ki}}</em></span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="chatbot"><span>KI-Chatbot</span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="ki-system"><span>KI-Automatisierung</span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="portal"><span>Admin- / Login-Bereich</span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="rechner"><span>Rechner / Buchungssystem</span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="shop"><span>Online-Shop</span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="landingpage"><span>Landingpage</span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="relaunch"><span>Neue Website statt alter</span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="seo"><span>Top-SEO / Google</span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="meta-ads"><span>Meta Ads</span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="google-ads"><span>Google Ads</span></label>
-      <label class="wahl"><input type="checkbox" name="leistungen[]" value="frage"><span>Erst mal eine Frage</span></label>
+  <div class="formular__kopf">
+    <span class="formular__kopf-ic">{{@icon bolt}}</span>
+    <span><strong>In 1 Minute zum kostenlosen Entwurf</strong><small>Entwurf in 1–2 Tagen · bezahlt wird erst, wenn Sie zufrieden sind</small></span>
+  </div>
+
+  <details class="auswahl" data-auswahl>
+    <summary class="auswahl__kopf">
+      <span class="auswahl__titel">Was darf ich für Sie umsetzen?<small data-auswahl-info>Tippen zum Auswählen – Mehrfachauswahl möglich</small></span>
+      <span class="auswahl__zahl" data-auswahl-zahl hidden>0</span>
+      <span class="auswahl__pfeil" aria-hidden="true"></span>
+    </summary>
+    <div class="auswahl__panel">
+      <fieldset class="auswahl__gruppe">
+        <legend>{{@icon device}} Websites</legend>
+        <div class="wahl-chips">
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="onepage"><span>One-Page-Website <em>ab {{@preis onepage}}</em></span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="website"><span>Website, unbegrenzte Seiten <em>ab {{@preis website}}</em></span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="ki"><span>Website + KI-Systeme <em>ab {{@preis ki}}</em></span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="landingpage"><span>Landingpage</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="relaunch"><span>Neue Website statt alter</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="auswahl__gruppe">
+        <legend>{{@icon spark}} KI &amp; Systeme</legend>
+        <div class="wahl-chips">
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="chatbot"><span>KI-Chatbot</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="ki-system"><span>KI-Automatisierung</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="portal"><span>Admin- / Login-Bereich</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="rechner"><span>Rechner / Buchungssystem</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="shop"><span>Online-Shop</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="auswahl__gruppe">
+        <legend>{{@icon search}} Sichtbarkeit &amp; Werbung</legend>
+        <div class="wahl-chips">
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="seo"><span>Top-SEO / Google</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="google-profil"><span>Google-Unternehmensprofil einrichten &amp; pflegen</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="meta-ads"><span>Meta Ads</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="google-ads"><span>Google Ads</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="auswahl__gruppe">
+        <legend>{{@icon chat}} Sonstiges</legend>
+        <div class="wahl-chips">
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="check"><span>Kostenloser Website-Check</span></label>
+          <label class="wahl"><input type="checkbox" name="leistungen[]" value="frage"><span>Erst mal eine Frage</span></label>
+        </div>
+      </fieldset>
     </div>
-  </fieldset>
+  </details>
+
   <div class="formular__raster">
-    <div class="feld">
+    <div class="feld feld--ic feld--ic-name">
       <label for="f-name">{{t.form.name}} <span class="pflicht" aria-hidden="true">*</span></label>
-      <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="f-name-fehler">
-      <p class="feld__fehler" id="f-name-fehler" data-fehler-fuer="name">Bitte geben Sie Ihren Namen an.</p>
+      <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="f-name-fehler">
+      <p class="feld__fehler" id="f-name-fehler">Bitte geben Sie Ihren Namen an.</p>
     </div>
-    <div class="feld">
+    <div class="feld feld--ic feld--ic-mail">
       <label for="f-email">{{t.form.email}} <span class="pflicht" aria-hidden="true">*</span></label>
       <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" aria-describedby="f-email-fehler">
-      <p class="feld__fehler" id="f-email-fehler" data-fehler-fuer="email">Bitte geben Sie eine gültige E-Mail-Adresse an.</p>
+      <p class="feld__fehler" id="f-email-fehler">Bitte geben Sie eine gültige E-Mail-Adresse an.</p>
     </div>
-    <div class="feld">
+    <div class="feld feld--ic feld--ic-tel">
       <label for="f-telefon">{{t.form.telefon}}</label>
       <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
     </div>
-    <div class="feld">
+    <div class="feld feld--ic feld--ic-web">
+      <label for="f-website-url">Ihre aktuelle Website (optional)</label>
+      <input id="f-website-url" name="website_url" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="www.ihre-firma.de" aria-describedby="f-website-url-fehler">
+      <p class="feld__fehler" id="f-website-url-fehler">Bitte prüfen Sie die Adresse, z. B. www.ihre-firma.de</p>
+    </div>
+    <div class="feld feld--breit feld--ic feld--ic-branche">
       <label for="f-branche">{{t.form.branche}}</label>
-      <input id="f-branche" name="branche" type="text" maxlength="100" autocomplete="organization-title">
+      <input id="f-branche" name="branche" type="text" maxlength="100" autocomplete="organization-title" placeholder="z. B. Malerbetrieb, Restaurant, Online-Shop">
     </div>
     <div class="feld feld--breit">
       <label for="f-nachricht">{{t.form.nachricht}} <span class="pflicht" aria-hidden="true">*</span></label>
       <textarea id="f-nachricht" name="nachricht" rows="5" required minlength="10" maxlength="5000" placeholder="Zum Beispiel: Ich habe einen Malerbetrieb und brauche eine Website mit Online-Terminanfrage." aria-describedby="f-nachricht-fehler"></textarea>
-      <p class="feld__fehler" id="f-nachricht-fehler" data-fehler-fuer="nachricht">Bitte schreiben Sie kurz, worum es geht (mindestens 10 Zeichen).</p>
+      <p class="feld__fehler" id="f-nachricht-fehler">Bitte schreiben Sie kurz, worum es geht (mindestens 10 Zeichen).</p>
     </div>
     <div class="feld feld--hp" aria-hidden="true">
       <label for="f-website">Bitte dieses Feld leer lassen</label>
       <input id="f-website" name="firmen_webadresse" type="text" tabindex="-1" autocomplete="off">
     </div>
     <input type="hidden" name="token" value="" data-token>
+    <input type="hidden" name="quelle" value="Kontaktformular">
     <div class="feld feld--breit feld--check">
       <input id="f-datenschutz" name="datenschutz" type="checkbox" value="ja" required aria-describedby="f-datenschutz-fehler">
       <label for="f-datenschutz">{{{t.form.datenschutz}}} <span class="pflicht" aria-hidden="true">*</span></label>
-      <p class="feld__fehler" id="f-datenschutz-fehler" data-fehler-fuer="datenschutz">Bitte bestätigen Sie die Datenschutzhinweise.</p>
+      <p class="feld__fehler" id="f-datenschutz-fehler">Bitte bestätigen Sie die Datenschutzhinweise.</p>
     </div>
   </div>
   <p class="formular__pflicht"><span aria-hidden="true">*</span> {{t.form.pflicht}}</p>

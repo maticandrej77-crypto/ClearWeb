@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 const EMPFAENGER   = 'clearwebdesignstudio@gmail.com';
 const ABSENDER     = 'noreply@example.invalid';
-const GEHEIM       = 'f714b3190c9f66f454f9afb737a22517b685a98114cc0b88';      // zufälliger Schlüssel nur für das Zeit-Token, kein Passwort
+const GEHEIM       = '68c5c38f484764b24079e3d5404d0560192e8046a6ff5b76';      // zufälliger Schlüssel nur für das Zeit-Token, kein Passwort
 const MIN_SEKUNDEN = 4;                 // schneller kann ein Mensch das Formular nicht ausfüllen
 const MAX_ALTER    = 7200;              // Token ist 2 Stunden gültig
 const MAX_PRO_SITZUNG = 3;              // höchstens 3 Anfragen …
@@ -104,6 +104,13 @@ $email     = einzeilig(sauber((string) ($_POST['email'] ?? ''), 160));
 $telefon   = einzeilig(sauber((string) ($_POST['telefon'] ?? ''), 40));
 $branche   = einzeilig(sauber((string) ($_POST['branche'] ?? ''), 100));
 $nachricht = sauber((string) ($_POST['nachricht'] ?? ''), 5000);
+$kurzform  = ($_POST['kurzform'] ?? '') === '1';
+$quelle    = einzeilig(sauber((string) ($_POST['quelle'] ?? ''), 40));
+$webseite  = einzeilig(sauber((string) ($_POST['website_url'] ?? ''), 200));
+if ($webseite !== '' && !preg_match('~^https?://~i', $webseite)) $webseite = 'https://' . $webseite;
+if ($kurzform && mb_strlen($nachricht) < 10) {
+    $nachricht = 'Kurzanfrage über ' . ($quelle !== '' ? $quelle : 'die Website') . ': Bitte melden Sie sich wegen eines kostenlosen Entwurfs.';
+}
 $datenschutz = ($_POST['datenschutz'] ?? '') === 'ja';
 
 $pakete = [
@@ -111,6 +118,7 @@ $pakete = [
     'chatbot' => 'KI-Chatbot', 'ki-system' => 'KI-Automatisierung', 'portal' => 'Admin-/Login-Bereich',
     'rechner' => 'Rechner/Buchungssystem', 'shop' => 'Online-Shop', 'landingpage' => 'Landingpage',
     'relaunch' => 'Relaunch', 'seo' => 'Top-SEO', 'meta-ads' => 'Meta Ads', 'google-ads' => 'Google Ads',
+    'google-profil' => 'Google-Unternehmensprofil einrichten/pflegen', 'check' => 'Website-Check',
     'frage' => 'Allgemeine Frage',
 ];
 // Auswahl: mehrere Leistungen (leistungen[]) oder ein einzelnes Feld „paket“ (ältere Formulare)
@@ -130,6 +138,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n,;<>"]/', $e
 if (mb_strlen($nachricht) < 10) $fehler[] = 'nachricht';
 if (!$datenschutz) $fehler[] = 'datenschutz';
 if ($gewaehlt === null) $fehler[] = 'leistungen';
+if ($webseite !== '' && (!filter_var($webseite, FILTER_VALIDATE_URL) || !preg_match('~^https?://[^\s/$.?#][^\s]*$~i', $webseite))) $fehler[] = 'website';
 if ($telefon !== '' && !preg_match('/^[0-9 +()\/.\-]{4,40}$/', $telefon)) $fehler[] = 'telefon';
 if ($fehler) {
     antwort(false, 'Bitte prüfen Sie Ihre Eingaben (' . implode(', ', $fehler) . ').', 422);
@@ -138,6 +147,8 @@ if ($fehler) {
 // ---------- E-Mail zusammenstellen ----------
 $paketName = $gewaehlt ? implode(', ', $gewaehlt) : 'Nicht angegeben';
 $betreff = 'Neue Anfrage über die Website: ' . $paketName;
+if (isset($gewaehlt['check']) && $webseite !== '') $betreff = 'Website-Check: ' . (parse_url($webseite, PHP_URL_HOST) ?: $webseite);
+$betreff = mb_substr($betreff, 0, 150);
 $text = "Neue Anfrage über das Kontaktformular\n"
       . "=====================================\n\n"
       . "Name:     {$name}\n"
@@ -145,6 +156,8 @@ $text = "Neue Anfrage über das Kontaktformular\n"
       . 'Telefon:  ' . ($telefon !== '' ? $telefon : '-') . "\n"
       . "Wunsch:   {$paketName}\n"
       . 'Branche:  ' . ($branche !== '' ? $branche : '-') . "\n"
+      . 'Website:  ' . ($webseite !== '' ? $webseite . '  (zum Ansehen anklicken)' : '-') . "\n"
+      . 'Quelle:   ' . ($quelle !== '' ? $quelle : 'Kontaktformular') . "\n"
       . 'Datum:    ' . date('d.m.Y H:i') . "\n\n"
       . "Nachricht:\n----------\n{$nachricht}\n\n"
       . "Datenschutzhinweise bestätigt: ja\n"

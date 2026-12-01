@@ -145,9 +145,9 @@ const helfer = {
   marquee() { return renderMarquee(); },
   ratgeberliste() { return renderRatgeberListe(); },
   weitereleistungen() {
-    return `<div class="grid-3">${cfg.WEITERE_LEISTUNGEN.map((w) => `<a class="card card--link tilt" href="${w.url}"><span class="card__kicker">${esc(w.preis)}</span><h3>${esc(w.name)}</h3><span class="card__more">${t.mehr} ${icon('arrow')}</span></a>`).join('')}</div>`;
+    return `<div class="grid-${cfg.WEITERE_LEISTUNGEN.length % 2 === 0 ? '2' : '3'}">${cfg.WEITERE_LEISTUNGEN.map((w) => `<a class="card card--link tilt" href="${w.url}"><span class="card__kicker">${esc(w.preis)}</span><h3>${esc(w.name)}</h3><span class="card__more">${t.mehr} ${icon('arrow')}</span></a>`).join('')}</div>`;
   },
-  galerie(a) { return renderGalerie(a[0] ? Number(a[0]) : 0); },
+  galerie(a) { return a[0] === 'band' ? renderBand() : renderGalerie(a[0] ? Number(a[0]) : 0); },
   referenzen() { return renderReferenzen(); },
   kontaktformular() { return renderTpl(baustein('kontaktformular'), {}); },
   cfg: (a) => esc(get(cfg, a[0])),
@@ -313,6 +313,22 @@ function renderGalerie(limit) {
   ${b.branche || b.monat ? `<p class="galerie__meta">${[b.branche, b.monat].filter(Boolean).map(esc).join(' · ')}</p>` : ''}
 </li>`).join('')}</ul>
 <p class="galerie__hinweis">${icon('shield')} <span>Mit Zustimmung der Kunden veröffentlicht, persönliche Daten unkenntlich gemacht.</span></p>`;
+}
+
+function renderBand() {
+  if (!cfg.SHOW_REVIEWS) return '';
+  const liste = bewertungen.bewertungen.filter((b) => b.aktiv !== false).map((b, i) => ({ ...b, i }));
+  const haelfte = Math.ceil(liste.length / 2);
+  const reihen = [liste.slice(0, haelfte), liste.slice(haelfte)];
+  const karte = (b, kopie) => `<li class="rband__item"${kopie ? ' aria-hidden="true"' : ''}>
+  <a class="galerie__link rband__link" href="/assets/bewertungen/${b.datei}-1080.jpg" data-gross="/assets/bewertungen/${b.datei}-1080.webp" data-index="${b.i}"${kopie ? ' tabindex="-1"' : ''} aria-label="Screenshot vergrößern: ${esc(b.alt)}">
+    <picture><source type="image/webp" srcset="/assets/bewertungen/${b.datei}-540.webp"><img src="/assets/bewertungen/${b.datei}-540.jpg" width="540" height="${Math.round(b.hoehe * 540 / b.breite)}" alt="${kopie ? '' : esc(b.alt)}" loading="lazy" decoding="async"></picture>
+  </a>
+</li>`;
+  return `<div class="rband" data-galerie>
+${reihen.map((r, n) => `<div class="rband__reihe rband__reihe--${n ? 'links' : 'rechts'}"><ul class="rband__spur">${r.map((b) => karte(b, false)).join('')}${r.map((b) => karte(b, true)).join('')}</ul></div>`).join('\n')}
+</div>
+<p class="galerie__hinweis">${icon('shield')} <span>Mit Zustimmung der Kunden veröffentlicht, persönliche Daten unkenntlich gemacht. Antippen zum Vergrößern.</span></p>`;
 }
 
 function renderReferenzen() {
@@ -530,7 +546,7 @@ function seiteRendern(s, modus, assets) {
 
   const ctx = {
     titel, beschreibung, robots, hreflang, og: abs(og), ogtitel: m.ogtitel || titel,
-    canonical: abs(s.url), css: assets.css, js: assets.js, body, brotkrumen: crumbHtml,
+    canonical: abs(s.url), css: assets.css, js: assets.js, thema: assets.thema, body, brotkrumen: crumbHtml,
     schema: schemaFuer(s, crumbs, titel, beschreibung),
     bodyklasse: (m.bodyklasse || '') + (s.url === '/' ? ' ist-start' : ''),
     modus: modus.name, demo: modus.name === 'preview' ? 'true' : 'false',
@@ -645,7 +661,7 @@ function baue() {
   const cssRoh = lies(path.join(SRC, 'assets', 'css', 'style.css'));
   const css = minCss(cssRoh);
   const jsRoh = lies(path.join(SRC, 'assets', 'js', 'main.js'));
-  const assets = { css: `/assets/css/style.css?v=${hash(css)}`, js: `/assets/js/main.js?v=${hash(jsRoh)}` };
+  const assets = { css: `/assets/css/style.css?v=${hash(css)}`, js: `/assets/js/main.js?v=${hash(jsRoh)}`, thema: `/assets/js/thema.js?v=${hash(lies(path.join(SRC, 'assets', 'js', 'thema.js')))}` };
 
   // 2) Ähnlichkeitsprüfung der Branchenseiten (vor dem Schreiben)
   const probe = { name: 'probe', indexierbar: false };
@@ -690,7 +706,7 @@ function baue() {
       if (s.url === '/404.html') html = relativiere(html, s.url, BASIS);
       else html = relativiere(html, s.url);
       if (modus.name === 'preview') {
-        html = html.replace(/action="[^"]*kontakt-senden\.php" method="post"/, 'action="#" method="get" data-demo="true"')
+        html = html.replace(/action="[^"]*kontakt-senden\.php" method="post"/g, 'action="#" method="get" data-demo="true"')
           .replace(/hidden data-demo-hinweis/g, 'data-demo-hinweis');
       }
       const ziel = s.url.endsWith('.html') ? path.join(modus.ordner, s.url) : path.join(modus.ordner, s.url, 'index.html');

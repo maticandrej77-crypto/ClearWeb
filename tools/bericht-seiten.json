@@ -419,13 +419,14 @@
   },
   {
     "url": "/weitere-leistungen/",
-    "titel": "Meta Ads, Google Ads & SEO auf Anfrage | Clearwebdesign",
-    "beschreibung": "Zusätzlich zu Ihrer Website: Meta Ads, Google Ads und SEO-Betreuung auf Anfrage. Nicht in den Paketen enthalten, Preis individuell. Jetzt anfragen.",
+    "titel": "Ads, SEO & Google-Profil auf Anfrage | Clearwebdesign",
+    "beschreibung": "Zusätzlich zu Ihrer Website: Meta Ads, Google Ads, SEO-Betreuung und Google-Unternehmensprofil einrichten & pflegen. Preis individuell auf Anfrage.",
     "keyword": "Online-Marketing für kleine Unternehmen",
     "neben": [
       "Werbung für Handwerker",
       "Social Media Werbung",
-      "Sichtbarkeit bei Google"
+      "Sichtbarkeit bei Google",
+      "Google-Unternehmensprofil einrichten lassen"
     ],
     "index": true,
     "datei": "src/seiten/weitere-leistungen.html"
