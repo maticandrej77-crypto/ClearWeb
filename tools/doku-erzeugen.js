@@ -13,7 +13,7 @@ const bericht = require('./bericht-seiten.json');
 const branchen = require('./bericht-branchen.json');
 
 // ---------- PLATZHALTER.md
-const RE = /\[[A-ZÄÖÜ]{2,}[^\]\n]*\]/g;
+const RE = /\[[A-ZÄÖÜ]{2,}[^\]\n]*\]|[^"<>.;:()]{0,50}Angabe folgt[^"<>.;)]{0,40}/g;
 const treffer = [];
 (function lauf(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {

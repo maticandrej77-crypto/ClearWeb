@@ -44,7 +44,7 @@ pruefe('GO_LIVE=true, aber Platzhalter offen: bleibt noindex', /content="noindex
 pruefe('… und Build meldet verständlich, was fehlt', /GO-LIVE-SCHUTZ aktiv/.test(out2) && /Impressum: noch/.test(out2));
 let cli = '';
 try { execFileSync(process.execPath, ['tools/check-golive.js'], { cwd: d, encoding: 'utf8' }); } catch (e) { cli = e.stdout; }
-pruefe('check-golive (eigenständig) listet offene Punkte', /Noch offen/.test(cli) && /PLZ/.test(cli));
+pruefe('check-golive (eigenständig) listet offene Punkte', /Noch offen/.test(cli) && /Angabe folgt/.test(cli));
 fs.rmSync(d, { recursive: true, force: true });
 
 // Szenario 3: alles ausgefüllt (Testwerte nur in der Kopie)
@@ -58,11 +58,12 @@ Object.assign(cfg, {
   HOSTING_DOMAIN_HINWEIS: 'Test.', STAND_RECHTSTEXTE: '01.01.2027'
 });
 cfg.ANSCHRIFT_IMPRESSUM.plz = '15316';
+cfg.KLEINUNTERNEHMER_HINWEIS = '';
 cfg.INKLUSIVLEISTUNGEN.forEach((x) => (x.bestaetigt = true));
 cfg.NICHT_ENTHALTEN.forEach((x) => (x.bestaetigt = true));
 fs.writeFileSync(cfgPfad, JSON.stringify(cfg, null, 2));
 const ds = path.join(d, 'src', 'seiten', 'datenschutz.html');
-fs.writeFileSync(ds, fs.readFileSync(ds, 'utf8').replace(/\[[A-ZÄÖÜ]{2,}[^\]]*\]/g, 'Testtext'));
+fs.writeFileSync(ds, fs.readFileSync(ds, 'utf8').replace(/\[[A-ZÄÖÜ]{2,}[^\]]*\]/g, 'Testtext').replace(/Angabe folgt/g, 'Test GmbH'));
 const out3 = bauen(d);
 const start = lies(d, 'index.html');
 pruefe('Alles ausgefüllt: Startseite indexierbar', /content="index, follow/.test(start), out3.split('\n').slice(-8).join(' | '));

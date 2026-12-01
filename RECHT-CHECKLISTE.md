@@ -24,11 +24,11 @@
 - [ ] E-Mail-Empfang über Gmail (Google): Drittlandübermittlung, Verträge, ggf. Wechsel auf ein Postfach der eigenen Domain erwägen.
 - [ ] WhatsApp-Hinweis prüfen lassen; ebenso die Nutzung von WhatsApp Business für Kundenkommunikation.
 - [ ] Sitzungs-Cookie beim Formular (Rate-Limit) – in der Datenschutzerklärung beschrieben, Formulierung prüfen.
-- [ ] Wenn später Statistik oder externe Medien dazukommen: Consent-Modul einschalten (`CONSENT_AKTIV`) und Texte anpassen.
+- [ ] Cookie-Hinweis ist aktiv (gleichwertiges Ablehnen, keine vorausgewählten Haken, jederzeit änderbar). Wenn später Statistik oder externe Medien dazukommen: Dienste erst nach Einwilligung laden und Datenschutzerklärung ergänzen.
 
 ## Verträge mit Kunden
-- [ ] **AGB** erstellen lassen (Werk-/Dienstleistung, Abnahme, Mitwirkung, Nutzungsrechte, Haftung, Gerichtsstand bei Sitz außerhalb der EU).
-- [ ] **Widerrufsbelehrung** für Verbraucher nach gesetzlichem Muster + Muster-Widerrufsformular; Regelung bei vorzeitigem Leistungsbeginn.
+- [ ] **AGB** sind ausformuliert (kostenloser Entwurf, Zahlung nach Abnahme, Nutzungsrechte, Haftung) – vor Verwendung anwaltlich prüfen lassen, v. a. wegen Sitz außerhalb der EU.
+- [ ] **Widerrufsbelehrung** nach gesetzlichem Muster inkl. Muster-Formular ist eingebaut – prüfen lassen.
 - [ ] Umfang und Kosten späterer Änderungen festlegen („Wir lassen Sie nicht allein“ ist bewusst als Haltung formuliert, nicht als Zusage).
 - [ ] Wer registriert die Domain, auf wessen Namen? Wer ist Vertragspartner beim Hosting?
 
@@ -37,6 +37,14 @@
 - [ ] „Einmal bezahlen, kein Abo“ – stimmt das für alle Pakete? (Startseiten-H1)
 - [ ] „Alles dabei“ beim 499-€-Paket – Inklusivliste bestätigen.
 - [ ] Werbeaussagen: keine Garantien, kein „kostenlos“/„für immer“ ohne Bestätigung (auf der Website derzeit nur in verneinter/erklärender Form verwendet).
+
+## Werbeaussagen (neu, vom Inhaber bestätigt – Nachweise bereithalten)
+Nach dem Wettbewerbsrecht (UWG) müssen Werbeaussagen wahr und im Streitfall belegbar sein. Bitte Nachweise sammeln für:
+- [ ] „50+ Projekte/Referenzen“ (Liste der Projekte)
+- [ ] „100 % zufriedene Kunden“ (z. B. Kundenrückmeldungen; bei der ersten Beschwerde Aussage anpassen)
+- [ ] „Mehrere Kunden auf Platz 1 bei Google“ (Screenshots mit Datum und Suchbegriff)
+- [ ] „24/7 erreichbar“, „kostenloser Entwurf in 1–2 Tagen“, „Bezahlung erst bei Zufriedenheit“ – müssen im Alltag eingehalten werden
+- [ ] „Seit Jahren“ – keine konkrete Jahreszahl genannt; falls gewünscht, ergänzen
 
 ## Bewertungen und Referenzen
 - [ ] **Einwilligung** jedes Kunden zur Veröffentlichung seines WhatsApp-Screenshots dokumentieren → `BEWERTUNGEN_EINWILLIGUNG_BESTAETIGT: true`.

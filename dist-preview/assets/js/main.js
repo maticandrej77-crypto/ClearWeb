@@ -83,6 +83,28 @@
     });
   } else { reveals.forEach(function (el) { el.classList.add('ist-da'); }); }
 
+  /* ---------- Zahlen zählen hoch (z. B. 50+, 100 %) ---------- */
+  var zaehler = $$('[data-zaehlen]');
+  if (zaehler.length && 'IntersectionObserver' in window && !weniger) {
+    var zio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        zio.unobserve(e.target);
+        var el = e.target, original = el.textContent, m = original.match(/^(\d+)(.*)$/);
+        if (!m) return;
+        var ziel = parseInt(m[1], 10), rest = m[2], start = null;
+        var schritt = function (ts) {
+          if (!start) start = ts;
+          var f = Math.min(1, (ts - start) / 1400), w = 1 - Math.pow(1 - f, 3);
+          el.textContent = Math.round(ziel * w) + rest;
+          if (f < 1) requestAnimationFrame(schritt); else el.textContent = original;
+        };
+        requestAnimationFrame(schritt);
+      });
+    }, { threshold: 0.6 });
+    zaehler.forEach(function (z) { zio.observe(z); });
+  }
+
   /* ---------- Ablauf-Linie wächst beim Scrollen ---------- */
   var ablauf = $$('.ablauf li');
 
@@ -199,25 +221,39 @@
     zeige(0);
   });
 
-  /* ---------- Chatbot-Demo (regelbasiert, nur im Browser) ---------- */
+  /* ---------- Chatbot-Demo (regelbasiert, nur im Browser, keine Datenübertragung) ---------- */
   $$('[data-chatdemo]').forEach(function (demo) {
     var verlauf = $('[data-chat-verlauf]', demo);
+    var zeit = function () { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
+    var blase = function (art, html, text) {
+      var m = document.createElement('div');
+      m.className = 'msg msg--' + art;
+      var inhalt = document.createElement(art === 'ich' ? 'p' : 'div');
+      if (text) inhalt.textContent = text; else inhalt.innerHTML = html;
+      m.appendChild(inhalt);
+      var t = document.createElement('time'); t.textContent = zeit(); m.appendChild(t);
+      verlauf.appendChild(m);
+      verlauf.scrollTop = verlauf.scrollHeight;
+      return m;
+    };
+    var antworten = function (frageText, antwortHtml) {
+      blase('ich', null, frageText);
+      var tippt = document.createElement('div'); tippt.className = 'msg msg--tippt'; tippt.setAttribute('aria-label', 'Assistent schreibt'); tippt.innerHTML = '<i></i><i></i><i></i>';
+      verlauf.appendChild(tippt); verlauf.scrollTop = verlauf.scrollHeight;
+      setTimeout(function () { tippt.remove(); blase('bot', antwortHtml); }, weniger ? 50 : 950);
+    };
     $$('[data-frage]', demo).forEach(function (knopf) {
       knopf.addEventListener('click', function () {
-        var antwort = knopf.closest('.chatdemo__paar').querySelector('dd').textContent;
         knopf.disabled = true;
-        var ich = document.createElement('p'); ich.className = 'msg msg--ich'; ich.textContent = knopf.textContent;
-        verlauf.appendChild(ich);
-        var tippt = document.createElement('p'); tippt.className = 'msg msg--tippt'; tippt.setAttribute('aria-label', 'Assistent schreibt'); tippt.innerHTML = '<i></i><i></i><i></i>';
-        verlauf.appendChild(tippt);
-        verlauf.scrollTop = verlauf.scrollHeight;
-        setTimeout(function () {
-          tippt.remove();
-          var bot = document.createElement('p'); bot.className = 'msg msg--bot'; bot.textContent = antwort;
-          verlauf.appendChild(bot);
-          verlauf.scrollTop = verlauf.scrollHeight;
-        }, weniger ? 50 : 900);
+        antworten(knopf.textContent.trim(), knopf.closest('.chatdemo__paar').querySelector('dd').innerHTML);
       });
+    });
+    verlauf.addEventListener('click', function (e) {
+      var k = e.target.closest('[data-folge]'); if (!k || k.disabled) return;
+      var dd = $('dd[data-antwort="' + k.getAttribute('data-folge') + '"]', demo); if (!dd) return;
+      $$('[data-folge]', k.parentNode).forEach(function (x) { x.disabled = true; });
+      k.classList.add('ist-gewaehlt');
+      antworten(k.textContent.trim(), dd.innerHTML);
     });
   });
 
@@ -274,8 +310,10 @@
     var status = $('[data-status]', formular);
     var senden = $('[data-senden]', formular);
     var params = new URLSearchParams(window.location.search);
-    var sel = $('#f-paket', formular);
-    if (params.get('paket') && sel && $('option[value="' + params.get('paket').replace(/[^a-z-]/g, '') + '"]', sel)) sel.value = params.get('paket');
+    if (params.get('paket')) {
+      var chip = $('input[name="leistungen[]"][value="' + params.get('paket').replace(/[^a-z-]/g, '') + '"]', formular);
+      if (chip) chip.checked = true;
+    }
     if (params.get('branche')) $('#f-branche', formular).value = params.get('branche').slice(0, 100);
     if (params.get('info')) $('#f-nachricht', formular).value = params.get('info').slice(0, 600) + '\n\n';
     if (params.get('fehler')) { status.className = 'formular__status ist-fehler'; status.innerHTML = '<strong>Bitte prüfen Sie Ihre Eingaben.</strong> Pflichtfelder fehlen oder sind ungültig. Alternativ erreichen Sie uns direkt per WhatsApp, Telefon oder E-Mail.'; }

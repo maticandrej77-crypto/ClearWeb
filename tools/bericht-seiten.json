@@ -11,7 +11,7 @@
   {
     "url": "/agb/",
     "titel": "Allgemeine Geschäftsbedingungen | Clearwebdesign Studio",
-    "beschreibung": "Allgemeine Geschäftsbedingungen von Clearwebdesign Studio für die Erstellung von Websites und KI-Systemen (Entwurf).",
+    "beschreibung": "Allgemeine Geschäftsbedingungen von Clearwebdesign Studio für die Erstellung von Websites, Web-Anwendungen und KI-Systemen.",
     "keyword": "",
     "neben": [],
     "index": false,
@@ -54,7 +54,7 @@
   {
     "url": "/faq/",
     "titel": "Häufige Fragen zu Website, Preisen & KI | Clearwebdesign",
-    "beschreibung": "Antworten auf häufige Fragen: Was kostet eine Website, gibt es ein Abo, wie läuft die Zusammenarbeit, was kann ein KI-Chatbot? Kurz und ehrlich beantwortet.",
+    "beschreibung": "Häufige Fragen: Was kostet eine Website, wann zahle ich, wie schnell kommt der kostenlose Entwurf, was ist mit KI alles möglich? Kurz beantwortet.",
     "keyword": "Website erstellen Fragen",
     "neben": [
       "FAQ Webdesign",
@@ -66,7 +66,7 @@
   },
   {
     "url": "/google-ads-einrichten-lassen/",
-    "titel": "Google Ads einrichten lassen für lokale Betriebe | Clearwebdesign",
+    "titel": "Google Ads einrichten lassen | Clearwebdesign",
     "beschreibung": "Google Ads einrichten lassen: Suchanzeigen für Menschen, die gerade nach Ihrer Leistung suchen. Suchbegriffe, Budget, Zielseite. Preis auf Anfrage.",
     "keyword": "Google Ads einrichten lassen",
     "neben": [
@@ -105,17 +105,34 @@
   {
     "url": "/",
     "titel": "Website ab 299 €, persönlich betreut | Clearwebdesign Studio",
-    "beschreibung": "Websites für lokale Unternehmen und Selbstständige: One-Page ab 299 €, unbegrenzt viele Seiten ab 499 €, mit KI-Chatbot ab 699 €. Einmal zahlen, kein Abo.",
+    "beschreibung": "Websites & KI-Systeme für Unternehmen: ab 299 €, selbst programmiert. Kostenloser Entwurf in 1–2 Tagen, Bezahlung erst, wenn Sie zufrieden sind.",
     "keyword": "Website ab 299 Euro",
     "neben": [
       "Clearwebdesign Studio",
       "Webdesign Studio",
       "Website ohne Abo",
-      "Webdesigner für kleine Unternehmen",
-      "KI-Agentur"
+      "Webdesigner für Unternehmen",
+      "KI-Agentur",
+      "kostenloser Website-Entwurf"
     ],
     "index": true,
     "datei": "src/seiten/index.html"
+  },
+  {
+    "url": "/individuelle-webanwendungen/",
+    "titel": "Webanwendung programmieren lassen | Clearwebdesign",
+    "beschreibung": "Admin-Bereich, Kundenportal, Login, Preisrechner, Buchungssystem oder Shop programmieren lassen. Individuell, ohne Baukasten. Kostenloser Entwurf in 1–2 Tagen.",
+    "keyword": "Webanwendung programmieren lassen",
+    "neben": [
+      "Admin-Bereich programmieren lassen",
+      "Kundenportal erstellen lassen",
+      "Buchungssystem für Website",
+      "Preisrechner für Website",
+      "Login-Bereich Website",
+      "Onlineshop erstellen lassen"
+    ],
+    "index": true,
+    "datei": "src/seiten/individuelle-webanwendungen.html"
   },
   {
     "url": "/ki-chatbot-fuer-website/",
@@ -194,7 +211,7 @@
     "url": "/leistungen/",
     "titel": "Webdesign & KI-Leistungen im Überblick | Clearwebdesign",
     "beschreibung": "Alle Leistungen auf einen Blick: Website, Homepage, Landingpage, One-Page, KI-Chatbot und KI-Systeme. Dazu Meta Ads, Google Ads und SEO auf Anfrage.",
-    "keyword": "Webdesigner für lokale Unternehmen",
+    "keyword": "Webdesigner für Unternehmen",
     "neben": [
       "Webdesign Leistungen",
       "Webdesign Studio",
@@ -207,7 +224,7 @@
   {
     "url": "/meta-ads-fuer-unternehmen/",
     "titel": "Meta Ads für Unternehmen: Facebook & Instagram | Clearwebdesign",
-    "beschreibung": "Meta Ads für lokale Unternehmen: Werbung auf Facebook und Instagram planen, einrichten und auswerten lassen. Ohne Erfolgsversprechen, Preis auf Anfrage.",
+    "beschreibung": "Meta Ads für Unternehmen: Werbung auf Facebook und Instagram planen, einrichten und auswerten lassen. Ohne Erfolgsversprechen, Preis auf Anfrage.",
     "keyword": "Meta Ads für Unternehmen",
     "neben": [
       "Facebook Werbung schalten lassen",
@@ -262,7 +279,7 @@
   },
   {
     "url": "/seo-betreuung-fuer-websites/",
-    "titel": "SEO-Betreuung für Ihre Website | Clearwebdesign",
+    "titel": "Top-SEO & SEO-Betreuung für Websites | Clearwebdesign",
     "beschreibung": "SEO-Betreuung für kleine Unternehmen: Inhalte, Technik und lokale Sichtbarkeit Schritt für Schritt verbessern. Ehrlich, ohne Ranking-Garantie.",
     "keyword": "SEO-Betreuung",
     "neben": [
@@ -277,11 +294,12 @@
   {
     "url": "/ueber-uns/",
     "titel": "Über uns: Andrej Matic & Clearwebdesign Studio",
-    "beschreibung": "Wer hinter Clearwebdesign Studio steht: Inhaber Andrej Matic, persönliche Betreuung und die Haltung, Kunden auch nach dem Livegang nicht allein zu lassen.",
+    "beschreibung": "Andrej Matic programmiert seit Jahren Websites und KI-Systeme: über 50 Projekte, 100 % zufriedene Kunden, viele Empfehlungen. Persönlich, 24/7 erreichbar.",
     "keyword": "Clearwebdesign Studio",
     "neben": [
       "Andrej Matic Webdesign",
-      "Webdesigner persönlich"
+      "Webdesigner persönlich",
+      "Webentwickler Erfahrung"
     ],
     "index": true,
     "datei": "src/seiten/ueber-uns.html"
@@ -415,7 +433,7 @@
   {
     "url": "/widerruf/",
     "titel": "Widerrufsbelehrung für Verbraucher | Clearwebdesign Studio",
-    "beschreibung": "Hinweise zum Widerrufsrecht für Verbraucher bei Verträgen mit Clearwebdesign Studio (Entwurf).",
+    "beschreibung": "Widerrufsbelehrung und Muster-Widerrufsformular für Verbraucher bei Verträgen mit Clearwebdesign Studio.",
     "keyword": "",
     "neben": [],
     "index": false,

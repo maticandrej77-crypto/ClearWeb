@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 const EMPFAENGER   = 'clearwebdesignstudio@gmail.com';
 const ABSENDER     = 'noreply@example.invalid';
-const GEHEIM       = 'a8580ad679658103fda5e252e644c1f6dcf321ec80d4d009';      // zufälliger Schlüssel nur für das Zeit-Token, kein Passwort
+const GEHEIM       = 'f714b3190c9f66f454f9afb737a22517b685a98114cc0b88';      // zufälliger Schlüssel nur für das Zeit-Token, kein Passwort
 const MIN_SEKUNDEN = 4;                 // schneller kann ein Mensch das Formular nicht ausfüllen
 const MAX_ALTER    = 7200;              // Token ist 2 Stunden gültig
 const MAX_PRO_SITZUNG = 3;              // höchstens 3 Anfragen …
@@ -102,37 +102,48 @@ if ($token !== '') {
 $name      = einzeilig(sauber((string) ($_POST['name'] ?? ''), 100));
 $email     = einzeilig(sauber((string) ($_POST['email'] ?? ''), 160));
 $telefon   = einzeilig(sauber((string) ($_POST['telefon'] ?? ''), 40));
-$paket     = einzeilig(sauber((string) ($_POST['paket'] ?? ''), 40));
 $branche   = einzeilig(sauber((string) ($_POST['branche'] ?? ''), 100));
 $nachricht = sauber((string) ($_POST['nachricht'] ?? ''), 5000);
 $datenschutz = ($_POST['datenschutz'] ?? '') === 'ja';
 
 $pakete = [
     'onepage' => 'One-Page-Website', 'website' => 'Website (unbegrenzte Seiten)', 'ki' => 'Website + KI-Systeme',
-    'landingpage' => 'Landingpage', 'ki-system' => 'KI-System / Chatbot', 'meta-ads' => 'Meta Ads',
-    'google-ads' => 'Google Ads', 'seo' => 'SEO-Betreuung', 'frage' => 'Allgemeine Frage', '' => 'Nicht angegeben',
+    'chatbot' => 'KI-Chatbot', 'ki-system' => 'KI-Automatisierung', 'portal' => 'Admin-/Login-Bereich',
+    'rechner' => 'Rechner/Buchungssystem', 'shop' => 'Online-Shop', 'landingpage' => 'Landingpage',
+    'relaunch' => 'Relaunch', 'seo' => 'Top-SEO', 'meta-ads' => 'Meta Ads', 'google-ads' => 'Google Ads',
+    'frage' => 'Allgemeine Frage',
 ];
+// Auswahl: mehrere Leistungen (leistungen[]) oder ein einzelnes Feld „paket“ (ältere Formulare)
+$roh = $_POST['leistungen'] ?? ($_POST['paket'] ?? []);
+if (!is_array($roh)) $roh = [$roh];
+$gewaehlt = [];
+foreach (array_slice($roh, 0, 20) as $wert) {
+    $wert = (string) $wert;
+    if ($wert === '') continue;
+    if (!array_key_exists($wert, $pakete)) { $gewaehlt = null; break; }
+    $gewaehlt[$wert] = $pakete[$wert];
+}
 
 $fehler = [];
 if (mb_strlen($name) < 2) $fehler[] = 'name';
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n,;<>"]/', $email)) $fehler[] = 'email';
 if (mb_strlen($nachricht) < 10) $fehler[] = 'nachricht';
 if (!$datenschutz) $fehler[] = 'datenschutz';
-if (!array_key_exists($paket, $pakete)) $fehler[] = 'paket';
+if ($gewaehlt === null) $fehler[] = 'leistungen';
 if ($telefon !== '' && !preg_match('/^[0-9 +()\/.\-]{4,40}$/', $telefon)) $fehler[] = 'telefon';
 if ($fehler) {
     antwort(false, 'Bitte prüfen Sie Ihre Eingaben (' . implode(', ', $fehler) . ').', 422);
 }
 
 // ---------- E-Mail zusammenstellen ----------
-$paketName = $pakete[$paket];
+$paketName = $gewaehlt ? implode(', ', $gewaehlt) : 'Nicht angegeben';
 $betreff = 'Neue Anfrage über die Website: ' . $paketName;
 $text = "Neue Anfrage über das Kontaktformular\n"
       . "=====================================\n\n"
       . "Name:     {$name}\n"
       . "E-Mail:   {$email}\n"
       . 'Telefon:  ' . ($telefon !== '' ? $telefon : '-') . "\n"
-      . "Paket:    {$paketName}\n"
+      . "Wunsch:   {$paketName}\n"
       . 'Branche:  ' . ($branche !== '' ? $branche : '-') . "\n"
       . 'Datum:    ' . date('d.m.Y H:i') . "\n\n"
       . "Nachricht:\n----------\n{$nachricht}\n\n"

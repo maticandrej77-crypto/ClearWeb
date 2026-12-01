@@ -2,11 +2,11 @@
 {
   "url": "/ueber-uns/",
   "titel": "Über uns: Andrej Matic & Clearwebdesign Studio",
-  "beschreibung": "Wer hinter Clearwebdesign Studio steht: Inhaber Andrej Matic, persönliche Betreuung und die Haltung, Kunden auch nach dem Livegang nicht allein zu lassen.",
+  "beschreibung": "Andrej Matic programmiert seit Jahren Websites und KI-Systeme: über 50 Projekte, 100 % zufriedene Kunden, viele Empfehlungen. Persönlich, 24/7 erreichbar.",
   "crumb": "Über uns",
   "linktext": "Über uns",
   "keyword": "Clearwebdesign Studio",
-  "neben": ["Andrej Matic Webdesign", "Webdesigner persönlich"],
+  "neben": ["Andrej Matic Webdesign", "Webdesigner persönlich", "Webentwickler Erfahrung"],
   "seitentyp": "AboutPage",
   "aenderung": "2026-12-01"
 }
@@ -14,39 +14,43 @@
 <header class="seitenkopf">
   <div class="wrap">
     <p class="eyebrow">Über uns</p>
-    <h1 class="text-reveal">Hinter Clearwebdesign Studio steht ein Mensch, kein Callcenter</h1>
-    <p class="lead">Clearwebdesign Studio ist das Webdesign- und KI-Studio von {{cfg.INHABER}}. Websites und KI-Systeme für lokale Unternehmen und Selbstständige, persönlich betreut von der ersten Nachricht bis nach dem Livegang.</p>
+    <h1 class="text-reveal">Hinter Clearwebdesign Studio steht ein Mensch, der alles selbst programmiert</h1>
+    <p class="lead">Ich bin {{cfg.INHABER}}. Seit Jahren programmiere ich Websites und KI-Systeme für Unternehmen und Selbstständige – persönlich, schnell und mit dem Anspruch, dass jeder Kunde am Ende zufrieden ist.</p>
   </div>
 </header>
+
+<section class="band band--dark band--kompakt" aria-label="Zahlen und Fakten">
+  <div class="wrap">{{@fakten}}</div>
+</section>
 
 <div class="band band--light">
   <div class="wrap layout-artikel">
     <article class="prose">
       {{#if cfg.SHOW_TEAMFOTO}}<img src="/assets/img/team.jpg" alt="Andrej Matic, Inhaber von Clearwebdesign Studio" width="800" height="600" loading="lazy">{{/if}}
-      <h2>Der Gedanke hinter Clearwebdesign</h2>
-      <p>„Clear“ steht für das, worum es uns geht: klare Websites, klare Preise, klare Kommunikation. Viele Selbstständige haben erlebt, dass eine Website zwar gebaut wurde, danach aber niemand mehr erreichbar war, oder dass die Kosten nicht so klar waren wie gedacht. Genau das wollen wir anders machen.</p>
+      <h2>Erfahrung, die man sieht</h2>
+      <p>Ich mache das seit vielen Jahren und habe über 50 Projekte umgesetzt – von der kleinen One-Page bis zu Systemen mit Admin-Bereich und KI. Alle meine Kunden waren am Ende zufrieden, und viele neue Aufträge kommen über Empfehlungen. Darauf bin ich stolz, und daran messe ich mich bei jedem neuen Projekt.</p>
 
-      <h2>Ihr Ansprechpartner: {{cfg.INHABER}}</h2>
-      <p>Als Inhaber begleite ich jedes Projekt persönlich. Sie schreiben mir per WhatsApp, rufen an oder senden eine E-Mail, und Sie sprechen immer mit derselben Person. Ich höre zu, frage nach und erkläre Technik so, dass sie verständlich ist.</p>
-      <p>Neben Websites beschäftige ich mich mit KI-Systemen, die kleinen Unternehmen im Alltag helfen können, zum Beispiel mit Chatbots, die häufige Fragen beantworten. Dabei ist mir wichtig, ehrlich über Grenzen und Datenschutz zu sprechen, statt zu viel zu versprechen.</p>
+      <h2>Ich programmiere alles selbst</h2>
+      <p>Keine Baukästen, keine Vorlagen, keine Weitergabe an Unbekannte: Jede Website und jedes System programmiere ich selbst. Das hat zwei Vorteile für Sie. Erstens ist wirklich alles möglich, denn es gibt keine Grenzen durch ein fertiges System. Zweitens wissen Sie immer, wer an Ihrem Projekt arbeitet.</p>
 
-      <h2>So arbeiten wir</h2>
+      <h2>Mit mir ist es leicht</h2>
       <ul class="check">
-        <li>{{@icon check}}<span><strong>Persönlich:</strong> ein fester Ansprechpartner für Ihr ganzes Projekt.</span></li>
-        <li>{{@icon check}}<span><strong>Gemeinsam:</strong> Entwurf und Inhalte stimmen wir mit Ihnen ab, bevor etwas online geht.</span></li>
-        <li>{{@icon check}}<span><strong>Klar:</strong> drei Pakete mit „ab“-Preisen, einmal zahlen, ohne Abo für die Erstellung.</span></li>
-        <li>{{@icon check}}<span><strong>Individuell:</strong> keine Baukasten-Vorlagen, sondern ein Design, das zu Ihrem Betrieb passt.</span></li>
-        <li>{{@icon check}}<span><strong>Auch danach da:</strong> Bei Fragen und Problemen bleiben wir Ihr Ansprechpartner.</span></li>
+        <li>{{@icon check}}<span><strong>Kostenloser Entwurf in 1–2 Tagen,</strong> meistens schon nach einem Tag.</span></li>
+        <li>{{@icon check}}<span><strong>Keine Texte oder Bilder nötig:</strong> Das übernehme ich für Sie.</span></li>
+        <li>{{@icon check}}<span><strong>Kein Technik-Stress:</strong> Domain, Hosting und Veröffentlichung erledige ich.</span></li>
+        <li>{{@icon check}}<span><strong>Bezahlung erst am Ende,</strong> wenn Sie zufrieden sind.</span></li>
+        <li>{{@icon check}}<span><strong>24/7 erreichbar</strong> per WhatsApp, Telefon oder E-Mail.</span></li>
+        <li>{{@icon check}}<span><strong>Kompromisse sind immer möglich:</strong> Wenn Sie etwas aus einem anderen Paket möchten, finden wir eine Lösung.</span></li>
       </ul>
 
       <h2>Immer an Ihrer Seite</h2>
-      <p>Eine Website ist kein Projekt, das am Tag des Livegangs endet. Es kommen Fragen, Ideen und manchmal Probleme. Wir verstehen uns als Ansprechpartner, der dann erreichbar ist. Wie Änderungen nach der Fertigstellung im Einzelnen geregelt sind, besprechen wir vor dem Start offen mit Ihnen.</p>
+      <p>Eine Website endet nicht am Tag des Livegangs. Es kommen Fragen, Ideen und Wünsche. Ich bin dann für Sie da – nicht irgendein Callcenter, sondern ich persönlich. Sie haben vom ersten Tag an einen festen Ansprechpartner.</p>
 
-      <h2>Für wen wir arbeiten</h2>
-      <p>Für lokale Unternehmen, Handwerksbetriebe, Dienstleister, Selbstständige und Gründer in ganz Deutschland. Die Zusammenarbeit läuft digital, per WhatsApp, Telefon oder E-Mail.</p>
+      <h2>Für wen ich arbeite</h2>
+      <p>Für Unternehmen aller Branchen und Größen, für Selbstständige und Gründer in ganz Deutschland. Die Zusammenarbeit läuft unkompliziert digital – per WhatsApp, Telefon oder E-Mail.</p>
 
-      <h2>Lernen Sie uns kennen</h2>
-      <p>Am einfachsten per WhatsApp: Schreiben Sie kurz, was Sie vorhaben, und Sie bekommen eine persönliche Antwort.</p>
+      <h2>Lernen Sie mich kennen</h2>
+      <p>Am einfachsten per WhatsApp: Schreiben Sie kurz, was Sie vorhaben, und Sie bekommen eine persönliche Antwort – und in 1–2 Tagen Ihren kostenlosen Entwurf.</p>
       <div class="btn-reihe"><a class="btn btn--primary magnet" href="{{cfg.WHATSAPP_LINK}}" rel="noopener">{{@icon whatsapp}} Per WhatsApp schreiben</a><a class="btn btn--ghost" href="/kontakt/">Zum Kontaktformular</a></div>
     </article>
     {{@seitenleiste - /leistungen/ /preise/ /bewertungen/ /faq/}}

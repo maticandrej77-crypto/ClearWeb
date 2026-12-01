@@ -1,5 +1,13 @@
 # Testergebnisse (Abschlussprüfung)
 
+## Update v2 (Dezember 2026, nach Änderungswünschen des Inhabers)
+- Browser-Tests gesamt: **74/74 bestanden** (neu u. a.: Handy-Menü füllt den Bildschirm und alle Punkte sind sichtbar, Cookie-Hinweis mit gleichwertigem Ablehnen/Speichern/Wiederöffnen, Kontaktformular mit Leistungs-Chips auf Start- und Kontaktseite, Chatbot-Terminauswahl mit Bestätigung, keine „lokale Unternehmen“ mehr)
+- Go-live-Test 14/14 (erkennt jetzt auch „Angabe folgt“), SEO-Prüfung ohne Fehler, Ähnlichkeit max. 2,5 % / 5,8 %
+- Gefunden und behoben: Handy-Menü war leer (Ursache: `backdrop-filter` an der Kopfzeile begrenzte das fixierte Menü), 37 px horizontales Scrollen auf der Kontaktseite bei 360 px
+- Lighthouse mobil: Start 94 / 100 / 100, Kontakt 98 / 100 / 100 (Performance / Barrierefreiheit / Best Practices); SEO 69 nur wegen der absichtlichen Go-live-Sperre
+
+## Erste Abnahme
+
 Stand: 01.12.2026. Testumgebung: Linux-Container, Node.js 22.23, Playwright mit **Chromium**, **Apache 2.4 + mod_php (PHP 8.3)**
 mit HTTPS (Testzertifikat), `.htaccess` aktiv (`AllowOverride All`), Mailversand umgeleitet in eine Testdatei (keine echte Mail).
 Nach jedem Durchgang wurden gefundene Fehler behoben und erneut getestet.

@@ -1,21 +1,30 @@
 <div class="chatdemo" data-chatdemo>
   <div class="chatdemo__geraet">
     <div class="chatdemo__kopf">
-      <span class="chatdemo__avatar" aria-hidden="true">{{@icon bolt}}</span>
-      <span><strong>Muster-Elektro</strong><small>Erfundener Beispielbetrieb · Demo</small></span>
-      <span class="chatdemo__badge">Beispiel</span>
+      <span class="chatdemo__avatar" aria-hidden="true"><span class="chatdemo__ring"></span>{{@icon spark}}</span>
+      <span class="chatdemo__wer"><strong>Muster-Elektro Assistent</strong><small><i class="chatdemo__puls"></i> online · antwortet sofort</small></span>
+      <span class="chatdemo__badge">Demo</span>
     </div>
     <div class="chatdemo__verlauf" data-chat-verlauf aria-live="polite">
-      <p class="msg msg--bot">Hallo! Ich bin der digitale Assistent von Muster-Elektro. Wobei kann ich helfen?</p>
+      <div class="msg msg--bot"><p>Hallo! Ich bin der digitale Assistent von <strong>Muster-Elektro</strong> (ein erfundener Beispielbetrieb). Wie kann ich helfen?</p><time>jetzt</time></div>
     </div>
     <div class="chatdemo__fragen" data-chat-fragen>
       <dl class="chatdemo__liste">
-        <div class="chatdemo__paar"><dt><button type="button" class="chip" data-frage="termin">Termin anfragen</button></dt><dd>Gern! Für welche Arbeit brauchen Sie einen Termin, zum Beispiel neue Steckdosen, Zählerschrank oder Störung? Schreiben Sie mir kurz Ihr Anliegen und Ihre Postleitzahl. Das Team meldet sich dann mit einem Terminvorschlag.</dd></div>
-        <div class="chatdemo__paar"><dt><button type="button" class="chip" data-frage="zeiten">Öffnungszeiten?</button></dt><dd>Unser Büro ist (im Beispiel) Montag bis Freitag von 7 bis 16 Uhr erreichbar. Außerhalb dieser Zeiten können Sie hier eine Nachricht hinterlassen.</dd></div>
-        <div class="chatdemo__paar"><dt><button type="button" class="chip" data-frage="preis">Was kostet eine Steckdose?</button></dt><dd>Das hängt vom Aufwand ab, etwa ob Leitungen neu verlegt werden müssen. Einen Festpreis nennt Ihnen das Team nach einer kurzen Beschreibung oder einem Foto. So vermeiden wir falsche Erwartungen.</dd></div>
-        <div class="chatdemo__paar"><dt><button type="button" class="chip" data-frage="notdienst">Gibt es einen Notdienst?</button></dt><dd>Bei Gefahr, etwa Brandgeruch oder Funkenbildung, schalten Sie bitte sofort die Sicherung aus und rufen im Notfall die 112. Für dringende Störungen nennt Ihnen der Betrieb seine Notdienstnummer.</dd></div>
+        <div class="chatdemo__paar"><dt><button type="button" class="chip" data-frage="termin">{{@icon calendar}} Termin buchen</button></dt>
+          <dd>Gern! Hier sind die nächsten freien Termine für eine Besichtigung:<span class="cd-slots"><button type="button" class="cd-slot" data-folge="slot">Di · 09:00</button><button type="button" class="cd-slot" data-folge="slot">Mi · 14:30</button><button type="button" class="cd-slot" data-folge="slot">Fr · 08:00</button></span></dd></div>
+        <div class="chatdemo__paar"><dt><button type="button" class="chip" data-frage="preis">{{@icon euro}} Was kostet eine Wallbox?</button></dt>
+          <dd>Das hängt von Ihrem Haus ab. Als grobe Orientierung (Beispielwerte):<span class="cd-karte"><span class="cd-karte__zeile"><b>Wallbox inkl. Montage</b><em>ab 1.290 €</em></span><span class="cd-balken"><i style="--w:.55"></i></span><span class="cd-karte__zeile"><b>Mit neuer Leitung</b><em>ab 1.790 €</em></span><span class="cd-balken"><i style="--w:.8"></i></span><small>Den genauen Festpreis nennt das Team nach einem Foto Ihres Zählerschranks.</small></span></dd></div>
+        <div class="chatdemo__paar"><dt><button type="button" class="chip" data-frage="notdienst">{{@icon alert}} Notfall: Strom weg!</button></dt>
+          <dd><span class="cd-warnung">{{@icon alert}} <span><strong>Erst sicher sein:</strong> Bei Brandgeruch oder Funken Sicherung aus und im Notfall 112 anrufen.</span></span>Für Störungen erreichen Sie den Notdienst (Beispiel) rund um die Uhr:<span class="cd-aktionen"><span class="cd-aktion">{{@icon phone}} Notdienst anrufen</span></span></dd></div>
+        <div class="chatdemo__paar"><dt><button type="button" class="chip" data-frage="rueckruf">{{@icon phone}} Rückruf anfordern</button></dt>
+          <dd>Kein Problem. Ich habe Ihre Anfrage notiert und an das Team übergeben – Sie werden heute noch zurückgerufen.<span class="cd-bestaetigt">{{@icon check}} Rückruf angefragt · Ticket #2481</span></dd></div>
+        <div class="chatdemo__paar chatdemo__paar--folge"><dt>Termin gewählt</dt>
+          <dd data-antwort="slot"><span class="cd-bestaetigt">{{@icon check}} Termin reserviert</span>Perfekt, der Termin ist für Sie vorgemerkt. Sie erhalten gleich eine Bestätigung per E-Mail.</dd></div>
       </dl>
     </div>
+    <div class="chatdemo__eingabe" aria-hidden="true">
+      <span>Nachricht schreiben …</span><span class="chatdemo__senden">{{@icon arrow}}</span>
+    </div>
   </div>
-  <p class="chatdemo__hinweis">{{@icon lock}} <span><strong>Beispiel-Demo:</strong> So kann ein Chatbot auf Ihrer Website antworten. Diese Demo läuft nur in Ihrem Browser, nutzt keinen KI-Dienst und überträgt keine Daten. Der Betrieb ist erfunden.</span></p>
+  <p class="chatdemo__hinweis">{{@icon lock}} <span><strong>Beispiel-Demo:</strong> So kann ein Chatbot auf Ihrer Website antworten. Diese Demo läuft nur in Ihrem Browser, nutzt keinen KI-Dienst und überträgt keine Daten. Betrieb und Preise sind erfunden.</span></p>
 </div>

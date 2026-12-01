@@ -53,6 +53,21 @@ async function funktion(browser) {
   const r404 = await ctx.request.get(LIVE + '/gibt-es-nicht/');
   pruefe('eigene 404-Seite mit Status 404', r404.status() === 404 && (await r404.text()).includes('Diese Seite gibt es leider nicht'));
 
+  // Cookie-Hinweis
+  const cb = await browser.newContext({ ignoreHTTPSErrors: true, mitBanner: true });
+  const cp = await cb.newPage();
+  await cp.goto(LIVE + '/', { waitUntil: 'networkidle' });
+  pruefe('Cookie-Hinweis erscheint beim ersten Besuch', await cp.isVisible('[data-consent-banner]'));
+  pruefe('Cookie-Hinweis: „Nur notwendige“ und „Alle akzeptieren“ gleichwertig (beide gleiche Klasse)', (await cp.getAttribute('[data-consent="notwendig"]', 'class')) === (await cp.getAttribute('[data-consent="alle"]', 'class')));
+  await cp.click('[data-consent="notwendig"]');
+  pruefe('Cookie-Hinweis: Auswahl wird gespeichert und Hinweis verschwindet', !(await cp.isVisible('[data-consent-banner]')) && /"version":"1"/.test(await cp.evaluate(() => localStorage.getItem('cw-consent'))));
+  await cp.reload({ waitUntil: 'networkidle' });
+  pruefe('Cookie-Hinweis erscheint nach Auswahl nicht erneut', !(await cp.isVisible('[data-consent-banner]')));
+  await cp.click('[data-consent-oeffnen]');
+  pruefe('Cookie-Einstellungen jederzeit über den Fußbereich änderbar', await cp.isVisible('[data-consent-banner]'));
+  pruefe('Cookie-Hinweis setzt keine Cookies', (await cb.cookies()).length === 0);
+  await cb.close();
+
   // Navigation mobil
   const mob = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const mp = await mob.newPage();
@@ -60,6 +75,8 @@ async function funktion(browser) {
   await mp.click('[data-menue]');
   await warte(400);
   pruefe('Handy-Menü öffnet sich', await mp.isVisible('#hauptnav a[href="preise/"]'));
+  const navBox = await mp.evaluate(() => { const n = document.querySelector('#hauptnav'); const r = n.getBoundingClientRect(); const links = [...n.querySelectorAll('ul a')].map((a) => a.getBoundingClientRect()); return { h: r.height, alleSichtbar: links.every((l) => l.bottom <= window.innerHeight && l.height >= 48) }; });
+  pruefe('Handy-Menü füllt den Bildschirm, alle Menüpunkte sichtbar und ≥ 48 px', navBox.h > 600 && navBox.alleSichtbar, JSON.stringify(navBox));
   pruefe('Menü-Knopf ist beschriftet („Schließen“)', (await mp.textContent('[data-menue-text]')).trim() === 'Schließen');
   await mp.keyboard.press('Escape');
   await warte(400);
@@ -81,16 +98,26 @@ async function funktion(browser) {
   pruefe('Paket-Finder zeigt Empfehlung (KI gewählt → Website + KI-Systeme, ab 699 €)', ergebnisSichtbar && /KI/.test(empf) && (await f.locator('[data-ergebnis-preis]').textContent()) === '699', empf);
   pruefe('Paket-Finder-Link füllt Kontaktformular vor (paket=ki&info=…)', /kontakt\/\?paket=ki&info=/.test(link), link);
   await page.goto(new URL(link, page.url()).toString(), { waitUntil: 'networkidle' });
-  pruefe('Kontaktformular übernimmt Paket aus URL', (await page.inputValue('#f-paket')) === 'ki');
+  pruefe('Kontaktformular übernimmt Paket aus URL (Chip ausgewählt)', await page.isChecked('input[name="leistungen[]"][value="ki"]'));
   pruefe('Kontaktformular übernimmt Auswahl als Nachricht', (await page.inputValue('#f-nachricht')).includes('Paket-Finder'));
+
+  // Startseite: großes Kontaktformular unten, Hero-Texte
+  await page.goto(LIVE + '/', { waitUntil: 'networkidle' });
+  pruefe('Startseite hat Kontaktformular mit Leistungs-Auswahl (#anfrage)', (await page.locator('#anfrage form[data-formular] input[name="leistungen[]"]').count()) >= 10);
+  pruefe('Hero: „Websites + KI-Systeme für Unternehmen“ ohne „lokale“', (await page.textContent('.hero__pille')).trim() === 'Websites + KI-Systeme für Unternehmen');
+  pruefe('Keine Erwähnung „lokale Unternehmen“ auf der Startseite', !/lokale(n)? Unternehmen/i.test(await page.textContent('body')));
+  pruefe('„Alles ist möglich“-Bereich mit 7 Karten', (await page.locator('.mglk__karte').count()) === 7);
 
   // Chatbot-Demo
   await page.goto(LIVE + '/', { waitUntil: 'networkidle' });
   const anfragenVorher = [];
   page.on('request', (r) => anfragenVorher.push(r.url()));
-  await page.locator('[data-frage="zeiten"]').first().click();
+  await page.locator('[data-frage="termin"]').first().click();
   await warte(1300);
-  pruefe('Chatbot-Demo antwortet (Frage + Antwort erscheinen)', (await page.locator('.msg--ich').count()) === 1 && (await page.locator('.msg--bot').count()) >= 2);
+  await page.locator('.chatdemo__verlauf .cd-slot').first().click();
+  await warte(1300);
+  pruefe('Chatbot-Demo: Terminauswahl führt zur Bestätigung', (await page.locator('.chatdemo__verlauf .cd-bestaetigt').count()) === 1);
+  pruefe('Chatbot-Demo antwortet (Frage + Antwort erscheinen)', (await page.locator('.msg--ich').count()) === 2 && (await page.locator('.msg--bot').count()) >= 3);
   pruefe('Chatbot-Demo sendet keine Daten (keine Anfrage beim Klicken)', anfragenVorher.length === 0, anfragenVorher.join(', '));
   pruefe('Chatbot-Demo klar als Beispiel beschriftet', (await page.textContent('.chatdemo__hinweis')).includes('Beispiel-Demo'));
 
@@ -113,7 +140,8 @@ async function funktion(browser) {
   pruefe('Formular: Datenschutz-Checkbox nicht vorausgewählt', !(await page.isChecked('#f-datenschutz')));
   await page.fill('#f-name', 'Testkunde Ümlaut');
   await page.fill('#f-email', 'test@example.org');
-  await page.selectOption('#f-paket', 'website');
+  await page.check('input[name="leistungen[]"][value="website"]', { force: true });
+  await page.check('input[name="leistungen[]"][value="chatbot"]', { force: true });
   await page.fill('#f-branche', 'Elektriker');
   await page.fill('#f-nachricht', 'Ich brauche eine Website für meinen Betrieb. Grüße, ß ä ö ü €');
   await page.check('#f-datenschutz');
@@ -122,7 +150,7 @@ async function funktion(browser) {
   await page.waitForSelector('.formular__status.ist-ok, .formular__status.ist-fehler', { timeout: 8000 });
   pruefe('Formular: Erfolgsmeldung ohne Seitenwechsel', await page.isVisible('.formular__status.ist-ok'), await page.textContent('[data-status]'));
   const m = mails();
-  pruefe('Mail in Testausgabe: Empfänger, Betreff, Reply-To, Umlaute', m.includes('"an": "clearwebdesignstudio@gmail.com"') && m.includes('Neue Anfrage über die Website: Website (unbegrenzte Seiten)') && m.includes('"Reply-To": "test@example.org"') && m.includes('ß ä ö ü €'), m.slice(0, 300));
+  pruefe('Mail in Testausgabe: Empfänger, Betreff, Reply-To, Umlaute', m.includes('"an": "clearwebdesignstudio@gmail.com"') && m.includes('Neue Anfrage über die Website: Website (unbegrenzte Seiten), KI-Chatbot') && m.includes('"Reply-To": "test@example.org"') && m.includes('ß ä ö ü €'), m.slice(0, 300));
   await ctx.close();
 
   // Kontaktformular ohne JavaScript
@@ -316,6 +344,14 @@ async function design(browser) {
 (async () => {
   const welche = process.argv[2] || 'alle';
   const browser = await chromium.launch();
+  // Cookie-Hinweis in den Tests vorab bestätigen (außer im eigenen Consent-Test), damit er keine Klicks verdeckt
+  const orig = browser.newContext.bind(browser);
+  browser.newContext = async (o = {}) => {
+    const { mitBanner, ...rest } = o;
+    const c = await orig(rest);
+    if (!mitBanner) await c.addInitScript(() => { try { localStorage.setItem('cw-consent', JSON.stringify({ version: '1', datum: 'test', statistik: false, medien: false })); } catch (e) {} });
+    return c;
+  };
   try {
     if (welche === 'alle' || welche === 'funktion') await funktion(browser);
     if (welche === 'alle' || welche === 'sicherheit') await sicherheit(browser);

@@ -11,7 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const PH = /\[[A-ZÄÖÜ]{2,}[^\]]*\]/g;
+const PH = /\[[A-ZÄÖÜ]{2,}[^\]]*\]|[^.;:()]{0,40}Angabe folgt[^.;)]{0,40}/g;
 const PRUEFSEITEN = { '/impressum/': 'Impressum', '/datenschutz/': 'Datenschutzerklärung', '/preise/': 'Preisseite', '/kontakt/': 'Kontaktseite' };
 
 function sichtbarerText(html) {

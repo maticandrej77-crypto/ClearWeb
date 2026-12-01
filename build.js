@@ -156,8 +156,19 @@ const helfer = {
   email: () => `<a href="mailto:${cfg.EMAIL}">${esc(cfg.EMAIL)}</a>`,
   baustein: (a, ctx) => renderTpl(baustein(a[0]), ctx),
   fussbranchen: () => aktiveBranchen().slice(0, 8).map((x) => `<li><a href="${x.url}">${esc(x.branche.name)}</a></li>`).join(''),
-  fussleistungen: () => ['/website-erstellen-lassen/', '/one-page-website-erstellen-lassen/', '/website-unbegrenzte-seiten/', '/landingpage-erstellen-lassen/', '/ki-chatbot-fuer-website/', '/weitere-leistungen/'].map((u) => { const x = seiteNach(u); return x ? `<li><a href="${u}">${esc(x.meta.linktext || x.meta.crumb)}</a></li>` : ''; }).join(''),
+  fussleistungen: () => ['/website-erstellen-lassen/', '/one-page-website-erstellen-lassen/', '/website-unbegrenzte-seiten/', '/landingpage-erstellen-lassen/', '/ki-chatbot-fuer-website/', '/individuelle-webanwendungen/', '/weitere-leistungen/'].map((u) => { const x = seiteNach(u); return x ? `<li><a href="${u}">${esc(x.meta.linktext || x.meta.crumb)}</a></li>` : ''; }).join(''),
   jahr: () => String(new Date().getFullYear()),
+  versprechen(a) {
+    const art = a[0] || 'karten';
+    const liste = cfg.VERSPRECHEN.slice(0, a[1] ? Number(a[1]) : 99);
+    if (art === 'leiste') return `<ul class="vleiste" data-shared>${liste.map((v) => `<li>${icon(v.icon)}<span>${esc(v.titel)}</span></li>`).join('')}</ul><!--/shared-->`;
+    return `<div class="vkarten" data-shared>${liste.map((v, i) => `<article class="vkarte spot reveal" style="--i:${i % 3}"><span class="vkarte__ic">${icon(v.icon)}</span><h3>${esc(v.titel)}</h3><p>${esc(v.text)}</p></article>`).join('')}</div><!--/shared-->`;
+  },
+  fakten() {
+    const f = cfg.FAKTEN;
+    const z = [[f.referenzen, 'Projekte und Referenzen'], [f.zufriedenheit, 'zufriedene Kunden'], [f.entwurf_tage + ' Tage', 'bis zum kostenlosen Entwurf'], ['24/7', 'für Sie erreichbar']];
+    return `<dl class="fakten" data-shared>${z.map(([w, l], i) => `<div class="fakt reveal" style="--i:${i}"><dt class="fakt__wert" data-zaehlen>${esc(w)}</dt><dd>${esc(l)}</dd></div>`).join('')}</dl><!--/shared-->`;
+  },
   seitenleiste(a) {
     const [pk, ...urls] = a;
     let html = '<div class="seitenleiste" data-shared>';
@@ -205,12 +216,12 @@ function renderPakete(kompakt) {
   const order = ['onepage', 'website', 'ki'];
   const texte = {
     onepage: 'Für den schnellen, professionellen Start: Leistungen, Kontakt und alles Wichtige auf einer Seite.',
-    website: 'Die vollständige Website mit beliebig vielen Unterseiten, zum Beispiel für jede Leistung, jeden Ort und jede Frage.',
-    ki: 'Ihre Website plus KI-Funktionen, etwa einen Chatbot, der häufige Fragen beantwortet und Anfragen vorsortiert.'
+    website: 'Die vollständige Website mit beliebig vielen Unterseiten und Top-SEO, damit Sie bei Google gefunden werden.',
+    ki: 'Ihre Website plus KI-Chatbot, Admin- oder Login-Bereich, Rechner, Buchungssystem oder was immer Sie brauchen.'
   };
   const karten = order.map((k, i) => {
     const p = cfg.PREISE[k];
-    const items = cfg.INKLUSIVLEISTUNGEN.filter((x) => x.pakete.includes(k)).slice(0, kompakt ? 5 : 99);
+    const items = cfg.INKLUSIVLEISTUNGEN.filter((x) => x.pakete.includes(k)).slice(0, kompakt ? 7 : 99);
     const hervor = k === 'website';
     return `<article class="paket${hervor ? ' paket--hervor' : ''} tilt reveal" style="--i:${i}">
   ${hervor ? '<span class="paket__badge">Alles dabei</span>' : ''}
@@ -219,6 +230,7 @@ function renderPakete(kompakt) {
   <p class="paket__kurz">${esc(p.kurz)}</p>
   <p class="paket__text">${texte[k]}</p>
   <ul class="check check--klein">${items.map((x) => `<li>${icon('check')}<span>${esc(x.text)}</span></li>`).join('')}</ul>
+  <p class="paket__kompromiss">${icon('handshake')} <span>${esc(cfg.KOMPROMISS_HINWEIS)}</span></p>
   <div class="paket__aktionen">
     <a class="btn ${hervor ? 'btn--primary' : 'btn--ghost'} magnet" href="/kontakt/?paket=${k}">${t.paket_waehlen}</a>
     <a class="paket__mehr" href="${p.url}">Details zum Paket ${icon('arrow')}</a>
@@ -390,7 +402,7 @@ function renderRatgeber(s) {
     <article class="prose">
       ${renderTpl(html, { meta: m })}
       ${m.faq && m.faq.length ? `<h2 id="fragen">Häufige Fragen zum Thema</h2>${renderFaq(m.faq)}` : ''}
-      <div class="autor-box"><p class="eyebrow">Über den Autor</p><p><strong>${esc(cfg.INHABER)}</strong> ist Inhaber von ${esc(cfg.FIRMENNAME)} und erstellt Websites und KI-Systeme für lokale Unternehmen und Selbstständige. Dieser Beitrag ersetzt keine Rechts- oder Steuerberatung.</p></div>
+      <div class="autor-box"><p class="eyebrow">Über den Autor</p><p><strong>${esc(cfg.INHABER)}</strong> ist Inhaber von ${esc(cfg.FIRMENNAME)}, programmiert seit Jahren Websites und KI-Systeme für Unternehmen und Selbstständige und hat über 50 Projekte umgesetzt. Dieser Beitrag ersetzt keine Rechts- oder Steuerberatung.</p></div>
     </article>
   </div>
 </div>
@@ -410,7 +422,8 @@ function orgSchema() {
     email: cfg.EMAIL,
     telephone: cfg.TELEFON_INTERNATIONAL.replace(/\s/g, ''),
     areaServed: { '@type': 'Country', name: 'Deutschland' },
-    knowsAbout: ['Webdesign', 'Website-Erstellung', 'Landingpages', 'KI-Chatbots', 'KI-Systeme für Unternehmen', 'Suchmaschinenoptimierung'],
+    knowsAbout: ['Webdesign', 'Website-Erstellung', 'Webentwicklung', 'Landingpages', 'Online-Shops', 'Webanwendungen', 'Admin-Bereiche und Kundenportale', 'KI-Chatbots', 'KI-Systeme für Unternehmen', 'Automatisierung', 'Suchmaschinenoptimierung'],
+    slogan: 'Alles ist möglich – persönlich programmiert, kostenloser Entwurf in 1–2 Tagen.',
     founder: { '@type': 'Person', name: cfg.INHABER }
   };
   const a = cfg.ANSCHRIFT_IMPRESSUM;
@@ -732,7 +745,7 @@ function llmsTxt() {
   const p = cfg.PREISE;
   return `# ${cfg.FIRMENNAME}
 
-> ${cfg.FIRMENNAME} (${cfg.UNTERTITEL}) erstellt Websites für lokale Unternehmen und Selbstständige in ganz Deutschland und richtet KI-Systeme wie Chatbots ein. Inhaber: ${cfg.INHABER}. Pakete: ${p.onepage.name} ab ${p.onepage.ab} €, ${p.website.name} ab ${p.website.ab} € (unbegrenzt viele Seiten), ${p.ki.name} ab ${p.ki.ab} €. Meta Ads, Google Ads und SEO-Betreuung gibt es zusätzlich auf Anfrage.
+> ${cfg.FIRMENNAME} (${cfg.UNTERTITEL}) programmiert Websites und KI-Systeme (Chatbots, Admin- und Login-Bereiche, Rechner, Buchungssysteme, Automatisierungen) für Unternehmen und Selbstständige in ganz Deutschland. Kostenloser Entwurf in 1–2 Tagen, Bezahlung erst bei Zufriedenheit, alles selbst programmiert. Inhaber: ${cfg.INHABER}. Pakete: ${p.onepage.name} ab ${p.onepage.ab} €, ${p.website.name} ab ${p.website.ab} € (unbegrenzt viele Seiten), ${p.ki.name} ab ${p.ki.ab} €. Meta Ads, Google Ads und SEO-Betreuung gibt es zusätzlich auf Anfrage.
 
 Kontakt: ${cfg.EMAIL}, Telefon und WhatsApp ${cfg.TELEFON_INTERNATIONAL}.
 

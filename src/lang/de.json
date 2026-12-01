@@ -41,7 +41,7 @@
     "alle_branchen": "Alle Branchen",
     "ueber_uns": "Über uns",
     "faq": "Häufige Fragen",
-    "zeile": "Websites und KI-Systeme für lokale Unternehmen und Selbstständige in ganz Deutschland."
+    "zeile": "Websites und KI-Systeme für Unternehmen und Selbstständige in ganz Deutschland. Alles selbst programmiert – alles ist möglich."
   },
   "form": {
     "name": "Name",
@@ -64,14 +64,14 @@
   },
   "consent": {
     "titel": "Ihre Privatsphäre",
-    "text": "Wir verwenden nur technisch notwendige Speicherungen. Optionale Dienste werden erst nach Ihrer Zustimmung geladen.",
+    "text": "Diese Website verwendet nur technisch notwendige Speicherungen. Statistik- oder Marketing-Dienste setzen wir derzeit nicht ein; sollten sie später dazukommen, werden sie nur mit Ihrer Zustimmung geladen.",
     "alle": "Alle akzeptieren",
     "notwendig": "Nur notwendige",
     "einstellungen": "Einstellungen",
     "speichern": "Auswahl speichern",
     "kat_notwendig": "Notwendig (immer aktiv)",
-    "kat_statistik": "Statistik",
-    "kat_medien": "Externe Medien"
+    "kat_statistik": "Statistik (derzeit nicht im Einsatz)",
+    "kat_medien": "Externe Medien (derzeit nicht im Einsatz)"
   },
   "sprache_hinweis": "Diese Seite gibt es auch auf Englisch."
 }

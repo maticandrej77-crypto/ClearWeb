@@ -1,86 +1,255 @@
 {
-  "_hinweis": "ZENTRALE EINSTELLUNGEN. Alles, was in [ECKIGEN KLAMMERN IN GROSSBUCHSTABEN] steht, ist ein Platzhalter und muss vor dem Livegang ersetzt werden. Nach jeder Änderung: node build.js",
-
+  "_hinweis": "ZENTRALE EINSTELLUNGEN. Fehlende Angaben stehen als „Angabe folgt“ bzw. in [ECKIGEN KLAMMERN] – beides blockiert das Go-live, bis es ersetzt ist. Nach jeder Änderung: node build.js",
   "FIRMENNAME": "Clearwebdesign Studio",
   "FIRMENNAME_KURZ": "Clearwebdesign",
   "UNTERTITEL": "AI Systems",
-  "FIRMENNAME_OFFIZIELL": "[FIRMENNAME-OFFIZIELL, RECHTSFORM NACH GEWERBEANMELDUNG]",
+  "FIRMENNAME_OFFIZIELL": "Clearwebdesign Studio, Inhaber Andrej Matic (Rechtsform: Angabe folgt nach Gewerbeanmeldung)",
   "INHABER": "Andrej Matic",
-  "INHABER_HINWEIS": "[SCHREIBWEISE BESTÄTIGEN, evtl. Matić]",
-
+  "INHABER_HINWEIS": "",
   "DOMAIN": "[DOMAIN]",
   "MIT_WWW": false,
   "BASIS_PFAD": "/",
-
   "TELEFON_ANZEIGE": "0176 62524849",
   "TELEFON_INTERNATIONAL": "+49 176 62524849",
   "TELEFON_LINK": "tel:+4917662524849",
   "WHATSAPP_LINK": "https://wa.me/4917662524849",
   "EMAIL": "clearwebdesignstudio@gmail.com",
   "ABSENDER_EMAIL": "noreply@[DOMAIN]",
-
   "ANSCHRIFT_IMPRESSUM": {
     "strasse": "Goce Deceva 23",
-    "plz": "[PLZ]",
+    "plz": "(PLZ: Angabe folgt)",
     "ort": "Banja Koviljaca",
     "land": "Serbien",
     "land_code": "RS"
   },
-  "GEWERBE_ANGABEN": "[GEWERBE-ANGABEN NACH ANMELDUNG]",
-  "STEUERNUMMER_USTID": "[FALLS VORHANDEN]",
-  "KLEINUNTERNEHMER_HINWEIS": "[PRÜFEN: Kleinunternehmerregelung nach § 19 UStG nur angeben, wenn zutreffend]",
-  "STREITBEILEGUNG_TEXT": "[AKTUELLEN STANDARDTEXT ZUR STREITBEILEGUNG PRÜFEN LASSEN]",
-
-  "PREISE_BESTAETIGT": false,
+  "GEWERBE_ANGABEN": "Die Gewerbeanmeldung ist in Vorbereitung. Registerangaben und zuständige Behörde: Angabe folgt nach der Anmeldung.",
+  "STEUERNUMMER_USTID": "Angabe folgt",
+  "KLEINUNTERNEHMER_HINWEIS": "",
+  "STREITBEILEGUNG_TEXT": "Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
+  "PREISE_BESTAETIGT": true,
   "PREISE": {
-    "onepage": { "name": "One-Page-Website", "ab": 299, "kurz": "Eine starke Seite, die alles Wichtige zeigt", "url": "/one-page-website-erstellen-lassen/" },
-    "website": { "name": "Website", "ab": 499, "kurz": "Alles dabei, unbegrenzt viele Seiten", "url": "/website-unbegrenzte-seiten/" },
-    "ki": { "name": "Website + KI-Systeme", "ab": 699, "kurz": "Website plus Chatbot und KI-Funktionen", "url": "/ki-chatbot-fuer-website/" }
+    "onepage": {
+      "name": "One-Page-Website",
+      "ab": 299,
+      "kurz": "Eine starke Seite, die alles Wichtige zeigt",
+      "url": "/one-page-website-erstellen-lassen/"
+    },
+    "website": {
+      "name": "Website",
+      "ab": 499,
+      "kurz": "Alles dabei, unbegrenzt viele Seiten, Top-SEO",
+      "url": "/website-unbegrenzte-seiten/"
+    },
+    "ki": {
+      "name": "Website + KI-Systeme",
+      "ab": 699,
+      "kurz": "Website plus KI-Chatbot, Admin-Bereich, Rechner & mehr",
+      "url": "/ki-chatbot-fuer-website/"
+    }
   },
-  "PREISHINWEIS": "[PREISHINWEIS RECHTLICH KLÄREN: netto/brutto bzw. Hinweis nach § 19 UStG]",
-  "HOSTING_DOMAIN_HINWEIS": "[HINWEIS VOM INHABER: Wer zahlt Domain und Hosting, und was kostet das?]",
+  "PREISHINWEIS": "Ob ein Preis zzgl. oder inkl. Umsatzsteuer gilt, steht verbindlich in Ihrem persönlichen Angebot. Bezahlt wird erst am Ende, wenn Sie zufrieden sind.",
+  "HOSTING_DOMAIN_HINWEIS": "Domain, Hosting und Veröffentlichung richte ich für Sie ein – Sie haben damit keinen Aufwand. Ob beim Anbieter laufende Kosten entstehen, besprechen wir vorab offen.",
   "NICHT_ENTHALTEN": [
-    { "text": "Domain und Hosting (laufende Kosten beim Anbieter)", "bestaetigt": false },
-    { "text": "Texte, Fotos und Logo erstellen, wenn nichts vorhanden ist", "bestaetigt": false },
-    { "text": "Onlineshop mit Warenwirtschaft", "bestaetigt": false },
-    { "text": "Laufende Werbekampagnen (Meta Ads, Google Ads) und laufende SEO-Betreuung, diese gibt es separat auf Anfrage", "bestaetigt": true }
+    {
+      "text": "Werbebudgets für Meta Ads oder Google Ads – die zahlen Sie direkt an die Plattform",
+      "bestaetigt": true
+    },
+    {
+      "text": "Laufende Kosten beim Hosting-Anbieter, falls welche anfallen – das besprechen wir vorab",
+      "bestaetigt": true
+    }
   ],
-
   "INKLUSIVLEISTUNGEN": [
-    { "text": "Responsive Design für Handy, Tablet und PC", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
-    { "text": "Impressum- und Datenschutz-Gerüst", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
-    { "text": "Kontaktformular mit Datenschutz-Checkbox", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
-    { "text": "WhatsApp- und Telefon-Button", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
-    { "text": "SEO-Grundausstattung: Titel, Beschreibung, Überschriften, strukturierte Daten, branchenbezogene Suchbegriffe", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
-    { "text": "Schnelle Ladezeiten", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
-    { "text": "Unbegrenzt viele Seiten", "pakete": ["website", "ki"], "bestaetigt": false },
-    { "text": "KI-Systeme und Chatbots", "pakete": ["ki"], "bestaetigt": false },
-    { "text": "Persönlicher Ansprechpartner", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
-    { "text": "Unterstützung nach der Fertigstellung bei Fragen und Problemen", "pakete": ["onepage", "website", "ki"], "bestaetigt": false }
+    {
+      "text": "Kostenloser Entwurf in 1–2 Tagen",
+      "pakete": [
+        "onepage",
+        "website",
+        "ki"
+      ],
+      "bestaetigt": true
+    },
+    {
+      "text": "Individuell programmiert, kein Baukasten",
+      "pakete": [
+        "onepage",
+        "website",
+        "ki"
+      ],
+      "bestaetigt": true
+    },
+    {
+      "text": "Responsive Design für Handy, Tablet und PC",
+      "pakete": [
+        "onepage",
+        "website",
+        "ki"
+      ],
+      "bestaetigt": true
+    },
+    {
+      "text": "Texte und Bilder erstelle ich für Sie, wenn nötig",
+      "pakete": [
+        "onepage",
+        "website",
+        "ki"
+      ],
+      "bestaetigt": true
+    },
+    {
+      "text": "SEO-Grundausstattung",
+      "pakete": [
+        "onepage"
+      ],
+      "bestaetigt": true
+    },
+    {
+      "text": "Top-SEO: umfassende Suchmaschinenoptimierung",
+      "pakete": [
+        "website",
+        "ki"
+      ],
+      "bestaetigt": true
+    },
+    {
+      "text": "Kontaktformular, WhatsApp- und Telefon-Button",
+      "pakete": [
+        "onepage",
+        "website",
+        "ki"
+      ],
+      "bestaetigt": true
+    },
+    {
+      "text": "Impressum, Datenschutz und Cookie-Hinweis",
+      "pakete": [
+        "onepage",
+        "website",
+        "ki"
+      ],
+      "bestaetigt": true
+    },
+    {
+      "text": "Veröffentlichung und Einrichtung übernehme ich",
+      "pakete": [
+        "onepage",
+        "website",
+        "ki"
+      ],
+      "bestaetigt": true
+    },
+    {
+      "text": "Unbegrenzt viele Seiten",
+      "pakete": [
+        "website",
+        "ki"
+      ],
+      "bestaetigt": true
+    },
+    {
+      "text": "KI-Chatbot, Admin-/Login-Bereich, Rechner oder Buchungssystem",
+      "pakete": [
+        "ki"
+      ],
+      "bestaetigt": true
+    },
+    {
+      "text": "Persönlicher Ansprechpartner, 24/7 erreichbar",
+      "pakete": [
+        "onepage",
+        "website",
+        "ki"
+      ],
+      "bestaetigt": true
+    },
+    {
+      "text": "Bezahlung erst, wenn Sie zufrieden sind",
+      "pakete": [
+        "onepage",
+        "website",
+        "ki"
+      ],
+      "bestaetigt": true
+    }
   ],
-
   "WEITERE_LEISTUNGEN": [
-    { "name": "Meta Ads (Facebook und Instagram)", "url": "/meta-ads-fuer-unternehmen/", "preis": "Preis auf Anfrage" },
-    { "name": "Google Ads", "url": "/google-ads-einrichten-lassen/", "preis": "Preis auf Anfrage" },
-    { "name": "SEO-Betreuung", "url": "/seo-betreuung-fuer-websites/", "preis": "Preis auf Anfrage" }
+    {
+      "name": "Meta Ads (Facebook und Instagram)",
+      "url": "/meta-ads-fuer-unternehmen/",
+      "preis": "Preis auf Anfrage"
+    },
+    {
+      "name": "Google Ads",
+      "url": "/google-ads-einrichten-lassen/",
+      "preis": "Preis auf Anfrage"
+    },
+    {
+      "name": "SEO-Betreuung",
+      "url": "/seo-betreuung-fuer-websites/",
+      "preis": "Preis auf Anfrage"
+    }
   ],
-
   "SHOW_REVIEWS": true,
   "BEWERTUNGEN_EINWILLIGUNG_BESTAETIGT": false,
   "SHOW_REFERENZEN": false,
   "SHOW_TEAMFOTO": false,
-  "CONSENT_AKTIV": false,
+  "CONSENT_AKTIV": true,
   "CONSENT_VERSION": "1",
-
   "GO_LIVE": false,
   "IMPRESSUM_BESTAETIGT": false,
   "GEWERBE_STATUS_BESTAETIGT": false,
-
   "SPRACHEN": [
-    { "code": "de", "name": "Deutsch", "pfad": "", "aktiv": true },
-    { "code": "en", "name": "English", "pfad": "en/", "aktiv": false }
+    {
+      "code": "de",
+      "name": "Deutsch",
+      "pfad": "",
+      "aktiv": true
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "pfad": "en/",
+      "aktiv": false
+    }
   ],
-
   "SAME_AS": [],
-  "STAND_RECHTSTEXTE": "[DATUM NACH PRÜFUNG]"
+  "STAND_RECHTSTEXTE": "Dezember 2026",
+  "KOMPROMISS_HINWEIS": "Sie möchten etwas aus einem anderen Paket, aber nicht gleich mehr bezahlen? Sprechen Sie mich an – wir finden immer eine Lösung.",
+  "VERSPRECHEN": [
+    {
+      "icon": "bolt",
+      "titel": "Kostenloser Entwurf in 1–2 Tagen",
+      "text": "Meist schon nach einem Tag sehen Sie Ihren Entwurf – kostenlos und unverbindlich."
+    },
+    {
+      "icon": "euro",
+      "titel": "Bezahlt wird erst am Ende",
+      "text": "Sie zahlen erst, wenn Sie mit dem Ergebnis zufrieden sind."
+    },
+    {
+      "icon": "tools",
+      "titel": "Alles selbst programmiert",
+      "text": "Kein Baukasten, keine Vorlage: Ich programmiere jede Website selbst."
+    },
+    {
+      "icon": "clock",
+      "titel": "24/7 erreichbar",
+      "text": "Per WhatsApp, Telefon oder E-Mail – ich bin immer für Sie da."
+    },
+    {
+      "icon": "page",
+      "titel": "Keine Texte oder Bilder nötig",
+      "text": "Texte, Bilder und Struktur übernehme ich für Sie."
+    },
+    {
+      "icon": "rocket",
+      "titel": "Veröffentlichung inklusive",
+      "text": "Domain, Hosting, Livegang: Ich erledige alles, Sie haben keinen Stress."
+    }
+  ],
+  "FAKTEN": {
+    "referenzen": "50+",
+    "zufriedenheit": "100 %",
+    "entwurf_tage": "1–2"
+  }
 }
