@@ -1,0 +1,56 @@
+<form class="formular" action="/kontakt-senden.php" method="post" accept-charset="UTF-8" novalidate data-formular>
+  <p class="form-demo" hidden data-demo-hinweis>{{@icon info}} <span>{{t.form.demo}}</span></p>
+  <div class="formular__raster">
+    <div class="feld">
+      <label for="f-name">{{t.form.name}} <span class="pflicht" aria-hidden="true">*</span></label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="f-name-fehler">
+      <p class="feld__fehler" id="f-name-fehler" data-fehler-fuer="name">Bitte geben Sie Ihren Namen an.</p>
+    </div>
+    <div class="feld">
+      <label for="f-email">{{t.form.email}} <span class="pflicht" aria-hidden="true">*</span></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160" aria-describedby="f-email-fehler">
+      <p class="feld__fehler" id="f-email-fehler" data-fehler-fuer="email">Bitte geben Sie eine gültige E-Mail-Adresse an.</p>
+    </div>
+    <div class="feld">
+      <label for="f-telefon">{{t.form.telefon}}</label>
+      <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+    </div>
+    <div class="feld">
+      <label for="f-paket">{{t.form.paket}}</label>
+      <select id="f-paket" name="paket">
+        <option value="">{{t.form.paket_bitte}}</option>
+        <option value="onepage">One-Page-Website (ab {{@preis onepage}})</option>
+        <option value="website">Website, unbegrenzte Seiten (ab {{@preis website}})</option>
+        <option value="ki">Website + KI-Systeme (ab {{@preis ki}})</option>
+        <option value="landingpage">Landingpage für Werbung</option>
+        <option value="ki-system">KI-System oder Chatbot für eine bestehende Website</option>
+        <option value="meta-ads">Meta Ads (auf Anfrage)</option>
+        <option value="google-ads">Google Ads (auf Anfrage)</option>
+        <option value="seo">SEO-Betreuung (auf Anfrage)</option>
+        <option value="frage">Ich habe erst einmal eine Frage</option>
+      </select>
+    </div>
+    <div class="feld feld--breit">
+      <label for="f-branche">{{t.form.branche}}</label>
+      <input id="f-branche" name="branche" type="text" maxlength="100" autocomplete="organization-title">
+    </div>
+    <div class="feld feld--breit">
+      <label for="f-nachricht">{{t.form.nachricht}} <span class="pflicht" aria-hidden="true">*</span></label>
+      <textarea id="f-nachricht" name="nachricht" rows="6" required minlength="10" maxlength="5000" aria-describedby="f-nachricht-fehler"></textarea>
+      <p class="feld__fehler" id="f-nachricht-fehler" data-fehler-fuer="nachricht">Bitte schreiben Sie uns kurz, worum es geht (mindestens 10 Zeichen).</p>
+    </div>
+    <div class="feld feld--hp" aria-hidden="true">
+      <label for="f-website">Bitte dieses Feld leer lassen</label>
+      <input id="f-website" name="firmen_webadresse" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <input type="hidden" name="token" value="" data-token>
+    <div class="feld feld--breit feld--check">
+      <input id="f-datenschutz" name="datenschutz" type="checkbox" value="ja" required aria-describedby="f-datenschutz-fehler">
+      <label for="f-datenschutz">{{{t.form.datenschutz}}} <span class="pflicht" aria-hidden="true">*</span></label>
+      <p class="feld__fehler" id="f-datenschutz-fehler" data-fehler-fuer="datenschutz">Bitte bestätigen Sie die Datenschutzhinweise.</p>
+    </div>
+  </div>
+  <p class="formular__pflicht"><span aria-hidden="true">*</span> {{t.form.pflicht}}</p>
+  <button class="btn btn--primary btn--gross magnet" type="submit" data-senden>{{@icon arrow}} <span>{{t.form.senden}}</span></button>
+  <div class="formular__status" role="status" aria-live="polite" tabindex="-1" data-status></div>
+</form>

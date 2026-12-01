@@ -1,0 +1,56 @@
+<!--META
+{
+  "url": "/ueber-uns/",
+  "titel": "Über uns: Andrej Matic & Clearwebdesign Studio",
+  "beschreibung": "Wer hinter Clearwebdesign Studio steht: Inhaber Andrej Matic, persönliche Betreuung und die Haltung, Kunden auch nach dem Livegang nicht allein zu lassen.",
+  "crumb": "Über uns",
+  "linktext": "Über uns",
+  "keyword": "Clearwebdesign Studio",
+  "neben": ["Andrej Matic Webdesign", "Webdesigner persönlich"],
+  "seitentyp": "AboutPage",
+  "aenderung": "2026-12-01"
+}
+-->
+<header class="seitenkopf">
+  <div class="wrap">
+    <p class="eyebrow">Über uns</p>
+    <h1 class="text-reveal">Hinter Clearwebdesign Studio steht ein Mensch, kein Callcenter</h1>
+    <p class="lead">Clearwebdesign Studio ist das Webdesign- und KI-Studio von {{cfg.INHABER}}. Websites und KI-Systeme für lokale Unternehmen und Selbstständige, persönlich betreut von der ersten Nachricht bis nach dem Livegang.</p>
+  </div>
+</header>
+
+<div class="band band--light">
+  <div class="wrap layout-artikel">
+    <article class="prose">
+      {{#if cfg.SHOW_TEAMFOTO}}<img src="/assets/img/team.jpg" alt="Andrej Matic, Inhaber von Clearwebdesign Studio" width="800" height="600" loading="lazy">{{/if}}
+      <h2>Der Gedanke hinter Clearwebdesign</h2>
+      <p>„Clear“ steht für das, worum es uns geht: klare Websites, klare Preise, klare Kommunikation. Viele Selbstständige haben erlebt, dass eine Website zwar gebaut wurde, danach aber niemand mehr erreichbar war, oder dass die Kosten nicht so klar waren wie gedacht. Genau das wollen wir anders machen.</p>
+
+      <h2>Ihr Ansprechpartner: {{cfg.INHABER}}</h2>
+      <p>Als Inhaber begleite ich jedes Projekt persönlich. Sie schreiben mir per WhatsApp, rufen an oder senden eine E-Mail, und Sie sprechen immer mit derselben Person. Ich höre zu, frage nach und erkläre Technik so, dass sie verständlich ist.</p>
+      <p>Neben Websites beschäftige ich mich mit KI-Systemen, die kleinen Unternehmen im Alltag helfen können, zum Beispiel mit Chatbots, die häufige Fragen beantworten. Dabei ist mir wichtig, ehrlich über Grenzen und Datenschutz zu sprechen, statt zu viel zu versprechen.</p>
+
+      <h2>So arbeiten wir</h2>
+      <ul class="check">
+        <li>{{@icon check}}<span><strong>Persönlich:</strong> ein fester Ansprechpartner für Ihr ganzes Projekt.</span></li>
+        <li>{{@icon check}}<span><strong>Gemeinsam:</strong> Entwurf und Inhalte stimmen wir mit Ihnen ab, bevor etwas online geht.</span></li>
+        <li>{{@icon check}}<span><strong>Klar:</strong> drei Pakete mit „ab“-Preisen, einmal zahlen, ohne Abo für die Erstellung.</span></li>
+        <li>{{@icon check}}<span><strong>Individuell:</strong> keine Baukasten-Vorlagen, sondern ein Design, das zu Ihrem Betrieb passt.</span></li>
+        <li>{{@icon check}}<span><strong>Auch danach da:</strong> Bei Fragen und Problemen bleiben wir Ihr Ansprechpartner.</span></li>
+      </ul>
+
+      <h2>Immer an Ihrer Seite</h2>
+      <p>Eine Website ist kein Projekt, das am Tag des Livegangs endet. Es kommen Fragen, Ideen und manchmal Probleme. Wir verstehen uns als Ansprechpartner, der dann erreichbar ist. Wie Änderungen nach der Fertigstellung im Einzelnen geregelt sind, besprechen wir vor dem Start offen mit Ihnen.</p>
+
+      <h2>Für wen wir arbeiten</h2>
+      <p>Für lokale Unternehmen, Handwerksbetriebe, Dienstleister, Selbstständige und Gründer in ganz Deutschland. Die Zusammenarbeit läuft digital, per WhatsApp, Telefon oder E-Mail.</p>
+
+      <h2>Lernen Sie uns kennen</h2>
+      <p>Am einfachsten per WhatsApp: Schreiben Sie kurz, was Sie vorhaben, und Sie bekommen eine persönliche Antwort.</p>
+      <div class="btn-reihe"><a class="btn btn--primary magnet" href="{{cfg.WHATSAPP_LINK}}" rel="noopener">{{@icon whatsapp}} Per WhatsApp schreiben</a><a class="btn btn--ghost" href="/kontakt/">Zum Kontaktformular</a></div>
+    </article>
+    {{@seitenleiste - /leistungen/ /preise/ /bewertungen/ /faq/}}
+  </div>
+</div>
+
+{{@baustein cta-abschluss}}

@@ -1,0 +1,15 @@
+{
+  "name": "clearwebdesign-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Statische Website Clearwebdesign Studio. Bauen mit: node build.js",
+  "scripts": {
+    "build": "node build.js",
+    "check-golive": "node tools/check-golive.js",
+    "check": "node tools/check-seo.js && node tools/check-aehnlichkeit.js"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "5.1.0",
+    "@fontsource/sora": "5.1.0"
+  }
+}

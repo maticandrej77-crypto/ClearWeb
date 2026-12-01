@@ -1,0 +1,86 @@
+{
+  "_hinweis": "ZENTRALE EINSTELLUNGEN. Alles, was in [ECKIGEN KLAMMERN IN GROSSBUCHSTABEN] steht, ist ein Platzhalter und muss vor dem Livegang ersetzt werden. Nach jeder Änderung: node build.js",
+
+  "FIRMENNAME": "Clearwebdesign Studio",
+  "FIRMENNAME_KURZ": "Clearwebdesign",
+  "UNTERTITEL": "AI Systems",
+  "FIRMENNAME_OFFIZIELL": "[FIRMENNAME-OFFIZIELL, RECHTSFORM NACH GEWERBEANMELDUNG]",
+  "INHABER": "Andrej Matic",
+  "INHABER_HINWEIS": "[SCHREIBWEISE BESTÄTIGEN, evtl. Matić]",
+
+  "DOMAIN": "[DOMAIN]",
+  "MIT_WWW": false,
+  "BASIS_PFAD": "/",
+
+  "TELEFON_ANZEIGE": "0176 62524849",
+  "TELEFON_INTERNATIONAL": "+49 176 62524849",
+  "TELEFON_LINK": "tel:+4917662524849",
+  "WHATSAPP_LINK": "https://wa.me/4917662524849",
+  "EMAIL": "clearwebdesignstudio@gmail.com",
+  "ABSENDER_EMAIL": "noreply@[DOMAIN]",
+
+  "ANSCHRIFT_IMPRESSUM": {
+    "strasse": "Goce Deceva 23",
+    "plz": "[PLZ]",
+    "ort": "Banja Koviljaca",
+    "land": "Serbien",
+    "land_code": "RS"
+  },
+  "GEWERBE_ANGABEN": "[GEWERBE-ANGABEN NACH ANMELDUNG]",
+  "STEUERNUMMER_USTID": "[FALLS VORHANDEN]",
+  "KLEINUNTERNEHMER_HINWEIS": "[PRÜFEN: Kleinunternehmerregelung nach § 19 UStG nur angeben, wenn zutreffend]",
+  "STREITBEILEGUNG_TEXT": "[AKTUELLEN STANDARDTEXT ZUR STREITBEILEGUNG PRÜFEN LASSEN]",
+
+  "PREISE_BESTAETIGT": false,
+  "PREISE": {
+    "onepage": { "name": "One-Page-Website", "ab": 299, "kurz": "Eine starke Seite, die alles Wichtige zeigt", "url": "/one-page-website-erstellen-lassen/" },
+    "website": { "name": "Website", "ab": 499, "kurz": "Alles dabei, unbegrenzt viele Seiten", "url": "/website-unbegrenzte-seiten/" },
+    "ki": { "name": "Website + KI-Systeme", "ab": 699, "kurz": "Website plus Chatbot und KI-Funktionen", "url": "/ki-chatbot-fuer-website/" }
+  },
+  "PREISHINWEIS": "[PREISHINWEIS RECHTLICH KLÄREN: netto/brutto bzw. Hinweis nach § 19 UStG]",
+  "HOSTING_DOMAIN_HINWEIS": "[HINWEIS VOM INHABER: Wer zahlt Domain und Hosting, und was kostet das?]",
+  "NICHT_ENTHALTEN": [
+    { "text": "Domain und Hosting (laufende Kosten beim Anbieter)", "bestaetigt": false },
+    { "text": "Texte, Fotos und Logo erstellen, wenn nichts vorhanden ist", "bestaetigt": false },
+    { "text": "Onlineshop mit Warenwirtschaft", "bestaetigt": false },
+    { "text": "Laufende Werbekampagnen (Meta Ads, Google Ads) und laufende SEO-Betreuung, diese gibt es separat auf Anfrage", "bestaetigt": true }
+  ],
+
+  "INKLUSIVLEISTUNGEN": [
+    { "text": "Responsive Design für Handy, Tablet und PC", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
+    { "text": "Impressum- und Datenschutz-Gerüst", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
+    { "text": "Kontaktformular mit Datenschutz-Checkbox", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
+    { "text": "WhatsApp- und Telefon-Button", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
+    { "text": "SEO-Grundausstattung: Titel, Beschreibung, Überschriften, strukturierte Daten, branchenbezogene Suchbegriffe", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
+    { "text": "Schnelle Ladezeiten", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
+    { "text": "Unbegrenzt viele Seiten", "pakete": ["website", "ki"], "bestaetigt": false },
+    { "text": "KI-Systeme und Chatbots", "pakete": ["ki"], "bestaetigt": false },
+    { "text": "Persönlicher Ansprechpartner", "pakete": ["onepage", "website", "ki"], "bestaetigt": false },
+    { "text": "Unterstützung nach der Fertigstellung bei Fragen und Problemen", "pakete": ["onepage", "website", "ki"], "bestaetigt": false }
+  ],
+
+  "WEITERE_LEISTUNGEN": [
+    { "name": "Meta Ads (Facebook und Instagram)", "url": "/meta-ads-fuer-unternehmen/", "preis": "Preis auf Anfrage" },
+    { "name": "Google Ads", "url": "/google-ads-einrichten-lassen/", "preis": "Preis auf Anfrage" },
+    { "name": "SEO-Betreuung", "url": "/seo-betreuung-fuer-websites/", "preis": "Preis auf Anfrage" }
+  ],
+
+  "SHOW_REVIEWS": true,
+  "BEWERTUNGEN_EINWILLIGUNG_BESTAETIGT": false,
+  "SHOW_REFERENZEN": false,
+  "SHOW_TEAMFOTO": false,
+  "CONSENT_AKTIV": false,
+  "CONSENT_VERSION": "1",
+
+  "GO_LIVE": false,
+  "IMPRESSUM_BESTAETIGT": false,
+  "GEWERBE_STATUS_BESTAETIGT": false,
+
+  "SPRACHEN": [
+    { "code": "de", "name": "Deutsch", "pfad": "", "aktiv": true },
+    { "code": "en", "name": "English", "pfad": "en/", "aktiv": false }
+  ],
+
+  "SAME_AS": [],
+  "STAND_RECHTSTEXTE": "[DATUM NACH PRÜFUNG]"
+}

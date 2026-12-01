@@ -1,0 +1,55 @@
+<!--META
+{
+  "url": "/impressum/",
+  "titel": "Impressum | Clearwebdesign Studio",
+  "beschreibung": "Impressum von Clearwebdesign Studio: Anbieterkennzeichnung, Kontakt und Angaben nach § 5 DDG.",
+  "crumb": "Impressum",
+  "linktext": "Impressum",
+  "seitentyp": "WebPage",
+  "aenderung": "2026-12-01"
+}
+-->
+<!-- VOR DEM LIVEGANG: Impressum mit eRecht24 oder einer Anwältin/einem Anwalt finalisieren.
+     Erst danach IMPRESSUM_BESTAETIGT=true in src/data/site.config.json setzen. -->
+<header class="seitenkopf">
+  <div class="wrap"><h1>Impressum</h1></div>
+</header>
+<section class="band band--light">
+  <div class="wrap wrap--schmal prose rechtstext">
+    <p class="hinweis-box"><strong>Entwurf:</strong> Dieses Impressum ist ein Gerüst und noch nicht rechtlich geprüft. Markierte Platzhalter müssen vor dem Livegang ersetzt werden.</p>
+
+    <h2>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</h2>
+    <p>{{cfg.FIRMENNAME_OFFIZIELL}}<br>
+    Inhaber: {{cfg.INHABER}} {{cfg.INHABER_HINWEIS}}<br>
+    {{cfg.ANSCHRIFT_IMPRESSUM.strasse}}<br>
+    {{cfg.ANSCHRIFT_IMPRESSUM.plz}} {{cfg.ANSCHRIFT_IMPRESSUM.ort}}<br>
+    {{cfg.ANSCHRIFT_IMPRESSUM.land}}</p>
+    <p>Anzeigename / Marke: {{cfg.FIRMENNAME}}</p>
+
+    <h2>Kontakt</h2>
+    <p>Telefon: <a href="{{cfg.TELEFON_LINK}}">{{cfg.TELEFON_ANZEIGE}}</a> (international {{cfg.TELEFON_INTERNATIONAL}})<br>
+    E-Mail: <a href="mailto:{{cfg.EMAIL}}">{{cfg.EMAIL}}</a><br>
+    Weiterer schneller Kontaktweg: <a href="{{cfg.WHATSAPP_LINK}}" rel="noopener">WhatsApp</a> oder das <a href="/kontakt/">Kontaktformular</a></p>
+
+    <h2>Rechtsform und Gewerbe</h2>
+    <p>{{cfg.GEWERBE_ANGABEN}}</p>
+
+    <h2>Umsatzsteuer</h2>
+    <p>Umsatzsteuer-Identifikationsnummer bzw. Steuernummer: {{cfg.STEUERNUMMER_USTID}}</p>
+    <p>{{cfg.KLEINUNTERNEHMER_HINWEIS}}</p>
+
+    <h2>Verantwortlich für den Inhalt</h2>
+    <p>{{cfg.INHABER}}, Anschrift wie oben.</p>
+
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>{{cfg.STREITBEILEGUNG_TEXT}}</p>
+
+    <h2>Haftung für Inhalte und Links</h2>
+    <p>Wir erstellen die Inhalte dieser Website mit Sorgfalt. Für die Richtigkeit, Vollständigkeit und Aktualität können wir jedoch keine Gewähr übernehmen. Diese Website enthält Links zu externen Websites, auf deren Inhalte wir keinen Einfluss haben; für diese Inhalte ist der jeweilige Anbieter verantwortlich.</p>
+
+    <h2>Urheberrecht</h2>
+    <p>Die Inhalte und Gestaltung dieser Website unterliegen dem Urheberrecht. Eine Verwendung außerhalb der gesetzlichen Grenzen bedarf der Zustimmung.</p>
+
+    <p><small>Stand: {{cfg.STAND_RECHTSTEXTE}}</small></p>
+  </div>
+</section>

@@ -1,0 +1,2589 @@
+{
+  "_hinweis": "Branchenseiten. Jede aktive Branche braucht EIGENE, einzigartige Inhalte (kein Textbaustein mit getauschtem Branchenwort). build.js prüft die Ähnlichkeit automatisch (Grenze 30 %) und veröffentlicht zu ähnliche oder zu kurze Seiten nicht. Neue Branche: Eintrag kopieren, alle Texte neu schreiben, aktiv auf true setzen, node build.js. Abschnitt-Typen: situationen, checkliste, fehler, recht, struktur, text. Paket: onepage | website | ki.",
+  "stand": "2026-12-01",
+  "branchen": [
+    {
+      "name": "Elektriker",
+      "slug": "elektriker",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Elektriker",
+        "Homepage für Elektriker",
+        "Webseite Elektriker erstellen lassen",
+        "Webdesign Elektriker",
+        "Elektrobetrieb Website"
+      ],
+      "titel": "Website für Elektriker: Homepage, die Aufträge bringt | Clearwebdesign",
+      "beschreibung": "Website für Elektriker und Elektrobetriebe: was Kunden suchen, welche Inhalte überzeugen, typische Fehler und Pflichtangaben. Ab 499 €, ohne Abo.",
+      "h1": "Website für Elektriker: vom Notfall bis zur Photovoltaik-Anfrage",
+      "kicker": "Elektrohandwerk",
+      "lead": "Ob Störung am Abend oder geplante Sanierung: Kunden suchen Elektriker in sehr unterschiedlichen Situationen. Eine gute Elektriker-Homepage holt beide ab.",
+      "kurzantwort": "Eine Website für Elektriker sollte drei Dinge sofort zeigen: welche Leistungen Sie anbieten (z. B. Installation, E-Check, Wallbox, Photovoltaik), in welchem Gebiet Sie arbeiten und wie man Sie im Störungsfall erreicht. Wir empfehlen meist die Website mit unbegrenzt vielen Seiten ab 499 €, damit jede Leistung eine eigene Seite bekommt.",
+      "abschnitte": [
+        {
+          "typ": "situationen",
+          "id": "el-suche",
+          "titel": "Wann Kunden einen Elektriker im Internet suchen",
+          "text": "Die Suche nach einem Elektriker beginnt selten entspannt. Häufig ist gerade die Sicherung rausgeflogen, eine Steckdose riecht verschmort oder der Vermieter verlangt einen Nachweis. Daneben gibt es die planenden Kunden: Hausbesitzer, die eine Wallbox, eine Photovoltaikanlage oder eine neue Unterverteilung möchten und Angebote vergleichen.",
+          "punkte": [
+            "Störung oder Stromausfall: Kunden brauchen sofort eine Telefonnummer und die Info, ob Sie Notdienst anbieten.",
+            "Altbausanierung: Hier zählt Vertrauen, Bilder von sauberen Verteilungen wirken mehr als Werbesprüche.",
+            "E-Mobilität und Photovoltaik: Kunden recherchieren lange und vergleichen Anbieter.",
+            "Gewerbekunden und Vermieter: Sie suchen nach Prüfungen wie dem E-Check oder DGUV-V3-Prüfungen."
+          ]
+        },
+        {
+          "typ": "checkliste",
+          "id": "el-inhalte",
+          "titel": "Diese Inhalte gehören auf die Elektriker-Website",
+          "punkte": [
+            "Telefonnummer und WhatsApp-Knopf ganz oben, auf dem Handy mit einem Tipp erreichbar",
+            "Klare Aussage zum Notdienst: ja oder nein, zu welchen Zeiten, in welchem Umkreis",
+            "Eigene Seiten für Hauptleistungen wie Elektroinstallation, Zählerschrank, Wallbox, Photovoltaik, Smart Home",
+            "Fotos eigener Arbeiten, zum Beispiel ordentlich verdrahtete Verteiler",
+            "Einsatzgebiet mit Ortsnamen, damit Kunden sofort sehen, ob Sie kommen",
+            "Ein kurzer Ablauf: Anfrage, Besichtigung, Angebot, Ausführung",
+            "Karrierebereich, falls Sie Elektroniker oder Azubis suchen"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "el-tipp",
+          "titel": "Unser Tipp: Fragen beantworten, bevor das Telefon klingelt",
+          "text": "Elektriker bekommen viele Anrufe, die sich mit ein paar Sätzen auf der Website erledigen ließen: „Machen Sie auch kleine Aufträge?“, „Kommen Sie nach …?“, „Wie schnell haben Sie Zeit?“. Ein kurzer Fragenbereich auf der Homepage spart Ihnen jede Woche Zeit, die Sie lieber auf der Baustelle verbringen.\n\nEbenso hilfreich ist ein Hinweis, welche Angaben Sie für ein Angebot brauchen, etwa Fotos des Zählerschranks, das Baujahr des Hauses oder die gewünschte Ladeleistung der Wallbox. Wer diese Informationen gleich mitschickt, bekommt schneller eine Antwort, und Sie müssen seltener zurückrufen. Wenn sich solche Fragen bei Ihnen stapeln, kann auch ein KI-Chatbot die Vorarbeit übernehmen."
+        },
+        {
+          "typ": "fehler",
+          "id": "el-fehler",
+          "titel": "Typische Fehler auf Elektriker-Homepages",
+          "punkte": [
+            "Notdienst wird beworben, aber die angegebene Nummer ist abends nicht erreichbar.",
+            "Alle Leistungen stehen in einer langen Aufzählung, ohne Erklärung, was dahintersteckt.",
+            "Fachbegriffe wie TN-C-System oder RCD ohne Übersetzung in Kundensprache.",
+            "Keine Angabe, ob auch kleine Aufträge angenommen werden, das sorgt für unnötige Anrufe."
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "el-struktur",
+          "titel": "Seitenstruktur, die sich bei Elektrobetrieben bewährt",
+          "punkte": [
+            "Startseite mit Kernleistungen und Notdienst-Hinweis",
+            "Elektroinstallation und Sanierung",
+            "Wallbox und E-Mobilität",
+            "Photovoltaik und Speicher, falls angeboten",
+            "Prüfungen (E-Check, DGUV V3)",
+            "Über uns und Team",
+            "Karriere",
+            "Kontakt, Impressum, Datenschutz"
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "el-recht",
+          "titel": "Rechtliches in Kürze",
+          "text": "Das Elektrotechniker-Handwerk gehört zu den zulassungspflichtigen Handwerken; der Betrieb muss in die Handwerksrolle eingetragen sein. Viele Betriebe nennen deshalb im Impressum die zuständige Handwerkskammer. Wer Preise für Privatkunden angibt, sollte Endpreise inklusive Umsatzsteuer nennen. Werbeaussagen wie „Meisterbetrieb“ sollten Sie nur verwenden, wenn sie zutreffen."
+        }
+      ],
+      "paket": "website",
+      "paket_grund": "Elektrobetriebe bieten meist mehrere sehr unterschiedliche Leistungen an. Mit eigenen Seiten für Installation, Wallbox oder Photovoltaik passt jede Seite genau zu dem, wonach Kunden suchen.",
+      "faq_titel": "Fragen von Elektrikern zur Website",
+      "faq": [
+        {
+          "f": "Lohnt sich eine eigene Seite für die Wallbox-Installation?",
+          "a": "Wenn Sie Wallboxen regelmäßig installieren, ja. Kunden suchen gezielt danach und haben viele Fragen, etwa zur Anmeldung beim Netzbetreiber oder zur Leistung. Eine eigene Seite kann diese Fragen beantworten."
+        },
+        {
+          "f": "Soll ich Preise auf der Website nennen?",
+          "a": "Für Standardleistungen können Richtpreise Vertrauen schaffen und unpassende Anfragen reduzieren. Bei individuellen Arbeiten ist ein Hinweis auf die kostenlose bzw. kostenpflichtige Besichtigung oft sinnvoller."
+        },
+        {
+          "f": "Wie gehe ich mit dem Notdienst auf der Website um?",
+          "a": "Ehrlich und konkret: Zeiten, Gebiet und gegebenenfalls Hinweise zu Zuschlägen. Wenn Sie keinen Notdienst anbieten, sagen Sie das ebenfalls deutlich."
+        },
+        {
+          "f": "Kann ich mit der Website auch Elektroniker finden?",
+          "a": "Ja. Eine Karriereseite mit ehrlichen Einblicken in Ihren Betrieb und einer einfachen Bewerbung per WhatsApp kann bei der Personalsuche helfen."
+        }
+      ],
+      "verwandt": [
+        "sanitaer-und-heizung",
+        "dachdecker",
+        "hausmeisterservice"
+      ],
+      "leistungen": [
+        "/website-unbegrenzte-seiten/",
+        "/ki-chatbot-fuer-website/",
+        "/google-ads-einrichten-lassen/"
+      ]
+    },
+    {
+      "name": "Sanitär und Heizung",
+      "slug": "sanitaer-und-heizung",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Sanitär und Heizung",
+        "Homepage SHK-Betrieb",
+        "Webseite Installateur erstellen lassen",
+        "Webdesign Heizungsbauer",
+        "Internetseite Klempner"
+      ],
+      "titel": "Website für Sanitär- und Heizungsbetriebe | Clearwebdesign",
+      "beschreibung": "Website für SHK-Betriebe: Badsanierung, Heizungstausch und Notdienst klar präsentieren. Inhalte, Fehler, Seitenstruktur und Pflichtangaben. Ab 499 €.",
+      "h1": "Website für Sanitär und Heizung: Bad, Heizung, Notdienst",
+      "kicker": "SHK-Handwerk",
+      "lead": "Ein tropfender Wasserhahn, eine kalte Heizung im Januar, ein Traumbad in Planung: Kaum ein Handwerk deckt so unterschiedliche Kundenwünsche ab wie Sanitär und Heizung.",
+      "kurzantwort": "Für SHK-Betriebe funktioniert eine Website am besten, wenn die drei großen Themen getrennt auftreten: Badsanierung als Projekt mit Bildern und Ablauf, Heizungstausch mit Beratung, Notdienst mit klaren Zeiten und Telefonnummer. Dafür eignet sich die Website mit unbegrenzt vielen Seiten ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "fehler",
+          "id": "shk-fehler",
+          "titel": "Woran viele Installateur-Websites scheitern",
+          "text": "Wir fangen bewusst mit den Fehlern an, weil sie bei SHK-Betrieben besonders häufig sind und direkt Aufträge kosten:",
+          "punkte": [
+            "Badsanierung, Heizung und Rohrbruch stehen gleichwertig auf einer Seite, sodass niemand schnell findet, was er sucht.",
+            "Es gibt keine Bilder fertiger Bäder, obwohl gerade hier Fotos die Entscheidung prägen.",
+            "Der Heizungstausch wird nur stichwortartig erwähnt, obwohl Kunden viele Fragen zu Technik und Förderung haben.",
+            "Die Website verspricht kurze Wartezeiten, die im Alltag nicht eingehalten werden können."
+          ]
+        },
+        {
+          "typ": "situationen",
+          "id": "shk-suche",
+          "titel": "Drei Kundentypen, drei Erwartungen",
+          "text": "Der Notfallkunde will in Sekunden wissen, ob Sie heute noch kommen. Der Badplaner möchte Inspiration, einen nachvollziehbaren Ablauf und ein Gefühl dafür, ob Sie zu ihm passen. Der Heizungskunde sucht Orientierung: Wärmepumpe oder Gas, was ist erlaubt, was wird gefördert? Wer alle drei auf derselben Seite bedienen will, verliert meist zwei davon."
+        },
+        {
+          "typ": "checkliste",
+          "id": "shk-inhalte",
+          "titel": "Checkliste für Ihre SHK-Website",
+          "punkte": [
+            "Notdienst-Bereich mit Erreichbarkeit, Einsatzgebiet und ehrlichen Hinweisen zu Zuschlägen",
+            "Badsanierung als eigene Seite mit Vorher-nachher-Bildern (mit Erlaubnis der Kunden)",
+            "Ablauf einer Badsanierung von der Beratung bis zur Übergabe",
+            "Heizungsseite mit Grundlagen zu Systemen, die Sie anbieten",
+            "Hinweis, ob Sie bei Förderanträgen unterstützen, wenn das zutrifft",
+            "Wartungsverträge, falls angeboten, mit einfacher Anfrage",
+            "Ansprechpartner mit Foto"
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "shk-struktur",
+          "titel": "Empfohlene Seitenstruktur",
+          "punkte": [
+            "Startseite: drei klare Einstiege für Bad, Heizung und Notdienst",
+            "Badsanierung mit Galerie",
+            "Heizung und Wärmepumpe",
+            "Notdienst und Reparatur",
+            "Wartung",
+            "Team und Karriere",
+            "Kontakt mit Formular für Projektanfragen"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "shk-bad",
+          "titel": "Badsanierung: der Ablauf als Verkaufsargument",
+          "text": "Eine Badsanierung ist für viele Kunden das größte Handwerksprojekt seit Jahren. Sie fragen sich: Wie lange ist das Bad nicht nutzbar? Wer koordiniert Fliesenleger und Elektriker? Wie viel Staub entsteht? Ein klar beschriebener Ablauf auf Ihrer Website nimmt diese Sorgen und zeigt, dass Sie das Projekt im Griff haben.\n\nBeschreiben Sie die Schritte in einfachen Worten: Beratung vor Ort, Planung mit Visualisierung, falls Sie diese anbieten, Angebot, Terminplanung, Rückbau, Installation, Fliesen, Endmontage und Übergabe. Ergänzt durch zwei, drei Bilder je Schritt entsteht so eine Seite, die Vertrauen schafft und gleichzeitig bei Google für Suchen rund um die Badsanierung gefunden werden kann."
+        },
+        {
+          "typ": "recht",
+          "id": "shk-recht",
+          "titel": "Pflichten kurz erklärt",
+          "text": "Installateur und Heizungsbauer ist ein zulassungspflichtiges Handwerk mit Eintragung in die Handwerksrolle. Für Arbeiten an Gas- und Trinkwasseranlagen kommt in vielen Netzgebieten eine Eintragung beim jeweiligen Versorger hinzu. Bei Aussagen zu Förderprogrammen ist Vorsicht geboten: Förderbedingungen ändern sich, deshalb besser auf die offizielle Stelle verweisen als konkrete Beträge zu versprechen."
+        }
+      ],
+      "paket": "website",
+      "paket_grund": "Bad, Heizung und Notdienst sind drei getrennte Welten mit eigenen Fragen. Eigene Seiten für jedes Thema helfen Kunden und machen jede Leistung einzeln auffindbar.",
+      "faq_titel": "Häufige Fragen von SHK-Betrieben",
+      "faq": [
+        {
+          "f": "Darf ich Fotos von Bädern meiner Kunden zeigen?",
+          "a": "Mit Einwilligung der Kunden ja. Achten Sie darauf, dass keine persönlichen Gegenstände oder Hinweise auf die Adresse zu sehen sind."
+        },
+        {
+          "f": "Soll ich Förderprogramme auf der Website erklären?",
+          "a": "Ein kurzer Hinweis und ein Link zur offiziellen Stelle sind sinnvoll. Konkrete Förderbeträge sollten Sie nur nennen, wenn Sie sie aktuell halten, weil sich Programme häufig ändern."
+        },
+        {
+          "f": "Kann ein Chatbot Notdienst-Anfragen annehmen?",
+          "a": "Er kann Angaben wie Adresse und Problem aufnehmen und an Sie weiterleiten. Bei echten Notfällen sollte die Website aber immer zuerst die Telefonnummer zeigen."
+        },
+        {
+          "f": "Wie zeige ich mein Einsatzgebiet?",
+          "a": "Am einfachsten als Liste der wichtigsten Orte und als Umkreisangabe. Eine eingebettete Karte ist nicht nötig und bringt Datenschutzaufwand mit sich."
+        }
+      ],
+      "verwandt": [
+        "elektriker",
+        "fliesenleger",
+        "hausmeisterservice"
+      ],
+      "leistungen": [
+        "/website-unbegrenzte-seiten/",
+        "/landingpage-erstellen-lassen/",
+        "/google-ads-einrichten-lassen/"
+      ]
+    },
+    {
+      "name": "Maler und Lackierer",
+      "slug": "maler-und-lackierer",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Maler",
+        "Homepage Malerbetrieb",
+        "Webseite Maler und Lackierer erstellen lassen",
+        "Webdesign Maler",
+        "Malerbetrieb Internetseite"
+      ],
+      "titel": "Website für Maler und Lackierer: Farbe zeigen | Clearwebdesign",
+      "beschreibung": "Website für Malerbetriebe: Vorher-nachher-Bilder, Leistungen von Innenanstrich bis Fassade, Angebotsanfrage per Foto. Checkliste und Fehler. Ab 299 €.",
+      "h1": "Website für Maler und Lackierer: Ihre Arbeit spricht in Bildern",
+      "kicker": "Malerhandwerk",
+      "lead": "Wer einen Maler sucht, will sehen, wie das Ergebnis aussieht. Kaum ein Handwerk eignet sich so gut für eine bildstarke Homepage wie Ihres.",
+      "kurzantwort": "Bei Malerbetrieben verkauft das Ergebnis: saubere Kanten, frische Fassaden, gepflegte Treppenhäuser. Ihre Website sollte deshalb vor allem echte Vorher-nachher-Bilder zeigen und die Angebotsanfrage mit Fotos leicht machen. Kleine Betriebe starten gut mit der One-Page ab 299 €, größere mit mehreren Leistungen nehmen die Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "text",
+          "id": "ma-bilder",
+          "titel": "Bilder sind Ihr wichtigstes Verkaufsargument",
+          "text": "Ein Satz wie „Wir arbeiten sauber und zuverlässig“ steht auf fast jeder Maler-Website. Überzeugen kann er kaum. Ein Foto eines frisch gestrichenen Wohnzimmers mit abgeklebten, perfekt gezogenen Kanten dagegen schon. Planen Sie die Website deshalb rund um Ihre Bilder: Fotografieren Sie Baustellen vorher und nachher aus derselben Perspektive, bei Tageslicht und ohne Durcheinander im Bild.\n\nWichtig: Bilder aus Kundenwohnungen nur mit deren Zustimmung zeigen und auf persönliche Details achten."
+        },
+        {
+          "typ": "situationen",
+          "id": "ma-suche",
+          "titel": "Wonach Kunden suchen, wenn sie einen Maler brauchen",
+          "punkte": [
+            "Mieter vor dem Auszug, die schnell renovieren müssen und auf den Termin achten",
+            "Eigentümer, die eine Fassade streichen lassen wollen und Farbberatung schätzen",
+            "Hausverwaltungen, die Treppenhäuser und Wohnungen regelmäßig vergeben",
+            "Gewerbekunden, die Arbeiten außerhalb der Öffnungszeiten brauchen"
+          ]
+        },
+        {
+          "typ": "checkliste",
+          "id": "ma-inhalte",
+          "titel": "Was auf eine Maler-Homepage gehört",
+          "punkte": [
+            "Galerie mit Vorher-nachher-Bildern, nach Leistungen sortiert",
+            "Leistungen wie Innenanstrich, Tapezieren, Fassade, Lackierarbeiten, Bodenbeläge",
+            "Angebotsanfrage mit der Möglichkeit, Fotos und Raummaße zu senden, zum Beispiel per WhatsApp",
+            "Hinweis auf saubere Arbeitsweise mit konkreten Details: Abdecken, Möbel rücken, Endreinigung",
+            "Einsatzgebiet und typische Vorlaufzeit"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "ma-farbe",
+          "titel": "Farbberatung und Saison als Aufhänger",
+          "text": "Viele Kunden wissen nicht genau, welche Farbe sie wollen, nur, dass es „frischer“ aussehen soll. Wenn Sie Farbberatung anbieten, ist das ein starkes Argument, das auf Ihrer Website einen eigenen Platz verdient. Zeigen Sie zum Beispiel, wie dieselbe Wand mit unterschiedlichen Farbtönen wirkt, oder erklären Sie kurz den Unterschied zwischen matten und seidenglänzenden Oberflächen.\n\nDazu kommt die Saison: Fassadenanstriche sind wetterabhängig und werden oft schon im Winter geplant. Ein kurzer Hinweis auf der Startseite, etwa „Jetzt Termine für die Fassadensaison sichern“, wirkt aktiv und bringt Anfragen zum richtigen Zeitpunkt. Im Winter rücken Innenarbeiten und Treppenhäuser in den Vordergrund."
+        },
+        {
+          "typ": "fehler",
+          "id": "ma-fehler",
+          "titel": "Häufige Fehler",
+          "punkte": [
+            "Bilder aus Bilddatenbanken mit lachenden Malern statt echter Arbeiten.",
+            "Unscharfe oder dunkle Handyfotos, die mehr schaden als nützen.",
+            "Keine Möglichkeit, unkompliziert ein Angebot anzufragen.",
+            "Saisonale Leistungen wie Fassade werden im Herbst noch beworben, obwohl keine Termine mehr frei sind."
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "ma-recht",
+          "titel": "Rechtliche Kurzhinweise",
+          "text": "Das Maler- und Lackiererhandwerk ist ein zulassungspflichtiges Handwerk, eine Eintragung in die Handwerksrolle ist nötig. Fotos von Kundenobjekten brauchen die Einwilligung der Eigentümer bzw. Bewohner. Richtpreise pro Quadratmeter für Privatkunden sollten als Endpreise inklusive Umsatzsteuer angegeben werden."
+        },
+        {
+          "typ": "struktur",
+          "id": "ma-struktur",
+          "titel": "Mögliche Seitenstruktur",
+          "punkte": [
+            "Start mit großem Vorher-nachher-Bild",
+            "Leistungen mit je eigener Galerie",
+            "Für Hausverwaltungen und Gewerbe",
+            "Ablauf und Angebotsanfrage",
+            "Kontakt"
+          ]
+        }
+      ],
+      "paket": "onepage",
+      "paket_grund": "Für viele Malerbetriebe reicht eine bildstarke One-Page mit Galerie und einfacher Angebotsanfrage. Wenn Sie zusätzlich Fassaden, Bodenbeläge und Gewerbekunden getrennt ansprechen wollen, ist die Website ab 499 € besser.",
+      "faq_titel": "Fragen von Malerbetrieben",
+      "faq": [
+        {
+          "f": "Wie viele Bilder sollte meine Galerie haben?",
+          "a": "Lieber zehn sehr gute als fünfzig mittelmäßige. Wichtig sind Vielfalt und Qualität: verschiedene Räume, Fassaden und Details."
+        },
+        {
+          "f": "Kann ich Kunden um Fotos per WhatsApp bitten?",
+          "a": "Ja, das ist bei Malern sehr praktisch. Auf der Website kann ein Knopf direkt einen WhatsApp-Chat mit vorbereitetem Text öffnen."
+        },
+        {
+          "f": "Sollte ich Quadratmeterpreise nennen?",
+          "a": "Das ist eine Geschäftsentscheidung. Richtpreise filtern unpassende Anfragen, können aber missverstanden werden. Wenn Sie Preise nennen, erklären Sie, was enthalten ist."
+        },
+        {
+          "f": "Brauche ich eine eigene Seite für Hausverwaltungen?",
+          "a": "Wenn Sie regelmäßig für Verwaltungen arbeiten, lohnt sie sich: Diese Kunden achten auf andere Dinge, etwa Rahmenverträge, Termintreue und Dokumentation."
+        }
+      ],
+      "verwandt": [
+        "fliesenleger",
+        "gebaeudereinigung",
+        "hausmeisterservice"
+      ],
+      "leistungen": [
+        "/one-page-website-erstellen-lassen/",
+        "/website-unbegrenzte-seiten/",
+        "/meta-ads-fuer-unternehmen/"
+      ]
+    },
+    {
+      "name": "Dachdecker",
+      "slug": "dachdecker",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Dachdecker",
+        "Homepage Dachdeckerbetrieb",
+        "Webseite Dachdecker erstellen lassen",
+        "Webdesign Dachdecker",
+        "Dachdecker Internetseite"
+      ],
+      "titel": "Website für Dachdecker: Vertrauen von oben | Clearwebdesign",
+      "beschreibung": "Website für Dachdeckerbetriebe: Sturmschaden, Sanierung, Dachfenster und Photovoltaik verständlich zeigen. Inhalte, Fehler, Pflichtangaben. Ab 499 €.",
+      "h1": "Website für Dachdecker: vom Sturmschaden bis zur Dachsanierung",
+      "kicker": "Dachdeckerhandwerk",
+      "lead": "Ein Dach ist eine große Investition, und Kunden können die Arbeit meist nicht selbst beurteilen. Ihre Website muss deshalb vor allem eines schaffen: Vertrauen.",
+      "kurzantwort": "Dachdecker-Websites sollten Vertrauen in den Mittelpunkt stellen: echte Fotos von Baustellen, einen verständlichen Ablauf, Hinweise zu Gerüst und Wetter und eine schnelle Kontaktmöglichkeit nach Sturmschäden. Bewährt hat sich die Website ab 499 € mit eigenen Seiten für Sanierung, Reparatur und Spezialleistungen.",
+      "abschnitte": [
+        {
+          "typ": "text",
+          "id": "da-vertrauen",
+          "titel": "Warum Vertrauen beim Dach alles entscheidet",
+          "text": "Beim Dach sieht der Kunde das Ergebnis oft nur von unten, und was unter den Ziegeln passiert, bleibt verborgen. Gleichzeitig geht es um viel Geld und um Sicherheit. Leider sind Haustürgeschäfte mit angeblichen Dachschäden ein bekanntes Problem. Seriöse Betriebe heben sich davon ab, indem sie offen zeigen, wer sie sind, wie sie arbeiten und was ein Kunde erwarten kann.\n\nDeshalb gehören auf Ihre Website ein Teamfoto, der Meister oder Ansprechpartner mit Namen, nachvollziehbare Abläufe und Fotos aus echten Baustellen, gern auch Drohnen- oder Gerüstaufnahmen, die zeigen, was Kunden sonst nie sehen."
+        },
+        {
+          "typ": "situationen",
+          "id": "da-suche",
+          "titel": "Wann Menschen einen Dachdecker suchen",
+          "punkte": [
+            "Nach Sturm oder Hagel, oft mit Fotos des Schadens und Fragen zur Versicherung",
+            "Bei Feuchtigkeit im Dachgeschoss, wenn die Ursache unklar ist",
+            "Vor einer energetischen Sanierung mit Dämmung",
+            "Beim Einbau von Dachfenstern oder vor der Montage einer Solaranlage"
+          ]
+        },
+        {
+          "typ": "checkliste",
+          "id": "da-inhalte",
+          "titel": "Pflichtprogramm für Ihre Dachdecker-Homepage",
+          "punkte": [
+            "Schnellkontakt für Sturmschäden mit der Bitte, Fotos per WhatsApp zu senden",
+            "Leistungsseiten: Steildach, Flachdach, Dachfenster, Dachrinne, Dämmung",
+            "Ablauf einer Sanierung inklusive Gerüst, Wetter und Dauer",
+            "Bildergalerie echter Projekte",
+            "Hinweis auf Gewährleistung und Dokumentation, sofern Sie diese anbieten",
+            "Ansprechpartner mit Foto und Qualifikation"
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "da-recht",
+          "titel": "Rechtliches kurz und knapp",
+          "text": "Das Dachdeckerhandwerk ist zulassungspflichtig und erfordert eine Eintragung in die Handwerksrolle. Bei Aussagen zur Versicherungsregulierung von Sturmschäden sollten Sie zurückhaltend sein und keine Rechtsberatung anbieten. Fotos von Kundenhäusern nur mit Einwilligung zeigen, Hausnummern und Kennzeichen unkenntlich machen."
+        },
+        {
+          "typ": "fehler",
+          "id": "da-fehler",
+          "titel": "Fehler, die Dachdecker vermeiden sollten",
+          "punkte": [
+            "Nur Symbolbilder von Dächern, die man auf vielen Websites findet.",
+            "Kein Hinweis, wie es nach einem Sturmschaden weitergeht.",
+            "Leistungen wie Photovoltaik werden beworben, obwohl sie nur über Partner laufen, ohne das klar zu sagen.",
+            "Telefonnummer nur im Fußbereich."
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "da-sturm",
+          "titel": "Nach dem Sturm: eine eigene Anlaufstelle",
+          "text": "Nach einem Unwetter suchen viele Hausbesitzer gleichzeitig einen Dachdecker. Wer dann eine klare Seite für Sturmschäden hat, wird gefunden und kontaktiert. Erklären Sie dort, was Kunden sofort tun sollten, etwa Fotos machen und lose Teile nicht selbst sichern, wie Sie Notreparaturen handhaben und welche Informationen Sie für eine schnelle Einschätzung brauchen.\n\nEin WhatsApp-Knopf mit vorbereitetem Text, zum Beispiel „Sturmschaden: Fotos anbei, Adresse …“, macht den ersten Kontakt besonders einfach. So können Sie Anfragen nach Dringlichkeit sortieren und gezielt zurückrufen, statt den ganzen Tag am Telefon zu hängen."
+        },
+        {
+          "typ": "struktur",
+          "id": "da-struktur",
+          "titel": "Seiten, die sich bewährt haben",
+          "punkte": [
+            "Startseite mit Sturmschaden-Hinweis",
+            "Dachsanierung und Dämmung",
+            "Reparatur und Wartung",
+            "Flachdach",
+            "Dachfenster",
+            "Referenzen",
+            "Karriere",
+            "Kontakt"
+          ]
+        }
+      ],
+      "paket": "website",
+      "paket_grund": "Dachdecker bieten meist mehrere klar getrennte Leistungen an, und jede hat eigene Fragen. Mit der Website mit unbegrenzt vielen Seiten bekommt jede Leistung eine überzeugende Seite.",
+      "faq_titel": "Fragen von Dachdeckern",
+      "faq": [
+        {
+          "f": "Wie zeige ich Arbeiten, die man von unten nicht sieht?",
+          "a": "Mit Baustellenfotos vom Gerüst oder, wo erlaubt, Drohnenaufnahmen. Kurze Bildunterschriften erklären, was gemacht wurde und warum es wichtig ist."
+        },
+        {
+          "f": "Soll ich auf der Website zur Versicherung beraten?",
+          "a": "Allgemeine Hinweise, etwa Schäden zu fotografieren und zeitnah zu melden, sind hilfreich. Eine Beratung zum Versicherungsvertrag sollten Sie nicht anbieten."
+        },
+        {
+          "f": "Lohnt sich eine Seite für Flachdächer?",
+          "a": "Wenn Sie Flachdächer regelmäßig machen, ja. Gewerbekunden und Garagenbesitzer suchen gezielt danach."
+        },
+        {
+          "f": "Wie viele Referenzen brauche ich?",
+          "a": "Schon wenige, gut dokumentierte Projekte mit Erlaubnis der Kunden wirken stärker als eine lange Liste ohne Bilder."
+        },
+        {
+          "f": "Brauche ich eine Karriereseite?",
+          "a": "Viele Dachdeckerbetriebe suchen Personal. Eine eigene Seite, auf die Sie in Anzeigen verlinken können, ist dann sinnvoll."
+        }
+      ],
+      "verwandt": [
+        "elektriker",
+        "garten-und-landschaftsbau",
+        "hausmeisterservice"
+      ],
+      "leistungen": [
+        "/website-unbegrenzte-seiten/",
+        "/website-fuer-kleine-unternehmen/",
+        "/google-ads-einrichten-lassen/"
+      ]
+    },
+    {
+      "name": "Zimmerer und Schreiner",
+      "slug": "zimmerer-und-schreiner",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Zimmerer und Schreiner"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Fliesenleger",
+      "slug": "fliesenleger",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Fliesenleger",
+        "Homepage Fliesenleger",
+        "Webseite Fliesenleger erstellen lassen",
+        "Webdesign Fliesenleger",
+        "Fliesenleger Internetseite"
+      ],
+      "titel": "Website für Fliesenleger: Präzision zeigen | Clearwebdesign",
+      "beschreibung": "Website für Fliesenleger: Bäder, Großformat, Terrassen und Details überzeugend zeigen. Was Kunden suchen, Checkliste, typische Fehler. Ab 299 €, ohne Abo.",
+      "h1": "Website für Fliesenleger: Fugenbild, Gefälle, Großformat",
+      "kicker": "Fliesen, Platten, Mosaik",
+      "lead": "Gute Fliesenarbeit erkennt man an Details: gerade Fugen, saubere Schnitte, stimmiges Gefälle. Ihre Website sollte genau diese Details sichtbar machen.",
+      "kurzantwort": "Fliesenleger gewinnen Kunden über sichtbare Qualität. Eine starke Website zeigt Nahaufnahmen sauberer Details, fertige Bäder und Terrassen und erklärt, was bei großformatigen Fliesen oder bodengleichen Duschen wichtig ist. Einzelbetriebe starten mit der One-Page ab 299 €, Betriebe mit mehreren Schwerpunkten wählen die Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "situationen",
+          "id": "fl-suche",
+          "titel": "Typische Anlässe, einen Fliesenleger zu suchen",
+          "text": "Fliesenleger werden selten im Notfall gerufen. Meist steckt ein Projekt dahinter, für das Kunden Zeit investieren, Bilder sammeln und vergleichen. Häufige Anlässe sind:",
+          "punkte": [
+            "Badsanierung, oft zusammen mit dem Sanitärbetrieb",
+            "Bodengleiche Dusche beim altersgerechten Umbau",
+            "Großformatige Fliesen im Wohnbereich",
+            "Terrasse und Balkon mit Platten im Außenbereich",
+            "Reparaturen einzelner gesprungener Fliesen oder Silikonfugen"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "fl-material",
+          "titel": "Material, Formate und Pflege kurz erklären",
+          "text": "Kunden kommen oft mit Bildern aus dem Baumarkt oder von Instagram und wissen nicht, was technisch dahintersteckt. Ein kurzer Erklärbereich auf Ihrer Website hilft: Was ist der Unterschied zwischen Feinsteinzeug und Steingut? Worauf kommt es bei Fliesen im Format 120 mal 60 Zentimeter an? Warum braucht eine bodengleiche Dusche Gefälle und eine sorgfältige Abdichtung?\n\nSolche Inhalte zeigen Fachwissen, ohne überheblich zu wirken, und beantworten Fragen, die sonst im Beratungsgespräch Zeit kosten. Gleichzeitig sind es genau die Fragen, die Menschen bei Google eingeben, bevor sie einen Fliesenleger beauftragen. Ein, zwei Absätze je Thema genügen."
+        },
+        {
+          "typ": "text",
+          "id": "fl-details",
+          "titel": "Details statt Übersichtsfotos",
+          "text": "Ein fertiges Bad aus drei Metern Entfernung sieht auf vielen Websites ähnlich aus. Was Ihr Können zeigt, sind Nahaufnahmen: eine Gehrung an der Außenecke, ein sauber geschnittener Ausschnitt um ein Rohr, ein durchgehendes Fugenbild über Wand und Boden. Kombinieren Sie deshalb auf Ihrer Homepage Übersicht und Detail. Kurze Bildunterschriften wie „Fugenbild durchlaufend von Boden zu Wand“ helfen Laien, die Qualität zu erkennen."
+        },
+        {
+          "typ": "checkliste",
+          "id": "fl-inhalte",
+          "titel": "Diese Bereiche braucht Ihre Fliesenleger-Webseite",
+          "punkte": [
+            "Galerie mit Übersichts- und Detailaufnahmen",
+            "Leistungen getrennt nach Bad, Wohnbereich, Außenbereich, Reparatur",
+            "Erklärseite zu großformatigen Fliesen oder bodengleichen Duschen, falls Schwerpunkt",
+            "Hinweis, mit welchen Gewerken Sie zusammenarbeiten",
+            "Anfrage mit Raummaßen und Fotos des Ist-Zustands"
+          ]
+        },
+        {
+          "typ": "fehler",
+          "id": "fl-fehler",
+          "titel": "Das läuft oft schief",
+          "punkte": [
+            "Herstellerbilder aus Katalogen statt eigener Arbeiten.",
+            "Keine Info, ob Sie auch Material liefern oder nur verlegen.",
+            "Fehlende Angabe zur Vorlaufzeit, obwohl Kunden ihre Sanierung planen müssen."
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "fl-recht",
+          "titel": "Pflichten im Überblick",
+          "text": "Das Fliesen-, Platten- und Mosaiklegerhandwerk ist seit 2020 wieder zulassungspflichtig; neue Betriebe brauchen in der Regel eine Eintragung in die Handwerksrolle mit entsprechender Qualifikation. Für bestehende Betriebe kann Bestandsschutz gelten. Klären Sie Ihre Situation mit der Handwerkskammer. Bei Katalogbildern von Herstellern immer die Nutzungsrechte prüfen."
+        },
+        {
+          "typ": "struktur",
+          "id": "fl-struktur",
+          "titel": "So könnte Ihre Website aufgebaut sein",
+          "punkte": [
+            "Start mit Detail-Galerie",
+            "Badsanierung",
+            "Wohnbereich und Großformat",
+            "Terrasse und Balkon",
+            "Über mich bzw. Team",
+            "Kontakt"
+          ]
+        }
+      ],
+      "paket": "onepage",
+      "paket_grund": "Viele Fliesenleger arbeiten allein oder in kleinen Teams. Eine bildstarke One-Page mit Galerie und Anfrageformular ist dann ein guter Start. Wer mehrere Schwerpunkte getrennt zeigen will, wählt die Website mit Unterseiten.",
+      "faq_titel": "Fragen von Fliesenlegern",
+      "faq": [
+        {
+          "f": "Lohnt sich eine eigene Seite für bodengleiche Duschen?",
+          "a": "Wenn das ein Schwerpunkt ist, ja. Viele Kunden suchen gezielt danach, etwa beim altersgerechten Umbau, und haben Fragen zu Gefälle und Abdichtung."
+        },
+        {
+          "f": "Wie fotografiere ich Fliesen am besten?",
+          "a": "Bei Tageslicht oder gleichmäßigem Licht, ohne Blitz, damit es keine Spiegelungen gibt. Zusätzlich zur Übersicht immer zwei, drei Detailaufnahmen machen."
+        },
+        {
+          "f": "Sollte ich mit dem Sanitärbetrieb gemeinsam werben?",
+          "a": "Wenn Sie regelmäßig zusammenarbeiten, kann ein Hinweis auf die Partnerschaft Vertrauen schaffen. Stimmen Sie das vorher ab."
+        },
+        {
+          "f": "Brauche ich eine Galerie oder reicht Instagram?",
+          "a": "Instagram ist ein guter Zusatz. Eine eigene Galerie auf der Website gehört Ihnen aber, ist besser strukturiert und auch für Menschen ohne Instagram sichtbar."
+        }
+      ],
+      "verwandt": [
+        "sanitaer-und-heizung",
+        "maler-und-lackierer",
+        "hausmeisterservice"
+      ],
+      "leistungen": [
+        "/one-page-website-erstellen-lassen/",
+        "/website-unbegrenzte-seiten/",
+        "/website-fuer-selbststaendige/"
+      ]
+    },
+    {
+      "name": "Bodenleger",
+      "slug": "bodenleger",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Bodenleger"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Garten- und Landschaftsbau",
+      "slug": "garten-und-landschaftsbau",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Garten- und Landschaftsbau",
+        "Homepage Gartenbau",
+        "Webseite Galabau erstellen lassen",
+        "Webdesign Gärtner",
+        "Gartenbau Internetseite"
+      ],
+      "titel": "Website für Garten- und Landschaftsbau | Clearwebdesign",
+      "beschreibung": "Website für GaLaBau-Betriebe: Gartenplanung, Pflege und Pflasterarbeiten mit Saison im Blick präsentieren. Inhalte, Fehler, Seitenstruktur. Ab 499 €.",
+      "h1": "Website für Garten- und Landschaftsbau: grün, saisonal, bildstark",
+      "kicker": "GaLaBau",
+      "lead": "Im Garten- und Landschaftsbau ändert sich die Nachfrage mit den Jahreszeiten. Eine gute Website spielt diesen Rhythmus mit, statt das ganze Jahr dasselbe zu zeigen.",
+      "kurzantwort": "Eine GaLaBau-Website lebt von großen Bildern und einer klaren Trennung zwischen Neuanlage (Projekt mit Planung) und Pflege (wiederkehrender Auftrag). Saisonale Hinweise, etwa zu Pflanzzeit oder Winterdienst, halten die Seite aktuell. Wir empfehlen die Website ab 499 € mit eigenen Seiten für Ihre Leistungsbereiche.",
+      "abschnitte": [
+        {
+          "typ": "text",
+          "id": "gl-saison",
+          "titel": "Die Saison bestimmt, was Kunden suchen",
+          "text": "Im Februar denken Kunden an Baumschnitt, im Frühjahr an Rasen und Bepflanzung, im Sommer an Terrassen und Bewässerung, im Herbst an Laub und Heckenschnitt und im Winter vielleicht an den Winterdienst. Wer seine Website darauf ausrichtet, wirkt aktuell und spricht Kunden genau im richtigen Moment an.\n\nPraktisch heißt das: ein kleiner Bereich auf der Startseite, der je nach Jahreszeit das passende Angebot hervorhebt. Das ist schnell geändert und zeigt, dass der Betrieb aktiv ist."
+        },
+        {
+          "typ": "checkliste",
+          "id": "gl-inhalte",
+          "titel": "Inhalte für Ihre Gartenbau-Homepage",
+          "punkte": [
+            "Projektgalerie mit Neuanlagen, Pflasterflächen, Teichen oder Mauern",
+            "Eigener Bereich für Gartenpflege mit Hinweis auf Pflegeverträge, falls angeboten",
+            "Ablauf einer Gartenplanung: Besichtigung, Entwurf, Angebot, Ausführung",
+            "Einsatzgebiet und Hinweis auf Mindestauftragsgrößen, falls vorhanden",
+            "Saisonaler Hinweis auf der Startseite",
+            "Winterdienst als eigene Seite, wenn angeboten"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "gl-projekte",
+          "titel": "Projekte richtig präsentieren",
+          "text": "Eine Gartenneuanlage ist ein Projekt über Wochen und oft eine größere Investition. Interessenten wollen sehen, was möglich ist und wie Sie arbeiten. Präsentieren Sie ausgewählte Projekte deshalb nicht nur als Bildergalerie, sondern mit kurzer Geschichte: Ausgangslage, Wunsch der Kunden, Ihre Lösung, verwendete Materialien und das Ergebnis.\n\nBesonders wirkungsvoll sind Bilder aus mehreren Phasen und, wenn möglich, Aufnahmen ein Jahr später, wenn die Pflanzen angewachsen sind. Holen Sie die Zustimmung der Eigentümer ein und achten Sie darauf, dass keine Hausnummern oder Personen erkennbar sind. Drei gut erzählte Projekte überzeugen mehr als fünfzig Einzelfotos ohne Zusammenhang."
+        },
+        {
+          "typ": "situationen",
+          "id": "gl-kunden",
+          "titel": "Unterschiedliche Kunden, unterschiedliche Fragen",
+          "punkte": [
+            "Neubau-Eigentümer: Wie wird aus Baustellenerde ein Garten, und was kostet das ungefähr?",
+            "Ältere Hausbesitzer: Wer übernimmt zuverlässig die regelmäßige Pflege?",
+            "Hausverwaltungen und Gewerbe: Wer pflegt Außenanlagen und räumt im Winter?"
+          ]
+        },
+        {
+          "typ": "fehler",
+          "id": "gl-fehler",
+          "titel": "Typische Stolperfallen",
+          "punkte": [
+            "Ganzjährig dieselbe Startseite mit Frühlingsbildern im November.",
+            "Projekte ohne Erklärung, was gemacht wurde, etwa Material und Fläche.",
+            "Keine Trennung zwischen großen Projekten und kleinen Pflegeaufträgen, dadurch viele unpassende Anfragen."
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "gl-struktur",
+          "titel": "Seitenaufbau für GaLaBau-Betriebe",
+          "punkte": [
+            "Startseite mit Saison-Hinweis",
+            "Gartenplanung und Neuanlage",
+            "Pflaster- und Natursteinarbeiten",
+            "Gartenpflege",
+            "Winterdienst",
+            "Projekte",
+            "Kontakt"
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "gl-recht",
+          "titel": "Rechtliches in Kürze",
+          "text": "Der Garten- und Landschaftsbau ist kein zulassungspflichtiges Handwerk im Sinne der Handwerksordnung; je nach Tätigkeit sind andere Kammern zuständig. Wenn Sie Pflanzenschutzmittel bei Kunden anwenden, kann ein Sachkundenachweis erforderlich sein. Für Winterdienst-Verträge empfiehlt sich eine klare Regelung zu Haftung und Leistungsumfang, die rechtlich geprüft ist."
+        }
+      ],
+      "paket": "website",
+      "paket_grund": "Neuanlage, Pflege und Winterdienst sprechen unterschiedliche Kunden an. Mit eigenen Seiten erreichen Sie jede Gruppe gezielt und können saisonal umstellen.",
+      "faq_titel": "Fragen aus dem Garten- und Landschaftsbau",
+      "faq": [
+        {
+          "f": "Wie oft sollte ich meine Website aktualisieren?",
+          "a": "Mindestens zu jeder Saison ein kurzer Hinweis auf das aktuelle Angebot. Das sind wenige Sätze, wirken aber lebendig."
+        },
+        {
+          "f": "Soll ich Richtpreise für Pflasterarbeiten nennen?",
+          "a": "Das kann unpassende Anfragen filtern. Weil Untergrund und Zugänglichkeit stark variieren, sollten Sie aber erklären, wovon der Preis abhängt."
+        },
+        {
+          "f": "Sind Videos sinnvoll?",
+          "a": "Kurze Clips einer Baustelle oder eines fertigen Gartens wirken stark. Selbst gehostet und ohne Autoplay mit Ton belasten sie den Datenschutz nicht."
+        },
+        {
+          "f": "Wie mache ich auf Pflegeverträge aufmerksam?",
+          "a": "Mit einer eigenen Seite, die erklärt, was in welchem Rhythmus gemacht wird, und einem einfachen Anfrageformular."
+        }
+      ],
+      "verwandt": [
+        "hausmeisterservice",
+        "gebaeudereinigung",
+        "dachdecker"
+      ],
+      "leistungen": [
+        "/website-unbegrenzte-seiten/",
+        "/meta-ads-fuer-unternehmen/",
+        "/landingpage-erstellen-lassen/"
+      ]
+    },
+    {
+      "name": "Gebäudereinigung",
+      "slug": "gebaeudereinigung",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Gebäudereinigung",
+        "Homepage Reinigungsfirma",
+        "Webseite Reinigungsservice erstellen lassen",
+        "Webdesign Gebäudereiniger",
+        "Reinigungsfirma Internetseite"
+      ],
+      "titel": "Website für Gebäudereinigung & Reinigungsfirmen | Clearwebdesign",
+      "beschreibung": "Website für Reinigungsfirmen: Unterhaltsreinigung, Glas, Grundreinigung und Gewerbekunden überzeugen. Vertrauen, Inhalte, typische Fehler. Ab 499 €.",
+      "h1": "Website für Gebäudereinigung: Zuverlässigkeit sichtbar machen",
+      "kicker": "Reinigungsdienstleistungen",
+      "lead": "Gute Reinigung fällt nicht auf, schlechte schon. Ihre Website muss deshalb etwas Unsichtbares verkaufen: Verlässlichkeit.",
+      "kurzantwort": "Reinigungsfirmen gewinnen vor allem Gewerbekunden, Praxen und Hausverwaltungen. Die Website sollte deshalb Verlässlichkeit belegen: feste Ansprechpartner, Qualitätskontrolle, klare Leistungsbeschreibungen und eine einfache Anfrage für ein Angebot nach Besichtigung. Wir empfehlen die Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "situationen",
+          "id": "gr-suche",
+          "titel": "Wer eine Reinigungsfirma sucht, und warum",
+          "punkte": [
+            "Büros und Praxen, deren bisheriger Dienstleister unzuverlässig war",
+            "Hausverwaltungen, die Treppenhausreinigung für mehrere Objekte vergeben",
+            "Privatkunden für Fensterreinigung oder Endreinigung beim Auszug",
+            "Bauherren und Firmen für die Bauendreinigung"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "gr-vertrauen",
+          "titel": "Wie Sie Verlässlichkeit zeigen, ohne Floskeln",
+          "text": "Begriffe wie „gründlich“ und „zuverlässig“ liest man überall. Konkreter und glaubwürdiger ist es, Abläufe zu beschreiben: Wer ist der feste Ansprechpartner? Wie wird kontrolliert, ob alles erledigt ist? Was passiert, wenn eine Reinigungskraft krank ist? Wie schnell reagieren Sie auf Reklamationen? Solche Antworten unterscheiden Sie von Mitbewerbern.\n\nWenn Sie mit Checklisten oder Reinigungsplänen arbeiten, zeigen Sie ein Beispiel. Das macht Ihre Arbeitsweise greifbar.\n\nAuch Ihre Mitarbeitenden sind ein Argument: Wenn Sie feste Teams für feste Objekte einsetzen, sagen Sie das. Kunden schätzen es, dieselben Gesichter zu sehen, und es zeigt, dass Sie auf Kontinuität setzen."
+        },
+        {
+          "typ": "checkliste",
+          "id": "gr-inhalte",
+          "titel": "Checkliste für die Website Ihrer Reinigungsfirma",
+          "punkte": [
+            "Leistungen getrennt: Unterhaltsreinigung, Glasreinigung, Grundreinigung, Treppenhaus, Bauendreinigung",
+            "Für wen: Büro, Praxis, Hausverwaltung, Privat",
+            "Ablauf: Besichtigung, Angebot, Einarbeitung, Kontrolle",
+            "Fester Ansprechpartner mit Foto",
+            "Einsatzgebiet",
+            "Karriereseite, denn viele Reinigungsfirmen suchen ständig Personal"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "gr-angebot",
+          "titel": "Die Angebotsanfrage richtig aufbauen",
+          "text": "Gewerbekunden möchten schnell ein Angebot, Sie brauchen dafür aber Informationen. Ein gut aufgebautes Anfrageformular fragt deshalb gezielt: Objektart, ungefähre Fläche, gewünschte Häufigkeit, bevorzugte Reinigungszeiten, besondere Bereiche wie Sanitärräume oder Glasflächen und den Starttermin.\n\nMit diesen Angaben können Sie vorab einschätzen, ob ein Auftrag passt, und die Besichtigung gezielt vorbereiten. Für Privatkunden, etwa bei Fenster- oder Endreinigung, reicht ein kürzeres Formular oder der direkte Weg über WhatsApp. Trennen Sie beide Wege klar, damit sich niemand durch unpassende Fragen arbeiten muss."
+        },
+        {
+          "typ": "fehler",
+          "id": "gr-fehler",
+          "titel": "Diese Fehler sehen wir oft",
+          "punkte": [
+            "Ausschließlich Bilder aus Bilddatenbanken mit Putzmitteln und Handschuhen.",
+            "Kein Unterschied zwischen Privat- und Gewerbekunden.",
+            "Preise „ab“ ohne Erklärung, worauf sie sich beziehen.",
+            "Die Karriereseite fehlt, obwohl Personal knapp ist."
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "gr-recht",
+          "titel": "Rechtliche Hinweise kurz gefasst",
+          "text": "Die Gebäudereinigung ist ein zulassungsfreies Handwerk; eine Eintragung bei der Handwerkskammer kann dennoch erforderlich sein. Für die Branche gelten tarifliche Mindestlöhne, was für Stellenanzeigen relevant ist. Wer Privatkunden Preise nennt, gibt Endpreise inklusive Umsatzsteuer an. Lassen Sie die Details von Ihrer Kammer prüfen."
+        },
+        {
+          "typ": "struktur",
+          "id": "gr-struktur",
+          "titel": "Empfohlene Struktur",
+          "punkte": [
+            "Start mit Zielgruppen-Einstiegen",
+            "Unterhaltsreinigung",
+            "Glas- und Fensterreinigung",
+            "Grund- und Sonderreinigung",
+            "Für Hausverwaltungen",
+            "Karriere",
+            "Kontakt mit Angebotsanfrage"
+          ]
+        }
+      ],
+      "paket": "website",
+      "paket_grund": "Reinigungsfirmen sprechen sehr unterschiedliche Zielgruppen an und suchen oft Personal. Eigene Seiten für Leistungen, Zielgruppen und Karriere machen den Unterschied.",
+      "faq_titel": "Fragen von Reinigungsfirmen",
+      "faq": [
+        {
+          "f": "Wie bekomme ich über die Website mehr Gewerbekunden?",
+          "a": "Mit Seiten, die gezielt Büros, Praxen oder Verwaltungen ansprechen, und einer Anfrage, die nach Fläche, Häufigkeit und Objektart fragt."
+        },
+        {
+          "f": "Hilft eine Karriereseite wirklich bei der Personalsuche?",
+          "a": "Sie ersetzt keine Anzeigen, macht sie aber wirksamer: Interessierte finden dort mehr Informationen und können sich einfach bewerben, zum Beispiel per WhatsApp."
+        },
+        {
+          "f": "Soll ich Fotos meiner Mitarbeitenden zeigen?",
+          "a": "Echte Teamfotos schaffen Vertrauen. Holen Sie dafür die Einwilligung der Mitarbeitenden ein."
+        },
+        {
+          "f": "Lohnt sich ein Chatbot für Angebotsanfragen?",
+          "a": "Er kann Angaben wie Fläche, Objektart und gewünschte Häufigkeit abfragen und Ihnen gebündelt weiterleiten. Bei vielen Anfragen spart das Zeit."
+        },
+        {
+          "f": "Sollte ich Zertifikate oder Mitgliedschaften zeigen?",
+          "a": "Wenn Sie echte Zertifizierungen oder Mitgliedschaften haben, etwa in einer Innung, ja. Zeigen Sie nur, was aktuell gültig ist, und verlinken Sie, wo möglich, auf die ausstellende Stelle."
+        }
+      ],
+      "verwandt": [
+        "hausmeisterservice",
+        "entruempelung",
+        "garten-und-landschaftsbau"
+      ],
+      "leistungen": [
+        "/website-unbegrenzte-seiten/",
+        "/ki-chatbot-fuer-website/",
+        "/website-fuer-kleine-unternehmen/"
+      ]
+    },
+    {
+      "name": "Entrümpelung",
+      "slug": "entruempelung",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Entrümpelung",
+        "brauche Website Entrümpelung",
+        "Homepage Entrümpelungsfirma",
+        "Webseite Haushaltsauflösung erstellen lassen",
+        "Webdesign Entrümpelung"
+      ],
+      "titel": "Website für Entrümpelung & Haushaltsauflösung | Clearwebdesign",
+      "beschreibung": "Website für Entrümpelungsfirmen: Haushaltsauflösung, Wohnungsräumung und Besenreinübergabe einfühlsam und klar präsentieren. Inhalte, Fehler. Ab 299 €.",
+      "h1": "Website für Entrümpelung: einfühlsam, transparent, schnell erreichbar",
+      "kicker": "Entrümpelung und Haushaltsauflösung",
+      "lead": "Wer eine Entrümpelung sucht, steckt oft in einer belastenden Situation: ein Trauerfall, ein Umzug ins Pflegeheim, ein überfüllter Keller. Ihre Website sollte darauf Rücksicht nehmen.",
+      "kurzantwort": "Eine Website für Entrümpelung muss zwei Dinge verbinden: Einfühlungsvermögen und Klarheit. Kunden wollen wissen, wie schnell Sie kommen, wie der Preis entsteht, was mit Wertgegenständen passiert und ob die Wohnung besenrein übergeben wird. Für den Start reicht oft die One-Page ab 299 €, mit mehreren Leistungen und Orten die Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "text",
+          "id": "en-ton",
+          "titel": "Der richtige Ton ist hier besonders wichtig",
+          "text": "Bei einer Haushaltsauflösung nach einem Todesfall sind Angehörige oft überfordert. Eine Website, die nur „Wir räumen alles weg!“ ruft, wirkt dann unpassend. Besser sind ruhige Formulierungen, ein klarer Ablauf und das Signal: Wir kümmern uns, Sie müssen sich um nichts mehr sorgen.\n\nGleichzeitig suchen andere Kunden ganz pragmatisch, etwa Vermieter nach einem Auszug oder Hausverwaltungen. Für sie zählen Geschwindigkeit, ein fester Preis und eine Übergabe ohne Diskussion. Gute Entrümpelungs-Websites sprechen beide Gruppen an, zum Beispiel mit getrennten Einstiegen."
+        },
+        {
+          "typ": "checkliste",
+          "id": "en-inhalte",
+          "titel": "Was Ihre Entrümpelungs-Website zeigen sollte",
+          "punkte": [
+            "Kostenlose oder kostenpflichtige Besichtigung, klar benannt",
+            "Wie der Preis entsteht: Menge, Etage, Zugang, Entsorgung, gegebenenfalls Wertanrechnung",
+            "Was mit verwertbaren Gegenständen passiert",
+            "Besenreine Übergabe, falls angeboten",
+            "Schnellkontakt per WhatsApp mit Fotos der Räume",
+            "Diskretes Vorgehen, etwa neutrale Fahrzeuge, falls zutreffend"
+          ]
+        },
+        {
+          "typ": "situationen",
+          "id": "en-anlaesse",
+          "titel": "Anlässe, bei denen Kunden suchen",
+          "punkte": [
+            "Haushaltsauflösung nach einem Trauerfall",
+            "Umzug in eine kleinere Wohnung oder ins Pflegeheim",
+            "Räumung nach Auszug oder Zwangsräumung im Auftrag des Vermieters",
+            "Keller, Dachboden oder Garage entrümpeln",
+            "Messie-Wohnungen, die besonderes Feingefühl erfordern"
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "en-recht",
+          "titel": "Rechtliches kurz erklärt",
+          "text": "Wer gewerbsmäßig Abfälle sammelt oder befördert, muss dies in der Regel bei der zuständigen Behörde anzeigen; je nach Abfallart gelten weitere Pflichten. Bei Wertanrechnung sollten Sie transparent erklären, wie Gegenstände bewertet werden. Werbeaussagen wie „Festpreisgarantie“ nur verwenden, wenn die Bedingungen klar genannt werden."
+        },
+        {
+          "typ": "fehler",
+          "id": "en-fehler",
+          "titel": "Typische Fehler",
+          "punkte": [
+            "Unklare Preisangaben, die später zu Streit führen.",
+            "Fotos aus fremden Wohnungen ohne Einwilligung.",
+            "Kein Hinweis auf eine besenreine Übergabe, obwohl Kunden das für den Vermieter brauchen."
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "en-ablauf",
+          "titel": "Der Ablauf, Schritt für Schritt erzählt",
+          "text": "Gerade Menschen, die zum ersten Mal eine Entrümpelung beauftragen, wissen nicht, was sie erwartet. Ein kurzer Ablauf auf Ihrer Website schafft Sicherheit: Erstkontakt mit Fotos oder Besichtigung, verbindliches Angebot, Terminvereinbarung, Räumung durch Ihr Team, fachgerechte Entsorgung und Übergabe der leeren Räume.\n\nErgänzen Sie, ob Kunden bei der Räumung anwesend sein müssen, wie mit Schlüsseln umgegangen wird und wann bezahlt wird. Diese praktischen Details entscheiden oft darüber, ob jemand bei Ihnen anruft oder beim Mitbewerber, gerade wenn Angehörige weit entfernt wohnen und die Räumung aus der Ferne organisieren."
+        },
+        {
+          "typ": "struktur",
+          "id": "en-struktur",
+          "titel": "Mögliche Gliederung",
+          "punkte": [
+            "Start mit zwei Einstiegen: Privat und Vermieter",
+            "Haushaltsauflösung",
+            "Keller und Dachboden",
+            "Ablauf und Preise",
+            "Kontakt mit Foto-Anfrage"
+          ]
+        }
+      ],
+      "paket": "onepage",
+      "paket_grund": "Für viele Entrümpelungsfirmen ist eine klar aufgebaute One-Page mit Ablauf, Preiserklärung und WhatsApp-Anfrage ideal. Wer mehrere Städte oder Spezialleistungen abdecken will, wählt die Website ab 499 €.",
+      "faq_titel": "Fragen von Entrümpelungsfirmen",
+      "faq": [
+        {
+          "f": "Wie erkläre ich Preise, wenn jede Entrümpelung anders ist?",
+          "a": "Nennen Sie die Faktoren, die den Preis bestimmen, und laden Sie zur Besichtigung oder zur Foto-Anfrage ein. Ein Beispiel mit Spanne kann helfen, wenn es realistisch ist."
+        },
+        {
+          "f": "Sollte ich Vorher-nachher-Bilder zeigen?",
+          "a": "Ja, aber nur mit Einwilligung und ohne persönliche Gegenstände, die Rückschlüsse auf Personen erlauben."
+        },
+        {
+          "f": "Wie spreche ich Angehörige nach einem Trauerfall an?",
+          "a": "Ruhig und respektvoll, ohne Werbesprache. Betonen Sie, dass Sie sich um alles kümmern und persönliche Dokumente beiseitelegen, wenn das zu Ihrem Ablauf gehört."
+        },
+        {
+          "f": "Lohnt sich Werbung bei Google?",
+          "a": "Entrümpelung wird oft kurzfristig gesucht. Suchanzeigen können sich deshalb lohnen, wenn die Zielseite klar und schnell ist."
+        }
+      ],
+      "verwandt": [
+        "umzugsunternehmen",
+        "gebaeudereinigung",
+        "hausmeisterservice"
+      ],
+      "leistungen": [
+        "/one-page-website-erstellen-lassen/",
+        "/google-ads-einrichten-lassen/",
+        "/landingpage-erstellen-lassen/"
+      ]
+    },
+    {
+      "name": "Umzugsunternehmen",
+      "slug": "umzugsunternehmen",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Umzugsunternehmen",
+        "Homepage Umzugsfirma",
+        "Webseite Umzugsunternehmen erstellen lassen",
+        "Webdesign Umzug",
+        "Umzugsfirma Internetseite"
+      ],
+      "titel": "Website für Umzugsunternehmen: Angebote einfach | Clearwebdesign",
+      "beschreibung": "Website für Umzugsfirmen: Umzugsanfrage mit Volumen, Etage und Datum, Leistungen wie Möbelmontage und Halteverbot klar zeigen. Inhalte, Fehler. Ab 499 €.",
+      "h1": "Website für Umzugsunternehmen: vom Umzugsrechner bis zum Halteverbot",
+      "kicker": "Umzug und Transport",
+      "lead": "Ein Umzug ist eine Ausnahmesituation, und die Suche nach einer Umzugsfirma beginnt meist mit einem knappen Zeitplan. Ihre Website muss schnell beantworten: Haben Sie an meinem Termin Zeit, und was kostet es?",
+      "kurzantwort": "Umzugsunternehmen brauchen eine Website, die das Angebot einfach macht: eine strukturierte Anfrage mit Datum, Start- und Zieladresse, Etagen, Aufzug und Möbelliste. Dazu Leistungen wie Möbelmontage, Verpackung und Halteverbotszone, und klare Angaben zum Einsatzgebiet. Wir empfehlen die Website ab 499 €, bei vielen Anfragen gern mit KI-Unterstützung.",
+      "abschnitte": [
+        {
+          "typ": "checkliste",
+          "id": "um-anfrage",
+          "titel": "Die Anfrage ist das Herzstück",
+          "text": "Ohne Angaben zum Umfang kann keine Umzugsfirma ein sinnvolles Angebot machen. Statt vieler Telefonate hilft ein gut gemachtes Anfrageformular. Diese Angaben sollte es abfragen:",
+          "punkte": [
+            "Wunschtermin und mögliche Ausweichtermine",
+            "Auszugs- und Einzugsort mit Etage und Angabe, ob ein Aufzug vorhanden ist",
+            "Trageweg vom Haus zum Parkplatz",
+            "Grobe Möbelliste oder Wohnungsgröße, alternativ Fotos per WhatsApp",
+            "Zusatzleistungen: Einpacken, Möbelmontage, Küchenmontage, Halteverbot, Entsorgung"
+          ]
+        },
+        {
+          "typ": "situationen",
+          "id": "um-kunden",
+          "titel": "Wer bei Ihnen anfragt",
+          "punkte": [
+            "Familien mit Kindern, die Unterstützung beim ganzen Ablauf wünschen",
+            "Studierende und Singles mit kleinem Budget und wenig Möbeln",
+            "Senioren, die in eine kleinere Wohnung ziehen und oft auch eine Entrümpelung brauchen",
+            "Firmen mit Büroumzügen am Wochenende"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "um-tipps",
+          "titel": "Umzugstipps als Service und für Google",
+          "text": "Viele Menschen suchen vor dem Umzug nach praktischen Hinweisen: Wann sollte man kündigen, wie packt man Geschirr, wie beantragt man eine Halteverbotszone? Wenn Ihre Website solche Fragen beantwortet, etwa mit einer Checkliste zum Herunterladen oder einem kurzen Ratgeber, bleibt sie im Gedächtnis und wird bei Google gefunden.\n\nWichtig ist, dass die Tipps aus Ihrer Erfahrung kommen und regional passen, zum Beispiel mit dem Hinweis, wo in Ihrer Stadt die Halteverbotszone beantragt wird. So entsteht hilfreicher Inhalt, der nicht austauschbar ist und Interessenten ganz nebenbei von Ihrer Kompetenz überzeugt."
+        },
+        {
+          "typ": "text",
+          "id": "um-vertrauen",
+          "titel": "Vertrauen in einer Branche mit schwarzen Schafen",
+          "text": "Viele Menschen haben schon von Umzugsfirmen gehört, die vor Ort plötzlich mehr verlangen. Umso wichtiger sind Transparenz und echte Gesichter: Zeigen Sie Ihr Team, Ihre Fahrzeuge und erklären Sie, wie Ihr Angebot zustande kommt und was es beinhaltet. Wenn Sie Besichtigungen vor Ort oder per Video anbieten, erwähnen Sie das."
+        },
+        {
+          "typ": "recht",
+          "id": "um-recht",
+          "titel": "Rechtliches in Kürze",
+          "text": "Für den gewerblichen Güterkraftverkehr mit Fahrzeugen über 3,5 Tonnen ist in der Regel eine Erlaubnis bzw. Lizenz erforderlich. Für Umzugsverträge gelten im Handelsgesetzbuch besondere Regeln, unter anderem zur Haftung. Werbeaussagen zu Versicherung und Haftung sollten exakt formuliert und rechtlich geprüft sein."
+        },
+        {
+          "typ": "fehler",
+          "id": "um-fehler",
+          "titel": "Häufige Fehler",
+          "punkte": [
+            "Ein Formular, das nur Name und Telefonnummer abfragt und dann viele Rückfragen nötig macht.",
+            "Unklare Pauschalpreise, die nicht sagen, was enthalten ist.",
+            "Keine Angabe zum Einsatzgebiet und zu Fernumzügen."
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "um-struktur",
+          "titel": "Bewährte Seiten",
+          "punkte": [
+            "Start mit Anfrage-Knopf",
+            "Privatumzug",
+            "Firmenumzug",
+            "Möbel- und Küchenmontage",
+            "Halteverbot und Einlagerung, falls angeboten",
+            "Ablauf und Preise",
+            "Kontakt"
+          ]
+        }
+      ],
+      "paket": "website",
+      "paket_grund": "Umzugsfirmen haben viele Zusatzleistungen und unterschiedliche Kundengruppen. Eigene Seiten und ein ausführliches Anfrageformular sparen Ihnen viele Telefonate.",
+      "faq_titel": "Fragen von Umzugsunternehmen",
+      "faq": [
+        {
+          "f": "Brauche ich einen Umzugsrechner auf der Website?",
+          "a": "Ein einfaches, gut strukturiertes Formular erfüllt den Zweck meist besser als ein komplizierter Rechner. Wichtig ist, dass die nötigen Angaben abgefragt werden."
+        },
+        {
+          "f": "Wie zeige ich mein Einsatzgebiet?",
+          "a": "Mit einer Liste Ihrer Hauptorte und einem Hinweis, ob Sie auch Fernumzüge übernehmen. Eine eingebettete Karte ist dafür nicht nötig."
+        },
+        {
+          "f": "Kann ein Chatbot Umzugsanfragen vorbereiten?",
+          "a": "Ja, er kann die wichtigsten Angaben Schritt für Schritt abfragen und Ihnen gesammelt schicken. Den Preis sollte am Ende aber ein Mensch nennen."
+        },
+        {
+          "f": "Sollte ich Kundenstimmen zeigen?",
+          "a": "Echte Rückmeldungen mit Zustimmung der Kunden sind gerade in dieser Branche wertvoll. Erfundene Bewertungen sind unzulässig und schaden dem Vertrauen."
+        }
+      ],
+      "verwandt": [
+        "entruempelung",
+        "hausmeisterservice",
+        "gebaeudereinigung"
+      ],
+      "leistungen": [
+        "/website-unbegrenzte-seiten/",
+        "/ki-chatbot-fuer-website/",
+        "/google-ads-einrichten-lassen/"
+      ]
+    },
+    {
+      "name": "Hausmeisterservice",
+      "slug": "hausmeisterservice",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Hausmeisterservice",
+        "Homepage Hausmeisterdienst",
+        "Webseite Hausmeister erstellen lassen",
+        "Webdesign Hausmeisterservice",
+        "Hausmeisterservice Internetseite"
+      ],
+      "titel": "Website für Hausmeisterservice & Objektbetreuung | Clearwebdesign",
+      "beschreibung": "Website für Hausmeisterdienste: Leistungen für Verwaltungen und Eigentümer klar gliedern, Reaktionszeiten und Einsatzgebiet zeigen. Inhalte, Fehler. Ab 299 €.",
+      "h1": "Website für Hausmeisterservice: ein Ansprechpartner fürs ganze Objekt",
+      "kicker": "Hausmeister und Objektbetreuung",
+      "lead": "Hausverwaltungen und Eigentümer suchen keinen Alleskönner, sondern einen verlässlichen Kümmerer. Ihre Website sollte genau dieses Gefühl vermitteln.",
+      "kurzantwort": "Eine Website für Hausmeisterdienste richtet sich vor allem an Hausverwaltungen, Wohnungseigentümergemeinschaften und Gewerbeobjekte. Sie sollte Leistungen übersichtlich gliedern, Reaktionszeiten und Erreichbarkeit nennen und das Einsatzgebiet klar machen. Kleine Betriebe starten mit der One-Page ab 299 €.",
+      "abschnitte": [
+        {
+          "typ": "situationen",
+          "id": "hm-kunden",
+          "titel": "Ihre Kunden und was sie bewegt",
+          "punkte": [
+            "Hausverwaltungen, die für mehrere Objekte einen verlässlichen Partner brauchen und Berichte erwarten",
+            "Eigentümergemeinschaften, die Treppenhaus, Grünpflege und Winterdienst bündeln möchten",
+            "Gewerbeobjekte mit festen Kontrollgängen",
+            "Privatleute, die für kleinere Arbeiten Hilfe suchen"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "hm-leistungen",
+          "titel": "Leistungen nach Rhythmus ordnen",
+          "text": "Hausmeisterleistungen lassen sich gut nach ihrem Rhythmus ordnen: wöchentlich, etwa Kontrollgänge, Mülltonnen und Treppenhaus; saisonal, etwa Rasenmähen, Laub und Winterdienst; und bei Bedarf, etwa Kleinreparaturen oder Entrümpelung von Kellern. Diese Gliederung hilft Verwaltungen, schnell zu erkennen, was Sie übernehmen können.\n\nNennen Sie zu jedem Bereich, was konkret dazugehört und wo die Grenze liegt. Ein Beispiel: „Wir wechseln Leuchtmittel und melden Defekte, Elektroarbeiten übernimmt ein Fachbetrieb.“ Solche Klarheit schützt Sie rechtlich und zeigt gleichzeitig Professionalität. Ein Musterplan für ein typisches Mehrfamilienhaus kann das Ganze greifbar machen."
+        },
+        {
+          "typ": "checkliste",
+          "id": "hm-inhalte",
+          "titel": "Inhalte, die Hausverwaltungen überzeugen",
+          "punkte": [
+            "Leistungsübersicht nach Bereichen: Kontrollgänge, Treppenhausreinigung, Grünpflege, Winterdienst, Kleinreparaturen",
+            "Erreichbarkeit und typische Reaktionszeiten, ehrlich angegeben",
+            "Dokumentation, zum Beispiel Fotoberichte oder Protokolle, falls Sie das anbieten",
+            "Einsatzgebiet und Objektgrößen, die Sie betreuen",
+            "Ansprechpartner mit Foto"
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "hm-recht",
+          "titel": "Wichtig: Abgrenzung zu Handwerksleistungen",
+          "text": "Hausmeisterdienste dürfen in der Regel einfache Tätigkeiten ausführen. Arbeiten, die zu einem zulassungspflichtigen Handwerk gehören, etwa an Elektro- oder Gasinstallationen, sind nur mit entsprechender Eintragung erlaubt. Formulieren Sie Ihre Leistungen auf der Website deshalb genau, statt „alle Reparaturen“ zu versprechen. Beim Winterdienst sollten Haftung und Umfang vertraglich klar geregelt sein."
+        },
+        {
+          "typ": "fehler",
+          "id": "hm-fehler",
+          "titel": "Fehler, die Aufträge kosten",
+          "punkte": [
+            "„Wir machen alles“: unklare Leistungsversprechen, die rechtlich und praktisch problematisch sind.",
+            "Keine Angaben zur Erreichbarkeit bei Störungen.",
+            "Die Website spricht nur Privatkunden an, obwohl Verwaltungen die wichtigsten Auftraggeber sind."
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "hm-struktur",
+          "titel": "Mögliche Struktur Ihrer Homepage",
+          "punkte": [
+            "Start mit Leistungsbereichen",
+            "Für Hausverwaltungen",
+            "Winterdienst",
+            "Grünpflege",
+            "Ablauf und Angebot",
+            "Kontakt"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "hm-tipp",
+          "titel": "Unser Tipp: der Ablauf als Vertrauensbeweis",
+          "text": "Verwaltungen wollen vor allem wissen, wie der Alltag mit Ihnen aussieht. Beschreiben Sie ihn: Wie werden Mängel gemeldet, wie schnell sind Sie vor Ort, wie erfährt die Verwaltung, dass etwas erledigt ist? Dieser kurze Abschnitt sagt oft mehr als jede Werbeformulierung.\n\nErwähnen Sie auch, wie Vertretungen bei Urlaub oder Krankheit geregelt sind. Gerade für Verwaltungen mit vielen Objekten ist das eine der wichtigsten Fragen, die selten offen beantwortet wird."
+        }
+      ],
+      "paket": "onepage",
+      "paket_grund": "Viele Hausmeisterdienste sind kleine Betriebe mit klarem Angebot. Eine One-Page mit Leistungsübersicht und Ablauf reicht für den Start. Wer viele Objektarten getrennt ansprechen will, wählt die Website ab 499 €.",
+      "faq_titel": "Fragen von Hausmeisterdiensten",
+      "faq": [
+        {
+          "f": "Soll ich Preise für Hausmeisterleistungen nennen?",
+          "a": "Bei Objektbetreuung hängt der Preis stark von Größe und Umfang ab. Besser ist eine Anfrage mit den wichtigsten Angaben und ein Angebot nach Besichtigung."
+        },
+        {
+          "f": "Wie zeige ich, dass ich zuverlässig bin?",
+          "a": "Mit einem konkreten Ablauf, festen Ansprechpartnern und, wenn vorhanden, Beispielen für Ihre Dokumentation. Echte Kundenstimmen mit Zustimmung helfen zusätzlich."
+        },
+        {
+          "f": "Brauche ich eine eigene Seite für den Winterdienst?",
+          "a": "Wenn Sie Winterdienst anbieten, ja. Verwaltungen suchen oft schon im Herbst gezielt danach."
+        },
+        {
+          "f": "Wie spreche ich Eigentümergemeinschaften an?",
+          "a": "Mit einer Seite, die erklärt, wie Sie mit Verwaltungsbeirat und Verwaltung zusammenarbeiten, und mit Beispielen, welche Aufgaben Sie in einem typischen Wohnhaus übernehmen. Ein kurzer Musterablauf hilft bei der Entscheidung in der Eigentümerversammlung."
+        }
+      ],
+      "verwandt": [
+        "gebaeudereinigung",
+        "garten-und-landschaftsbau",
+        "elektriker"
+      ],
+      "leistungen": [
+        "/one-page-website-erstellen-lassen/",
+        "/website-fuer-kleine-unternehmen/",
+        "/website-unbegrenzte-seiten/"
+      ]
+    },
+    {
+      "name": "Schlüsseldienst",
+      "slug": "schluesseldienst",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Schlüsseldienst",
+        "Homepage Schlüsseldienst",
+        "Webseite Schlüsseldienst erstellen lassen",
+        "Webdesign Schlüsseldienst",
+        "Schlüsselnotdienst Internetseite"
+      ],
+      "titel": "Website für Schlüsseldienste: seriös & transparent | Clearwebdesign",
+      "beschreibung": "Website für Schlüsseldienste: transparente Preise, echte Adresse, schnelle Erreichbarkeit. So heben Sie sich von unseriösen Anbietern ab. Inhalte, Fehler.",
+      "h1": "Website für Schlüsseldienste: Seriosität, die man sofort erkennt",
+      "kicker": "Schlüssel- und Sicherheitstechnik",
+      "lead": "Kaum eine Branche hat online so mit Misstrauen zu kämpfen wie der Schlüsseldienst. Für seriöse Betriebe ist das eine Chance: Wer Transparenz zeigt, gewinnt.",
+      "kurzantwort": "Eine Website für Schlüsseldienste muss vor allem Vertrauen schaffen: eine echte, lokale Adresse, nachvollziehbare Preise inklusive Anfahrt und Zuschlägen, ein Gesicht hinter dem Betrieb und eine Telefonnummer, die wirklich erreichbar ist. Dazu passt die One-Page ab 299 € oder, bei mehreren Leistungen wie Sicherheitstechnik, die Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "text",
+          "id": "sd-problem",
+          "titel": "Das Vertrauensproblem der Branche",
+          "text": "Verbraucherschützer warnen seit Jahren vor Schlüsseldiensten, die mit Lockangeboten werben und vor Ort überhöhte Preise verlangen. Wer ausgesperrt vor der Tür steht, kann kaum vergleichen. Viele Menschen suchen deshalb gezielt nach Hinweisen auf Seriosität, bevor sie anrufen.\n\nIhre Website kann genau diese Hinweise liefern. Je konkreter Sie werden, desto deutlicher heben Sie sich ab."
+        },
+        {
+          "typ": "checkliste",
+          "id": "sd-inhalte",
+          "titel": "So erkennen Kunden einen seriösen Schlüsseldienst",
+          "punkte": [
+            "Echte Geschäftsadresse mit Werkstatt oder Laden, kein reines Callcenter",
+            "Preisübersicht mit Endpreisen: Türöffnung tagsüber, abends, nachts und am Wochenende, Anfahrt",
+            "Hinweis, dass der Preis vor Arbeitsbeginn genannt wird",
+            "Foto von Inhaber und Fahrzeug",
+            "Klare Angabe des Einsatzgebiets, statt bundesweiter Erreichbarkeit vorzutäuschen",
+            "Zahlungsmöglichkeiten, etwa Kartenzahlung"
+          ]
+        },
+        {
+          "typ": "situationen",
+          "id": "sd-anlaesse",
+          "titel": "Wann Kunden Sie suchen",
+          "punkte": [
+            "Ausgesperrt, Tür ins Schloss gefallen, oft abends oder am Wochenende",
+            "Schlüssel verloren, Schloss soll getauscht werden",
+            "Nach einem Einbruch: Notverschluss und neue Sicherheitstechnik",
+            "Geplant: Einbruchschutz nachrüsten, Schließanlage für Mehrfamilienhaus"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "sd-sicherheit",
+          "titel": "Mehr als Türöffnungen: Sicherheitstechnik zeigen",
+          "text": "Viele Schlüsseldienste verdienen ihr Geld nicht nur mit Notöffnungen, sondern mit Sicherheitstechnik: Zusatzschlösser, Fensterschutz, Schließanlagen für Mehrfamilienhäuser oder Tresore. Diese Leistungen werden geplant gesucht und eignen sich hervorragend für eigene Seiten mit Beratungsinhalten.\n\nErklären Sie zum Beispiel, worauf es bei einbruchhemmenden Beschlägen ankommt, oder verweisen Sie auf die kostenlose Beratung der polizeilichen Beratungsstellen, die viele Kunden nicht kennen. Damit zeigen Sie Fachwissen und Seriosität. Und wer Sie für die Sicherheitsberatung schätzt, ruft im Notfall eher bei Ihnen an als bei einer unbekannten Nummer aus der Suchmaschine."
+        },
+        {
+          "typ": "recht",
+          "id": "sd-recht",
+          "titel": "Rechtliche Kurzhinweise",
+          "text": "Für Verbraucher gilt: Preise müssen als Endpreise inklusive Umsatzsteuer angegeben werden (Preisangabenverordnung). Bei Verträgen, die außerhalb von Geschäftsräumen geschlossen werden, etwa an der Haustür, gelten besondere Informationspflichten und grundsätzlich ein Widerrufsrecht; für dringende Reparaturen auf Wunsch des Verbrauchers gibt es Ausnahmen. Lassen Sie Ihre Preisangaben und Formulare rechtlich prüfen."
+        },
+        {
+          "typ": "fehler",
+          "id": "sd-fehler",
+          "titel": "Was Sie unbedingt vermeiden sollten",
+          "punkte": [
+            "Lockpreise wie „Türöffnung ab 19 €“, die in der Praxis nie gelten.",
+            "Viele fast gleiche Seiten für Orte, in denen Sie gar nicht vor Ort sind.",
+            "Kein Impressum oder eine Adresse, die nur ein Briefkasten ist."
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "sd-struktur",
+          "titel": "Gliederung, die Vertrauen aufbaut",
+          "punkte": [
+            "Start: Telefonnummer, Einsatzgebiet, Preisübersicht",
+            "Türöffnung",
+            "Schlosstausch und Schließanlagen",
+            "Einbruchschutz",
+            "Über uns mit Foto",
+            "Kontakt"
+          ]
+        }
+      ],
+      "paket": "onepage",
+      "paket_grund": "Im Notfall zählt eine schnelle, klare Seite mit Telefonnummer, Preisen und Einsatzgebiet. Bieten Sie zusätzlich Sicherheitstechnik an, lohnt sich die Website mit Unterseiten.",
+      "faq_titel": "Fragen von Schlüsseldiensten",
+      "faq": [
+        {
+          "f": "Soll ich wirklich Preise auf die Website schreiben?",
+          "a": "Gerade beim Schlüsseldienst schaffen klare Endpreise Vertrauen. Nennen Sie, was enthalten ist und welche Zuschläge zu welchen Zeiten gelten."
+        },
+        {
+          "f": "Lohnen sich Seiten für viele Städte?",
+          "a": "Nur für Orte, in denen Sie tatsächlich schnell vor Ort sind, und mit echtem, ortsbezogenem Inhalt. Fast gleiche Stadtseiten können bei Google negativ auffallen und wirken unseriös."
+        },
+        {
+          "f": "Hilft Google Ads beim Schlüsseldienst?",
+          "a": "Die Branche ist bei Suchanzeigen stark umkämpft, und Google stellt für bestimmte lokale Dienstleistungen besondere Anforderungen an Werbetreibende. Ob sich das lohnt, prüfen wir im Einzelfall."
+        },
+        {
+          "f": "Wie zeige ich, dass ich vor Ort bin?",
+          "a": "Mit Fotos Ihres Geschäfts, Ihres Fahrzeugs und Ihrer Person sowie einer echten Adresse im Impressum."
+        }
+      ],
+      "verwandt": [
+        "hausmeisterservice",
+        "elektriker",
+        "umzugsunternehmen"
+      ],
+      "leistungen": [
+        "/one-page-website-erstellen-lassen/",
+        "/google-ads-einrichten-lassen/",
+        "/seo-betreuung-fuer-websites/"
+      ]
+    },
+    {
+      "name": "Rohrreinigung",
+      "slug": "rohrreinigung",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Rohrreinigung"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Schädlingsbekämpfung",
+      "slug": "schaedlingsbekaempfung",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Schädlingsbekämpfung"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Autowerkstatt",
+      "slug": "autowerkstatt",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Autowerkstatt",
+        "Homepage Kfz-Werkstatt",
+        "Webseite Autowerkstatt erstellen lassen",
+        "Webdesign Kfz-Betrieb",
+        "Werkstatt Internetseite"
+      ],
+      "titel": "Website für Autowerkstätten & Kfz-Betriebe | Clearwebdesign",
+      "beschreibung": "Website für Kfz-Werkstätten: Inspektion, HU-Termine, Reifen und Reparatur klar zeigen, Terminanfrage leicht machen. Inhalte, Fehler, Pflichten. Ab 499 €.",
+      "h1": "Website für Autowerkstätten: Termin rein, Auto läuft",
+      "kicker": "Kfz-Handwerk",
+      "lead": "Wenn die Warnleuchte angeht oder der TÜV fällig ist, suchen Autofahrer schnell eine Werkstatt in der Nähe. Entscheidend ist, wie einfach sie bei Ihnen einen Termin bekommen.",
+      "kurzantwort": "Eine Website für Autowerkstätten sollte die häufigsten Anlässe sofort abdecken: Inspektion, Hauptuntersuchung, Reifenwechsel, Bremsen, Klimaservice und Fehlerdiagnose. Wichtig sind Öffnungszeiten, eine einfache Terminanfrage mit Fahrzeugdaten und Vertrauen durch Transparenz. Wir empfehlen die Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "situationen",
+          "id": "kfz-anlaesse",
+          "titel": "Die häufigsten Gründe, eine Werkstatt zu suchen",
+          "punkte": [
+            "Inspektion nach Herstellervorgaben, oft mit Frage nach dem Erhalt der Garantie",
+            "Hauptuntersuchung (HU) und Abgasuntersuchung, häufig mit Prüforganisation im Haus",
+            "Saisonaler Reifenwechsel und Einlagerung",
+            "Warnleuchte, Geräusche, Bremsen: unklare Probleme, die eine Diagnose brauchen",
+            "Klimaservice vor dem Sommer"
+          ]
+        },
+        {
+          "typ": "checkliste",
+          "id": "kfz-inhalte",
+          "titel": "Was auf die Website Ihrer Werkstatt gehört",
+          "punkte": [
+            "Öffnungszeiten und Adresse gut sichtbar, mit Hinweis auf Parkmöglichkeiten",
+            "Terminanfrage mit Kennzeichen oder Fahrzeugmodell, Anliegen und Wunschtermin",
+            "Leistungsübersicht mit kurzen Erklärungen",
+            "Hinweis, ob Sie markenunabhängig arbeiten und welche Marken Sie besonders gut kennen",
+            "Ersatzwagen oder Hol- und Bringservice, falls angeboten",
+            "Saisonaler Hinweis zum Reifenwechsel"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "kfz-termin",
+          "titel": "Die Terminanfrage so einfach wie möglich",
+          "text": "Viele Autofahrer kümmern sich abends oder am Wochenende um Werkstatttermine, also dann, wenn Ihre Werkstatt geschlossen ist. Eine Terminanfrage auf der Website fängt diese Kunden ab. Sie sollte nur das Nötigste abfragen: Fahrzeugmodell oder Kennzeichen, Anliegen, Wunschtermine und Kontaktdaten. Ein Freitextfeld für Beschreibungen wie „quietscht beim Bremsen“ ist wichtiger als zehn Auswahlfelder.\n\nKommunizieren Sie klar, dass es sich um eine Anfrage handelt, die Sie bestätigen. So vermeiden Sie Missverständnisse, wenn der Wunschtermin schon vergeben ist. Wenn Sie zusätzlich einen Hol- und Bringdienst oder einen Ersatzwagen anbieten, gehört der Hinweis direkt neben das Formular."
+        },
+        {
+          "typ": "text",
+          "id": "kfz-transparenz",
+          "titel": "Transparenz schlägt Werbesprüche",
+          "text": "Viele Autofahrer haben Sorge, in der Werkstatt mehr zu bezahlen als nötig. Hier können Sie punkten: Erklären Sie, dass Sie vor zusätzlichen Arbeiten Rücksprache halten, wenn das Ihr Ablauf ist, und zeigen Sie Festpreise für Standardleistungen wie Reifenwechsel, sofern Sie diese anbieten. Fotos aus Ihrer echten Werkstatt und vom Team sagen mehr als Hochglanzbilder von Neuwagen."
+        },
+        {
+          "typ": "recht",
+          "id": "kfz-recht",
+          "titel": "Rechtliches kurz",
+          "text": "Das Kraftfahrzeugtechniker-Handwerk ist zulassungspflichtig, eine Eintragung in die Handwerksrolle ist erforderlich. Preisangaben für Privatkunden sind Endpreise inklusive Umsatzsteuer. Die Hauptuntersuchung selbst führen Prüfingenieure anerkannter Organisationen durch; formulieren Sie Ihr Angebot entsprechend, etwa „HU im Haus durch Prüforganisation“."
+        },
+        {
+          "typ": "fehler",
+          "id": "kfz-fehler",
+          "titel": "Typische Fehler",
+          "punkte": [
+            "Öffnungszeiten nur als Bild, das auf dem Handy unlesbar ist.",
+            "Keine Online-Terminanfrage, obwohl viele Kunden abends planen.",
+            "Herstellerlogos ohne Berechtigung als Blickfang."
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "kfz-struktur",
+          "titel": "Empfohlene Seiten",
+          "punkte": [
+            "Start mit Termin-Knopf und Öffnungszeiten",
+            "Inspektion und Wartung",
+            "HU/AU",
+            "Reifenservice",
+            "Reparatur und Diagnose",
+            "Team",
+            "Kontakt und Anfahrt"
+          ]
+        }
+      ],
+      "paket": "website",
+      "paket_grund": "Werkstätten bieten viele klar getrennte Leistungen, nach denen einzeln gesucht wird. Eigene Seiten für Inspektion, HU, Reifen und Reparatur sind deshalb sinnvoll.",
+      "faq_titel": "Fragen von Kfz-Werkstätten",
+      "faq": [
+        {
+          "f": "Brauche ich ein Online-Buchungssystem?",
+          "a": "Für den Anfang reicht oft eine Terminanfrage, die Sie bestätigen. Ein Buchungssystem lohnt sich bei vielen Standardterminen, bringt aber Pflegeaufwand und Datenschutzfragen mit."
+        },
+        {
+          "f": "Darf ich Markenlogos auf meiner Website zeigen?",
+          "a": "Markenlogos sind geschützt. Sie dürfen in der Regel sachlich angeben, welche Marken Sie reparieren, sollten aber nicht den Eindruck einer Vertragswerkstatt erwecken, wenn Sie keine sind."
+        },
+        {
+          "f": "Wie mache ich auf den Reifenwechsel aufmerksam?",
+          "a": "Mit einem saisonalen Hinweis auf der Startseite im Frühjahr und Herbst und einer eigenen Seite zum Reifenservice."
+        },
+        {
+          "f": "Hilft ein Chatbot einer Werkstatt?",
+          "a": "Er kann Fragen zu Öffnungszeiten und Leistungen beantworten und Terminwünsche aufnehmen. Diagnosen sollte er nicht stellen."
+        },
+        {
+          "f": "Sollte ich Festpreise für Inspektionen nennen?",
+          "a": "Für häufige Modelle und Standardleistungen können Richtpreise Vertrauen schaffen. Weil Arbeitsumfang und Teile variieren, sollten Sie erklären, was enthalten ist und wann zusätzliche Kosten nach Rücksprache entstehen können."
+        }
+      ],
+      "verwandt": [
+        "fahrzeugaufbereitung",
+        "elektriker",
+        "hausmeisterservice"
+      ],
+      "leistungen": [
+        "/website-unbegrenzte-seiten/",
+        "/ki-chatbot-fuer-website/",
+        "/google-ads-einrichten-lassen/"
+      ]
+    },
+    {
+      "name": "Fahrzeugaufbereitung",
+      "slug": "fahrzeugaufbereitung",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Fahrzeugaufbereitung",
+        "Homepage Autoaufbereitung",
+        "Webseite Car Detailing erstellen lassen",
+        "Webdesign Fahrzeugpflege",
+        "Autoaufbereitung Internetseite"
+      ],
+      "titel": "Website für Fahrzeugaufbereitung & Detailing | Clearwebdesign",
+      "beschreibung": "Website für Autoaufbereitung und Car Detailing: Pakete, Vorher-nachher-Bilder und Terminanfrage überzeugend präsentieren. Checkliste, Fehler. Ab 299 €.",
+      "h1": "Website für Fahrzeugaufbereitung: Glanz, den man online sieht",
+      "kicker": "Aufbereitung und Detailing",
+      "lead": "Bei der Fahrzeugaufbereitung ist das Ergebnis sofort sichtbar und genau das sollte Ihre Website ausspielen: spiegelnder Lack, saubere Polster, klare Pakete.",
+      "kurzantwort": "Für Aufbereiter funktioniert eine Website wie ein Schaufenster: hochwertige Vorher-nachher-Bilder, klar beschriebene Pakete mit Preisrahmen und eine einfache Terminanfrage mit Fahrzeugtyp. Für den Start eignet sich die One-Page ab 299 €, mit vielen Paketen und Spezialleistungen die Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "text",
+          "id": "fa-bilder",
+          "titel": "Ihre Bilder verkaufen die Leistung",
+          "text": "Kaum eine Branche lebt so sehr vom Vorher-nachher-Vergleich: verkratzter Lack gegen Tiefenglanz, verschmutzte Sitze gegen gepflegtes Leder. Achten Sie auf gleiche Perspektive und gutes Licht. Kennzeichen sollten unkenntlich sein, und für Fotos von Kundenfahrzeugen holen Sie am besten eine kurze Zustimmung ein.\n\nWenn Sie Videos machen, etwa eine Lackpolitur im Zeitraffer, können diese auf der Website selbst gehostet werden, ohne Videoplattform und ohne Datenschutzprobleme.\n\nAchten Sie bei Vorher-nachher-Bildern auf Ehrlichkeit: gleiche Lichtverhältnisse, keine nachträglichen Filter. Kunden merken schnell, wenn Bilder geschönt sind, und das Vertrauen ist dann verspielt."
+        },
+        {
+          "typ": "checkliste",
+          "id": "fa-inhalte",
+          "titel": "Das gehört auf Ihre Aufbereitungs-Website",
+          "punkte": [
+            "Pakete mit Namen, Leistungsumfang und Preisrahmen, z. B. Innenreinigung, Außenaufbereitung, Komplett",
+            "Spezialleistungen wie Lackversiegelung, Keramikbeschichtung, Geruchsentfernung, falls angeboten",
+            "Galerie mit Vorher-nachher-Bildern",
+            "Terminanfrage mit Fahrzeugtyp, Zustand und Wunschpaket, gern mit Fotos per WhatsApp",
+            "Dauer der Aufbereitung und ob ein Hol- und Bringservice besteht"
+          ]
+        },
+        {
+          "typ": "situationen",
+          "id": "fa-anlaesse",
+          "titel": "Typische Anlässe",
+          "punkte": [
+            "Vor dem Verkauf eines Autos, um einen besseren Eindruck zu machen",
+            "Nach dem Kauf eines Gebrauchtwagens",
+            "Rückgabe eines Leasingfahrzeugs",
+            "Saisonale Pflege oder Schutz vor dem Winter",
+            "Liebhaber- und Oldtimerpflege"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "fa-pakete",
+          "titel": "Pakete verständlich machen",
+          "text": "Begriffe wie Lackreinigung, Politur, Versiegelung und Keramikbeschichtung klingen für Laien ähnlich. Eine kurze Erklärung zu jedem Paket hilft Kunden, die richtige Wahl zu treffen, und schützt Sie vor enttäuschten Erwartungen. Beschreiben Sie, was gemacht wird, wie lange es dauert und für wen es sinnvoll ist, zum Beispiel vor dem Verkauf oder für Neuwagen.\n\nEine einfache Vergleichstabelle mit Ihren Paketen auf der Website wirkt besonders übersichtlich. Ergänzen Sie, dass der endgültige Preis vom Zustand und der Größe des Fahrzeugs abhängt. So kommen Anfragen mit realistischen Erwartungen, und das Gespräch am Telefon wird kürzer."
+        },
+        {
+          "typ": "fehler",
+          "id": "fa-fehler",
+          "titel": "Fehler, die oft passieren",
+          "punkte": [
+            "Nur Instagram-Links statt eigener Galerie auf der Website.",
+            "Pakete ohne klare Abgrenzung, was enthalten ist.",
+            "Werbeaussagen zur Haltbarkeit von Versiegelungen ohne Grundlage."
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "fa-struktur",
+          "titel": "So kann die Website aufgebaut sein",
+          "punkte": [
+            "Start mit Vorher-nachher-Slider",
+            "Pakete und Preise",
+            "Spezialleistungen",
+            "Galerie",
+            "Termin und Kontakt"
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "fa-recht",
+          "titel": "Rechtliches kurz",
+          "text": "Fahrzeugaufbereitung ist in der Regel kein zulassungspflichtiges Handwerk; eine Gewerbeanmeldung ist erforderlich. Preise für Privatkunden sind Endpreise inklusive Umsatzsteuer. Aussagen wie „hält fünf Jahre“ zu Beschichtungen sollten Sie nur machen, wenn Sie sie belegen können, sonst drohen Abmahnungen wegen irreführender Werbung."
+        }
+      ],
+      "paket": "onepage",
+      "paket_grund": "Eine bildstarke One-Page mit Paketen und Terminanfrage passt gut zu kleinen Aufbereitungsbetrieben. Mit vielen Spezialleistungen lohnt sich die Website ab 499 €.",
+      "faq_titel": "Fragen aus der Fahrzeugaufbereitung",
+      "faq": [
+        {
+          "f": "Sollte ich Paketpreise nennen?",
+          "a": "Ja, gerade in dieser Branche erwarten Kunden eine Orientierung. Weil Fahrzeuggröße und Zustand variieren, eignen sich „ab“-Preise mit kurzer Erklärung."
+        },
+        {
+          "f": "Wie bekomme ich mehr Anfragen über die Website?",
+          "a": "Mit sehr guten Bildern, klaren Paketen und einer einfachen Anfrage. Werbung auf Instagram oder Facebook kann ergänzen, weil die Ergebnisse dort gut wirken."
+        },
+        {
+          "f": "Kann ich Kunden Fotos ihres Autos schicken lassen?",
+          "a": "Ja, ein WhatsApp-Knopf mit vorbereitetem Text macht das einfach. So können Sie den Aufwand besser einschätzen."
+        },
+        {
+          "f": "Wie gehe ich mit Leasingrückgaben um?",
+          "a": "Eine eigene kurze Seite oder ein Abschnitt dazu lohnt sich: Viele Leasingnehmer suchen gezielt nach einer Aufbereitung vor der Rückgabe. Erklären Sie, was Sie typischerweise machen, und versprechen Sie keine bestimmten Ergebnisse bei der Begutachtung."
+        }
+      ],
+      "verwandt": [
+        "autowerkstatt",
+        "fotograf",
+        "gebaeudereinigung"
+      ],
+      "leistungen": [
+        "/one-page-website-erstellen-lassen/",
+        "/meta-ads-fuer-unternehmen/",
+        "/website-fuer-selbststaendige/"
+      ]
+    },
+    {
+      "name": "Autohaus und Gebrauchtwagen",
+      "slug": "autohaus-und-gebrauchtwagen",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Autohaus und Gebrauchtwagen"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Autoglas und Reifenservice",
+      "slug": "autoglas-und-reifenservice",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Autoglas und Reifenservice"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Fahrschule",
+      "slug": "fahrschule",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Fahrschule"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Taxi und Fahrdienst",
+      "slug": "taxi-und-fahrdienst",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Taxi und Fahrdienst"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Friseur",
+      "slug": "friseur",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Friseur",
+        "Homepage für Friseur",
+        "Webseite Friseursalon erstellen lassen",
+        "Webdesign Friseur",
+        "Friseursalon Internetseite"
+      ],
+      "titel": "Website für Friseure: Salon online zeigen | Clearwebdesign",
+      "beschreibung": "Website für Friseursalons: Preisliste, Team, Terminbuchung und Stil überzeugend präsentieren. Was Kunden suchen, typische Fehler, Pflichtangaben. Ab 299 €.",
+      "h1": "Website für Friseure: Ihr Salon, bevor jemand die Tür öffnet",
+      "kicker": "Friseurhandwerk",
+      "lead": "Ein Friseurbesuch ist Vertrauenssache. Bevor neue Kunden zum ersten Mal kommen, wollen sie wissen: Wie sieht der Salon aus, wer schneidet, was kostet es, und wie bekomme ich einen Termin?",
+      "kurzantwort": "Eine Friseur-Website sollte vier Fragen beantworten: Wie ist die Atmosphäre im Salon? Wer gehört zum Team? Was kosten die Leistungen? Wie buche ich einen Termin? Für die meisten Salons reicht die One-Page ab 299 €, bei mehreren Standorten oder vielen Spezialleistungen die Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "situationen",
+          "id": "fr-suche",
+          "titel": "So suchen Menschen einen neuen Friseur",
+          "text": "Ein Friseurwechsel passiert nach einem Umzug, nach einem misslungenen Schnitt oder wenn jemand eine neue Technik ausprobieren möchte, etwa Balayage oder einen Fade. Viele suchen dann auf dem Handy nach „Friseur in der Nähe“ und vergleichen Bilder, Preise und Bewertungen. Ihre Website hat dabei nur wenige Sekunden, um einen Eindruck zu hinterlassen.\n\nDeshalb sollten die wichtigsten Informationen ohne Scrollen sichtbar sein: ein echtes Foto, die Lage, der Weg zum Termin. Alles Weitere, wie Preisliste und Team, folgt direkt darunter."
+        },
+        {
+          "typ": "checkliste",
+          "id": "fr-inhalte",
+          "titel": "Diese Inhalte erwarten Kundinnen und Kunden",
+          "punkte": [
+            "Echte Fotos von Salon und Team statt austauschbarer Modelbilder",
+            "Preisliste, gegliedert nach Damen, Herren, Kinder und Farbe, mit Hinweis auf Haarlänge",
+            "Terminbuchung oder zumindest eine schnelle Terminanfrage per WhatsApp",
+            "Öffnungszeiten, Adresse, Parkmöglichkeiten, Barrierefreiheit",
+            "Spezialisierungen, zum Beispiel Lockenschnitt, Hochsteckfrisuren, Bartpflege",
+            "Hinweis auf verwendete Produkte, wenn das ein Argument ist"
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "fr-recht",
+          "titel": "Rechtliche Hinweise",
+          "text": "Das Friseurhandwerk ist zulassungspflichtig und erfordert eine Eintragung in die Handwerksrolle. Für Dienstleistungen gilt die Preisangabenverordnung: Im Salon muss ein Preisverzeichnis aushängen, und auch online genannte Preise sind Endpreise inklusive Umsatzsteuer. Fotos von Kundinnen und Kunden dürfen nur mit deren Einwilligung veröffentlicht werden."
+        },
+        {
+          "typ": "fehler",
+          "id": "fr-fehler",
+          "titel": "Typische Fehler auf Salon-Websites",
+          "punkte": [
+            "Preisliste als abfotografiertes Blatt, das auf dem Handy nicht lesbar ist.",
+            "Bilder aus Bilddatenbanken, die nichts über den eigenen Salon verraten.",
+            "Online-Buchung, die nicht mit dem echten Terminkalender abgeglichen ist.",
+            "Veraltete Öffnungszeiten in den Ferien."
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "fr-stil",
+          "titel": "Ihren Stil sichtbar machen",
+          "text": "Jeder Salon hat seine eigene Handschrift, ob klassisch, trendig, familiär oder spezialisiert auf Locken, Farbe oder Herrenschnitte. Genau diese Handschrift sollte Ihre Website vermitteln, denn sie entscheidet, ob sich eine neue Kundin bei Ihnen gut aufgehoben fühlt. Zeigen Sie Arbeiten, auf die Sie stolz sind, mit Einwilligung der Kunden, und beschreiben Sie in wenigen Sätzen, wofür Ihr Salon steht.\n\nAuch kleine Details helfen: Gibt es Getränke, eine Kinderecke, barrierefreien Zugang oder besonders ruhige Termine? Solche Informationen klingen nebensächlich, machen den Unterschied aber oft aus, wenn jemand zwischen zwei Salons in der Nähe wählt."
+        },
+        {
+          "typ": "struktur",
+          "id": "fr-struktur",
+          "titel": "Gliederung einer Friseur-Homepage",
+          "punkte": [
+            "Start mit Salonfoto und Termin-Knopf",
+            "Leistungen und Preise",
+            "Team",
+            "Galerie",
+            "Kontakt, Öffnungszeiten, Anfahrt"
+          ]
+        }
+      ],
+      "paket": "onepage",
+      "paket_grund": "Die meisten Salons brauchen keine vielen Unterseiten. Eine schöne One-Page mit Preisliste, Team und Terminanfrage ist schnell erfasst, gerade auf dem Handy.",
+      "faq_titel": "Fragen von Friseursalons",
+      "faq": [
+        {
+          "f": "Brauche ich eine Online-Terminbuchung?",
+          "a": "Sie ist bequem für Kunden, muss aber zuverlässig mit Ihrem Kalender zusammenarbeiten. Für viele Salons ist eine Anfrage per WhatsApp oder Telefon zunächst die einfachere Lösung."
+        },
+        {
+          "f": "Wie detailliert sollte die Preisliste sein?",
+          "a": "So genau, dass Kunden eine realistische Vorstellung bekommen, etwa nach Haarlänge gestaffelt. Ein Hinweis auf mögliche Aufschläge für besonderen Aufwand beugt Missverständnissen vor."
+        },
+        {
+          "f": "Darf ich Fotos meiner Kundinnen zeigen?",
+          "a": "Mit ihrer ausdrücklichen Einwilligung ja. Am besten schriftlich festhalten, wofür die Fotos genutzt werden dürfen."
+        },
+        {
+          "f": "Soll jede Friseurin im Team vorgestellt werden?",
+          "a": "Wenn alle einverstanden sind, ja. Kunden wählen oft gezielt eine Person, etwa für Farbe oder Herrenschnitte."
+        },
+        {
+          "f": "Wie gehe ich mit kurzfristigen Absagen um?",
+          "a": "Ein kurzer, freundlicher Hinweis zu Ihrer Absageregelung auf der Website schafft Klarheit, etwa bis wann Termine kostenfrei verschoben werden können. Wichtig ist, dass die Regelung auch im Salon kommuniziert wird."
+        }
+      ],
+      "verwandt": [
+        "kosmetikstudio",
+        "fotograf",
+        "fitnessstudio-und-personal-trainer"
+      ],
+      "leistungen": [
+        "/one-page-website-erstellen-lassen/",
+        "/meta-ads-fuer-unternehmen/",
+        "/ki-chatbot-fuer-website/"
+      ]
+    },
+    {
+      "name": "Barbershop",
+      "slug": "barbershop",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Barbershop"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Kosmetikstudio",
+      "slug": "kosmetikstudio",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Kosmetikstudio",
+        "Homepage Kosmetikstudio",
+        "Webseite Kosmetikerin erstellen lassen",
+        "Webdesign Kosmetik",
+        "Beautysalon Internetseite"
+      ],
+      "titel": "Website für Kosmetikstudios: Ruhe & Vertrauen | Clearwebdesign",
+      "beschreibung": "Website für Kosmetikstudios: Behandlungen verständlich erklären, Preise und Termine klar zeigen, Werbeaussagen sauber formulieren. Inhalte, Fehler. Ab 299 €.",
+      "h1": "Website für Kosmetikstudios: Behandlungen erklären, Vertrauen schenken",
+      "kicker": "Kosmetik und Beauty",
+      "lead": "Bei Kosmetikbehandlungen geht es um Haut, Wohlbefinden und manchmal um Unsicherheiten. Eine gute Website nimmt Kundinnen und Kunden diese Unsicherheit, bevor sie den Termin buchen.",
+      "kurzantwort": "Kosmetikstudios brauchen eine Website, die Behandlungen verständlich erklärt: Was passiert, wie lange dauert es, für wen ist es geeignet, was kostet es? Dazu eine ruhige Gestaltung, echte Fotos der Räume und eine einfache Terminanfrage. Ein guter Start ist die One-Page ab 299 €; bei vielen Behandlungen die Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "text",
+          "id": "ko-erklaeren",
+          "titel": "Erklären statt aufzählen",
+          "text": "Begriffe wie Microneedling, Hydrafacial oder Wimpernlifting kennen viele nur vom Hörensagen. Eine reine Liste mit Preisen hilft dann wenig. Beschreiben Sie zu jeder wichtigen Behandlung kurz den Ablauf, die Dauer, für wen sie geeignet ist und was danach zu beachten ist. Das spart Ihnen Erklärungen am Telefon und nimmt Neukunden die Hemmschwelle.\n\nDie Gestaltung darf dabei ruhig und luftig sein: helle Flächen, viel Weißraum, echte Fotos Ihrer Räume. Kundinnen sollen schon auf der Website das Gefühl bekommen, sich bei Ihnen entspannen zu können."
+        },
+        {
+          "typ": "checkliste",
+          "id": "ko-inhalte",
+          "titel": "Checkliste für Ihre Kosmetik-Website",
+          "punkte": [
+            "Behandlungen mit Kurzbeschreibung, Dauer und Preis",
+            "Hinweise zu Vorbereitung und Nachsorge",
+            "Fotos der Behandlungsräume und von Ihnen",
+            "Terminanfrage oder Buchung, Hinweis zur Stornierung",
+            "Gutscheine, falls angeboten",
+            "Qualifikationen und Weiterbildungen"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "ko-erstbesuch",
+          "titel": "Den ersten Besuch erleichtern",
+          "text": "Für viele ist der erste Termin in einem Kosmetikstudio mit Fragen verbunden: Muss ich ungeschminkt kommen? Wie lange dauert die Behandlung? Kann ich danach direkt zur Arbeit? Ein kurzer Bereich „Ihr erster Besuch“ auf der Website beantwortet das und senkt die Hemmschwelle spürbar.\n\nErklären Sie auch, wie ein Beratungsgespräch abläuft und ob eine Hautanalyse dazugehört. Wenn Sie mit bestimmten Pflegeprodukten arbeiten, können Sie diese kurz vorstellen, ohne Heilversprechen. Ergänzend wirken Fotos Ihrer Behandlungsliege, des Wartebereichs und von Ihnen selbst, denn Kundinnen möchten wissen, wem sie ihre Haut anvertrauen."
+        },
+        {
+          "typ": "recht",
+          "id": "ko-recht",
+          "titel": "Vorsicht bei Werbeaussagen",
+          "text": "Bei kosmetischen Behandlungen sind Wirkversprechen ein heikles Thema. Aussagen, die eine Heilwirkung nahelegen oder Erfolge garantieren, können gegen das Wettbewerbsrecht und bei Behandlungen mit medizinischem Bezug gegen das Heilmittelwerbegesetz verstoßen. Vorher-nachher-Bilder sind bei bestimmten operativen Eingriffen sogar ausdrücklich verboten. Formulieren Sie zurückhaltend und lassen Sie im Zweifel prüfen. Für Dienstleistungen gilt außerdem die Pflicht zu Endpreisen."
+        },
+        {
+          "typ": "situationen",
+          "id": "ko-anlaesse",
+          "titel": "Warum Kunden ein Kosmetikstudio suchen",
+          "punkte": [
+            "Hautprobleme, bei denen sie eine kompetente Beratung erwarten",
+            "Besondere Anlässe wie Hochzeit oder Feiern",
+            "Regelmäßige Pflege als Auszeit vom Alltag",
+            "Geschenke in Form von Gutscheinen"
+          ]
+        },
+        {
+          "typ": "fehler",
+          "id": "ko-fehler",
+          "titel": "Häufige Fehler",
+          "punkte": [
+            "Übertriebene Versprechen wie „Falten verschwinden garantiert“.",
+            "Preise ohne Angabe der Behandlungsdauer.",
+            "Instagram-Bilder mit starken Filtern, die nicht der Realität entsprechen."
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "ko-struktur",
+          "titel": "Mögliche Seiten",
+          "punkte": [
+            "Start mit Atmosphäre und Termin-Knopf",
+            "Gesichtsbehandlungen",
+            "Wimpern und Augenbrauen",
+            "Preise",
+            "Über mich",
+            "Gutscheine",
+            "Kontakt"
+          ]
+        }
+      ],
+      "paket": "onepage",
+      "paket_grund": "Mit einer überschaubaren Zahl an Behandlungen ist die One-Page ideal. Bieten Sie viele Behandlungen mit eigenem Erklärbedarf an, bekommt jede auf der Website ab 499 € eine eigene Seite.",
+      "faq_titel": "Fragen von Kosmetikstudios",
+      "faq": [
+        {
+          "f": "Darf ich Vorher-nachher-Bilder zeigen?",
+          "a": "Bei rein kosmetischen Behandlungen ist das grundsätzlich möglich, wenn die Bilder echt und nicht bearbeitet sind und die Kundinnen eingewilligt haben. Bei Behandlungen mit medizinischem Bezug gelten strengere Regeln. Lassen Sie das im Zweifel prüfen."
+        },
+        {
+          "f": "Wie verkaufe ich Gutscheine über die Website?",
+          "a": "Am einfachsten per Anfrage, Abholung oder Versand. Ein Onlineshop für Gutscheine ist möglich, bringt aber zusätzliche rechtliche und technische Anforderungen mit."
+        },
+        {
+          "f": "Hilft ein Chatbot bei Fragen zu Behandlungen?",
+          "a": "Er kann allgemeine Fragen zu Ablauf, Dauer und Preisen beantworten. Bei Fragen zu Hauterkrankungen sollte er immer an ein persönliches Gespräch verweisen."
+        },
+        {
+          "f": "Wie oft sollte ich meine Preise aktualisieren?",
+          "a": "Immer dann, wenn sich etwas ändert, und mindestens einmal im Jahr prüfen. Veraltete Preise auf der Website führen zu unangenehmen Gesprächen im Studio."
+        }
+      ],
+      "verwandt": [
+        "friseur",
+        "fitnessstudio-und-personal-trainer",
+        "fotograf"
+      ],
+      "leistungen": [
+        "/one-page-website-erstellen-lassen/",
+        "/meta-ads-fuer-unternehmen/",
+        "/website-fuer-selbststaendige/"
+      ]
+    },
+    {
+      "name": "Nagelstudio",
+      "slug": "nagelstudio",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Nagelstudio"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Massage und Physiotherapie",
+      "slug": "massage-und-physiotherapie",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Massage und Physiotherapie"
+      ],
+      "grund_inaktiv": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Arztpraxis",
+      "slug": "arztpraxis",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Arztpraxis"
+      ],
+      "grund_inaktiv": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Zahnarzt",
+      "slug": "zahnarzt",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Zahnarzt"
+      ],
+      "grund_inaktiv": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Heilpraktiker",
+      "slug": "heilpraktiker",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Heilpraktiker"
+      ],
+      "grund_inaktiv": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Tierarzt und Hundeschule",
+      "slug": "tierarzt-und-hundeschule",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Tierarzt und Hundeschule"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Restaurant",
+      "slug": "restaurant",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Restaurant",
+        "Homepage Restaurant",
+        "Webseite Restaurant erstellen lassen",
+        "Webdesign Gastronomie",
+        "Restaurant Internetseite"
+      ],
+      "titel": "Website für Restaurants: Speisekarte & Reservierung | Clearwebdesign",
+      "beschreibung": "Website für Restaurants: lesbare Speisekarte, Reservierung, Öffnungszeiten und Feiern auf dem Handy. Allergene, typische Fehler, Seitenstruktur. Ab 299 €.",
+      "h1": "Website für Restaurants: Appetit machen, Tisch füllen",
+      "kicker": "Gastronomie",
+      "lead": "Gäste entscheiden oft auf dem Handy, wo sie heute Abend essen. Ihre Restaurant-Website muss in diesem Moment liefern: Speisekarte, Öffnungszeiten, Reservierung, und das alles schnell.",
+      "kurzantwort": "Eine Restaurant-Website braucht vor allem eine gut lesbare Speisekarte als Text statt als PDF, aktuelle Öffnungszeiten, eine einfache Reservierung und appetitliche, echte Fotos. Für viele Restaurants reicht die One-Page ab 299 €; mit Feiern, Catering und mehreren Karten die Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "checkliste",
+          "id": "re-inhalte",
+          "titel": "Was Gäste auf Ihrer Website sofort finden müssen",
+          "punkte": [
+            "Öffnungszeiten, inklusive Ruhetag und Ferien, ganz oben",
+            "Speisekarte als echter Text, auf dem Handy lesbar, mit Preisen",
+            "Reservierung per Telefon, WhatsApp oder Formular",
+            "Adresse, Parkmöglichkeiten, Anbindung",
+            "Echte Fotos von Gerichten und Gastraum",
+            "Hinweise zu vegetarischen und veganen Gerichten sowie zu Allergenen",
+            "Feiern, Gruppen und Gutscheine"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "re-karte",
+          "titel": "Die Speisekarte: Text statt PDF",
+          "text": "Eine eingescannte Speisekarte als PDF ist auf dem Handy mühsam: Zoomen, Wischen, lange Ladezeit. Außerdem kann Google den Inhalt schlechter lesen. Besser ist die Karte direkt als Text auf der Website, gegliedert nach Vorspeisen, Hauptgerichten, Desserts und Getränken. Änderungen sind so auch schneller gemacht. Ein zusätzliches PDF zum Ausdrucken kann trotzdem sinnvoll sein."
+        },
+        {
+          "typ": "recht",
+          "id": "re-recht",
+          "titel": "Allergene und Pflichtangaben",
+          "text": "Für lose abgegebene Lebensmittel müssen Gastronomen über die 14 Hauptallergene informieren; wie das geschieht, regeln die EU-Lebensmittelinformationsverordnung und nationale Vorschriften. Wer Essen online zur Bestellung anbietet, muss die Pflichtinformationen bereits vor dem Bestellabschluss bereitstellen. Auch Zusatzstoffe sind kennzeichnungspflichtig. Lassen Sie Ihre Kennzeichnung prüfen, etwa bei der Lebensmittelüberwachung oder Ihrem Verband."
+        },
+        {
+          "typ": "text",
+          "id": "re-feiern",
+          "titel": "Feiern und Gruppen als eigener Umsatzbringer",
+          "text": "Viele Restaurants verdienen gut an Geburtstagen, Firmenfeiern oder Trauerfeiern, machen auf ihrer Website aber kaum darauf aufmerksam. Eine eigene Seite für Feiern lohnt sich: Welche Räume gibt es, für wie viele Personen? Gibt es Menüvorschläge oder Buffets? Wie früh sollte man anfragen?\n\nEin Anfrageformular mit Datum, Personenzahl und Anlass erleichtert Ihnen die Planung, und Fotos von eingedeckten Tischen helfen Gästen, sich die Feier vorzustellen. Wer zum Beispiel nach „Geburtstag feiern Restaurant“ in Ihrer Stadt sucht, findet über eine solche Seite eher zu Ihnen als über die allgemeine Startseite."
+        },
+        {
+          "typ": "situationen",
+          "id": "re-suche",
+          "titel": "In welchen Situationen Gäste Sie suchen",
+          "punkte": [
+            "Spontan: „Wo kann ich jetzt in der Nähe essen?“",
+            "Geplant: Geburtstag, Firmenfeier, Date",
+            "Touristen, die sich in der Gegend nicht auskennen",
+            "Stammgäste, die nur die Öffnungszeiten prüfen wollen"
+          ]
+        },
+        {
+          "typ": "fehler",
+          "id": "re-fehler",
+          "titel": "Fehler, die Gäste kosten",
+          "punkte": [
+            "Veraltete Speisekarte mit Preisen von vor zwei Jahren.",
+            "Öffnungszeiten auf der Website weichen von denen im Unternehmensprofil bei Google ab.",
+            "Große, unkomprimierte Fotos, die die Seite unterwegs langsam machen.",
+            "Automatisch startende Musik."
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "re-struktur",
+          "titel": "Seitenstruktur für Restaurants",
+          "punkte": [
+            "Start mit Öffnungszeiten und Reservierung",
+            "Speisekarte und Getränke",
+            "Mittagstisch, falls angeboten",
+            "Feiern und Gruppen",
+            "Über uns und Küche",
+            "Kontakt und Anfahrt"
+          ]
+        }
+      ],
+      "paket": "onepage",
+      "paket_grund": "Viele Restaurants kommen mit einer One-Page aus, auf der Karte, Zeiten und Reservierung direkt zu finden sind. Mit Catering, Eventräumen oder mehreren Karten ist die Website ab 499 € die bessere Wahl.",
+      "faq_titel": "Fragen von Gastronomen",
+      "faq": [
+        {
+          "f": "Brauche ich ein Online-Reservierungssystem?",
+          "a": "Nicht unbedingt. Viele Gäste reservieren gern per Telefon oder WhatsApp. Ein Reservierungssystem lohnt sich bei hohem Andrang, muss aber datenschutzrechtlich eingebunden werden."
+        },
+        {
+          "f": "Wie halte ich die Speisekarte aktuell?",
+          "a": "Wenn die Karte als Text auf der Website steht, sind Änderungen schnell gemacht. Sie schicken uns einfach die neue Karte."
+        },
+        {
+          "f": "Sollte ich Bewertungen auf der Website zeigen?",
+          "a": "Echte Rückmeldungen von Gästen können überzeugen, wenn diese zugestimmt haben. Erfundene oder gekaufte Bewertungen sind verboten."
+        },
+        {
+          "f": "Lohnt sich ein Chatbot für ein Restaurant?",
+          "a": "Bei vielen Anfragen zu Feiern, Allergenen oder Reservierungen kann er entlasten. Wichtig ist, dass Allergenauskünfte stimmen und im Zweifel an Ihr Team verweisen."
+        }
+      ],
+      "verwandt": [
+        "cafe-und-baeckerei",
+        "fotograf",
+        "friseur"
+      ],
+      "leistungen": [
+        "/one-page-website-erstellen-lassen/",
+        "/meta-ads-fuer-unternehmen/",
+        "/ki-chatbot-fuer-website/"
+      ]
+    },
+    {
+      "name": "Imbiss und Döner",
+      "slug": "imbiss-und-doener",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Imbiss und Döner"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Café und Bäckerei",
+      "slug": "cafe-und-baeckerei",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Café",
+        "Homepage Bäckerei",
+        "Webseite Café erstellen lassen",
+        "Webdesign Bäckerei",
+        "Konditorei Internetseite"
+      ],
+      "titel": "Website für Cafés & Bäckereien: duftend online | Clearwebdesign",
+      "beschreibung": "Website für Cafés, Bäckereien und Konditoreien: Öffnungszeiten, Angebot, Vorbestellung von Torten und Frühstück. Inhalte, Fehler, Allergene. Ab 299 €.",
+      "h1": "Website für Café und Bäckerei: frisch, nah, aktuell",
+      "kicker": "Café, Bäckerei, Konditorei",
+      "lead": "Beim Bäcker und im Café zählt das Gefühl: Duft, Handwerk, Gemütlichkeit. Ihre Website kann davon viel transportieren, wenn sie echt ist und aktuell bleibt.",
+      "kurzantwort": "Cafés und Bäckereien brauchen eine Website, die drei Dinge zuverlässig liefert: aktuelle Öffnungszeiten, einen Eindruck vom Sortiment mit echten Fotos und eine einfache Vorbestellung für Torten, Brötchen-Abos oder Frühstück. Dafür reicht meist die One-Page ab 299 €.",
+      "abschnitte": [
+        {
+          "typ": "text",
+          "id": "cb-echt",
+          "titel": "Handwerk zeigen, nicht nur Produkte",
+          "text": "Viele Menschen kaufen beim Bäcker ihres Vertrauens, weil sie wissen, wie dort gearbeitet wird. Zeigen Sie das: Fotos aus der Backstube am frühen Morgen, Teig in den Händen, die Torte vor dem letzten Schliff. Solche Bilder unterscheiden Sie von Ketten und Aufbackstationen.\n\nIm Café ist es die Atmosphäre: Licht, Sitzplätze, vielleicht ein kleiner Garten. Ein ehrliches Foto Ihres Lieblingsplatzes sagt mehr als jeder Text."
+        },
+        {
+          "typ": "situationen",
+          "id": "cb-anlaesse",
+          "titel": "Wann Kunden online nach Ihnen schauen",
+          "punkte": [
+            "Sonntagmorgen: Hat der Bäcker heute geöffnet, und bis wann?",
+            "Vor einem Geburtstag: Kann ich eine Torte bestellen, und wie lange vorher?",
+            "Für ein Frühstück mit Freunden: Gibt es Plätze, muss man reservieren?",
+            "Bei Unverträglichkeiten: Gibt es glutenfreie oder vegane Angebote?"
+          ]
+        },
+        {
+          "typ": "checkliste",
+          "id": "cb-inhalte",
+          "titel": "Inhalte für Ihre Café- oder Bäckerei-Website",
+          "punkte": [
+            "Öffnungszeiten aller Filialen, inklusive Feiertage",
+            "Sortiment mit Schwerpunkten statt vollständiger Preisliste, falls diese sich oft ändert",
+            "Torten und Bestellungen: Vorlaufzeit, Anfrage per Formular oder WhatsApp",
+            "Frühstücks- oder Kuchenkarte, wenn Sie ein Café betreiben",
+            "Hinweise zu Allergenen und wo Kunden Auskunft bekommen",
+            "Stellenangebote, etwa für Verkauf oder Backstube"
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "cb-recht",
+          "titel": "Rechtliches kurz",
+          "text": "Das Bäcker- und das Konditorenhandwerk sind zulassungspflichtig. Für lose Ware gelten Pflichten zur Allergeninformation. Wer Bestellungen online annimmt, muss Pflichtinformationen zu Lebensmitteln vor dem Abschluss der Bestellung bereitstellen und Endpreise angeben. Lassen Sie Ihre Angaben im Zweifel von Ihrer Innung oder der Lebensmittelüberwachung prüfen."
+        },
+        {
+          "typ": "text",
+          "id": "cb-torten",
+          "titel": "Torten und Bestellungen ohne Stress",
+          "text": "Torten für Geburtstage, Hochzeiten oder Firmenjubiläen sind für viele Bäckereien und Konditoreien ein wichtiges Geschäft. Gleichzeitig kosten telefonische Bestellungen im laufenden Verkauf viel Zeit. Eine eigene Seite mit Beispielen, Vorlaufzeiten und einem Anfrageformular schafft Abhilfe: Kunden geben Anlass, Personenzahl, Wunschtermin und Ideen an, gern mit Fotos.\n\nNennen Sie klar, ob eine Anzahlung nötig ist, bis wann Änderungen möglich sind und ob Sie liefern. Diese Transparenz reduziert Rückfragen. Und schöne Fotos Ihrer bisherigen Torten, mit Zustimmung der Besteller, sind die beste Werbung für die nächste Bestellung."
+        },
+        {
+          "typ": "fehler",
+          "id": "cb-fehler",
+          "titel": "Typische Fehler",
+          "punkte": [
+            "Öffnungszeiten, die an Feiertagen nicht stimmen.",
+            "Torten-Bestellung nur telefonisch während der Stoßzeiten möglich.",
+            "Nur Produktfotos aus Werbebroschüren statt eigener Bilder."
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "cb-struktur",
+          "titel": "Einfacher Aufbau",
+          "punkte": [
+            "Start mit Öffnungszeiten und Filialen",
+            "Sortiment und Spezialitäten",
+            "Torten und Bestellungen",
+            "Café und Frühstück",
+            "Karriere",
+            "Kontakt"
+          ]
+        }
+      ],
+      "paket": "onepage",
+      "paket_grund": "Für ein Café oder eine Bäckerei mit einem Standort reicht die One-Page mit Öffnungszeiten, Sortiment und Bestellanfrage. Mehrere Filialen mit eigenen Zeiten passen besser zur Website ab 499 €.",
+      "faq_titel": "Fragen von Cafés und Bäckereien",
+      "faq": [
+        {
+          "f": "Brauche ich einen Onlineshop für Torten?",
+          "a": "Für den Anfang reicht meist eine Bestellanfrage per Formular oder WhatsApp, die Sie bestätigen. Ein Shop mit Bezahlung bringt zusätzliche rechtliche Anforderungen mit."
+        },
+        {
+          "f": "Wie zeige ich wechselnde Tagesangebote?",
+          "a": "Ein kleiner Bereich auf der Startseite, den Sie per Nachricht an uns aktualisieren lassen, oder ein Verweis auf Ihre Social-Media-Kanäle für tägliche Neuigkeiten."
+        },
+        {
+          "f": "Sollten alle Filialen auf einer Seite stehen?",
+          "a": "Bei zwei oder drei Filialen ja, übersichtlich mit Adresse und Zeiten. Bei mehr Standorten helfen eigene Seiten mit echten, unterschiedlichen Infos."
+        },
+        {
+          "f": "Lohnt sich eine Seite für das Frühstücksangebot?",
+          "a": "Wenn Sie ein Café mit Frühstück betreiben, ja. Viele Menschen suchen am Wochenende gezielt nach Frühstück in ihrer Nähe. Zeigen Sie Karte, Preise, Zeiten und ob reserviert werden sollte."
+        }
+      ],
+      "verwandt": [
+        "restaurant",
+        "fotograf",
+        "friseur"
+      ],
+      "leistungen": [
+        "/one-page-website-erstellen-lassen/",
+        "/meta-ads-fuer-unternehmen/",
+        "/website-fuer-kleine-unternehmen/"
+      ]
+    },
+    {
+      "name": "Catering",
+      "slug": "catering",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Catering"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Hochzeitslocation und Eventlocation",
+      "slug": "hochzeitslocation-und-eventlocation",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Hochzeitslocation und Eventlocation"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Fotograf",
+      "slug": "fotograf",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Fotografen",
+        "Homepage Fotograf",
+        "Webseite Fotograf erstellen lassen",
+        "Webdesign Fotografie",
+        "Portfolio Website Fotograf"
+      ],
+      "titel": "Website für Fotografen: Portfolio, das bucht | Clearwebdesign",
+      "beschreibung": "Website für Fotografen: schnelles Portfolio, klare Pakete, Anfrage mit Datum und Anlass. Bildrechte und Einwilligungen kurz erklärt. Ab 299 €, ohne Abo.",
+      "h1": "Website für Fotografen: Portfolio, das Anfragen bringt",
+      "kicker": "Fotografie",
+      "lead": "Ihre Bilder sind Ihr Angebot. Die Website hat eine einzige Aufgabe: sie schnell, groß und in bester Qualität zu zeigen und daraus eine Anfrage zu machen.",
+      "kurzantwort": "Fotografen brauchen eine Website, die Bilder schnell und hochwertig lädt, das Portfolio nach Anlässen gliedert (z. B. Hochzeit, Business, Familie) und Pakete sowie freie Termine klar kommuniziert. Für einen Schwerpunkt reicht die One-Page ab 299 €, für mehrere Bereiche die Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "text",
+          "id": "fo-tempo",
+          "titel": "Große Bilder, kurze Ladezeit: kein Widerspruch",
+          "text": "Viele Fotografen-Websites sind wunderschön und quälend langsam. Wer auf dem Handy wartet, bis das erste Bild erscheint, ist oft schon weg. Moderne Bildformate wie WebP, passende Größen für jedes Gerät und Lazy Loading lösen das Problem: Ihre Bilder sehen gestochen scharf aus und laden trotzdem schnell. Genau darauf achten wir bei jeder Portfolio-Website.\n\nWählen Sie außerdem bewusst aus. Ein Portfolio mit zwanzig starken Bildern pro Bereich wirkt professioneller als eines mit zweihundert."
+        },
+        {
+          "typ": "text",
+          "id": "fo-preise",
+          "titel": "Preise und Pakete: lieber offen",
+          "text": "Viele Fotografinnen und Fotografen zögern, Preise auf ihre Website zu schreiben. Das ist verständlich, führt aber oft zu vielen Anfragen, die am Ende nicht zum Budget passen. Ein Mittelweg sind Pakete mit Startpreisen: zum Beispiel ein Porträt-Paket mit Dauer, Anzahl bearbeiteter Bilder und Lieferzeit, oder eine Hochzeitsreportage ab einer bestimmten Stundenzahl.\n\nSo können Interessenten selbst einschätzen, ob es passt, und Sie sparen Zeit für Angebote, die ohnehin nicht zustande kommen. Wichtig ist, transparent zu sagen, was enthalten ist, etwa Anfahrt, Nutzungsrechte oder Online-Galerie, und was extra kostet."
+        },
+        {
+          "typ": "checkliste",
+          "id": "fo-inhalte",
+          "titel": "Das gehört auf Ihre Fotografen-Website",
+          "punkte": [
+            "Portfolio nach Anlässen gegliedert",
+            "Pakete oder Preisrahmen, damit Interessenten einschätzen können, ob es passt",
+            "Ablauf eines Shootings vom Vorgespräch bis zur Bildübergabe",
+            "Anfrageformular mit Datum, Anlass und Ort",
+            "Über mich mit Foto, denn bei Hochzeiten und Familien zählt die Person",
+            "Hinweis, in welchem Umkreis Sie reisen"
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "fo-recht",
+          "titel": "Bildrechte und Einwilligungen",
+          "text": "Für Fotos, auf denen Personen erkennbar sind, brauchen Sie für die Veröffentlichung auf Ihrer Website grundsätzlich deren Einwilligung; maßgeblich sind das Kunsturhebergesetz und die DSGVO. Halten Sie diese am besten schriftlich fest, etwa im Vertrag. Bei Kindern müssen die Sorgeberechtigten zustimmen. Lassen Sie Ihre Vertragsvorlagen rechtlich prüfen."
+        },
+        {
+          "typ": "situationen",
+          "id": "fo-kunden",
+          "titel": "Wer Fotografen sucht",
+          "punkte": [
+            "Brautpaare, die oft ein Jahr im Voraus planen und viele Portfolios vergleichen",
+            "Selbstständige und Firmen, die Business-Porträts oder Produktfotos brauchen",
+            "Familien für Babybauch-, Neugeborenen- oder Familienshootings",
+            "Unternehmen für Veranstaltungen"
+          ]
+        },
+        {
+          "typ": "fehler",
+          "id": "fo-fehler",
+          "titel": "Klassische Fehler",
+          "punkte": [
+            "Riesige Bilddateien, die das Handy ausbremsen.",
+            "Rechtsklick-Sperren und Wasserzeichen, die Besucher nerven und Bilder nicht wirklich schützen.",
+            "Keine Preisangaben, sodass viele unpassende Anfragen kommen.",
+            "Portfolio über externe Plattformen eingebettet, mit Datenschutzaufwand."
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "fo-struktur",
+          "titel": "Aufbau für Portfolio-Websites",
+          "punkte": [
+            "Start mit Ihren stärksten Bildern",
+            "Portfolio nach Bereichen",
+            "Pakete",
+            "Ablauf",
+            "Über mich",
+            "Anfrage"
+          ]
+        }
+      ],
+      "paket": "onepage",
+      "paket_grund": "Mit einem klaren Schwerpunkt reicht eine One-Page mit starkem Portfolio. Fotografieren Sie Hochzeiten, Business und Familien, bekommt jeder Bereich auf der Website ab 499 € eine eigene Seite.",
+      "faq_titel": "Fragen von Fotografinnen und Fotografen",
+      "faq": [
+        {
+          "f": "Wie schütze ich meine Bilder vor Kopien?",
+          "a": "Technisch lässt sich Kopieren im Internet nicht verhindern. Sinnvoller ist, Bilder in angemessener Größe zu zeigen und Ihr Urheberrecht im Impressum bzw. bei Verstößen geltend zu machen."
+        },
+        {
+          "f": "Sollte ich einen Blog haben?",
+          "a": "Für Hochzeitsfotografen können Beiträge zu einzelnen Hochzeiten, mit Einwilligung des Paares, sowohl Interessenten als auch Suchmaschinen helfen."
+        },
+        {
+          "f": "Kann ich Kundengalerien über die Website ausliefern?",
+          "a": "Das ist möglich, bringt aber Anforderungen an Speicher und Datenschutz mit. Oft ist ein spezialisierter Galerie-Dienst die bessere Lösung; das klären wir im Einzelfall."
+        },
+        {
+          "f": "Brauche ich Instagram, wenn ich eine Website habe?",
+          "a": "Instagram ist ein guter Kanal für Reichweite. Die Website ist Ihr eigener Raum mit vollständigen Informationen und der Anfrage."
+        }
+      ],
+      "verwandt": [
+        "friseur",
+        "restaurant",
+        "fahrzeugaufbereitung"
+      ],
+      "leistungen": [
+        "/one-page-website-erstellen-lassen/",
+        "/website-fuer-freiberufler/",
+        "/meta-ads-fuer-unternehmen/"
+      ]
+    },
+    {
+      "name": "DJ und Eventservice",
+      "slug": "dj-und-eventservice",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für DJ und Eventservice"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Immobilienmakler",
+      "slug": "immobilienmakler",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Immobilienmakler",
+        "Homepage Makler",
+        "Webseite Immobilienmakler erstellen lassen",
+        "Webdesign Immobilien",
+        "Maklerbüro Internetseite"
+      ],
+      "titel": "Website für Immobilienmakler: Verkäufer gewinnen | Clearwebdesign",
+      "beschreibung": "Website für Immobilienmakler: Eigentümer überzeugen, Objekte zeigen, Pflichtangaben nach § 34c GewO und Energieausweis beachten. Inhalte, Fehler. Ab 499 €.",
+      "h1": "Website für Immobilienmakler: Eigentümer überzeugen, nicht nur Objekte listen",
+      "kicker": "Immobilien",
+      "lead": "Käufer finden Objekte meist über große Portale. Eigentümer, die verkaufen wollen, suchen dagegen einen Makler, dem sie vertrauen. Genau für diese Zielgruppe ist Ihre Website entscheidend.",
+      "kurzantwort": "Die wichtigste Zielgruppe einer Makler-Website sind Eigentümer, die verkaufen oder vermieten wollen. Die Website sollte Ihre Marktkenntnis in der Region, Ihren Vermarktungsprozess und Ihre Person zeigen und eine Anfrage zur Bewertung leicht machen. Pflichtangaben nach § 34c GewO gehören ins Impressum. Wir empfehlen die Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "text",
+          "id": "im-zielgruppe",
+          "titel": "Die eigentliche Zielgruppe: Eigentümer",
+          "text": "Viele Makler-Websites sind vor allem Objektlisten. Das ist verständlich, aber Käufer finden die Angebote ohnehin über Portale. Den Unterschied machen Eigentümer: Wer sein Haus verkaufen will, prüft genau, wem er diese Aufgabe anvertraut. Er möchte wissen, wie Sie den Preis ermitteln, wie Sie vermarkten, wie Besichtigungen ablaufen und wie Sie erreichbar sind.\n\nInhalte, die diese Fragen beantworten, sind das Herz einer erfolgreichen Makler-Homepage: eine Seite zum Verkaufsablauf, eine zur Wertermittlung, ein Bereich über Ihre Region und eine persönliche Vorstellung."
+        },
+        {
+          "typ": "checkliste",
+          "id": "im-inhalte",
+          "titel": "Checkliste für Ihre Makler-Website",
+          "punkte": [
+            "Bereich für Eigentümer: Ablauf von Bewertung bis Notartermin",
+            "Anfrage zur Immobilienbewertung mit den wichtigsten Eckdaten",
+            "Aktuelle Objekte oder Verweis auf Ihre Portal-Angebote",
+            "Regionale Expertise: Stadtteile, Besonderheiten, ohne erfundene Marktzahlen",
+            "Ihre Person mit Foto, Qualifikation und Werdegang",
+            "Hinweise zur Provision, sofern Sie diese allgemein kommunizieren"
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "im-region",
+          "titel": "Regionale Inhalte, die nur Sie schreiben können",
+          "text": "Große Portale haben viele Objekte, aber keine echte Ortskenntnis. Genau hier liegt Ihre Stärke. Beschreiben Sie auf Ihrer Website die Stadtteile oder Gemeinden, in denen Sie tätig sind: Wie ist die Infrastruktur, welche Lagen sind gefragt, worauf achten Käufer dort besonders? Solche Inhalte zeigen Kompetenz und werden von Eigentümern gelesen, die überlegen, wem sie ihre Immobilie anvertrauen.\n\nWichtig: Wenn Sie Zahlen nennen, etwa zu Bodenrichtwerten, verweisen Sie auf offizielle Quellen wie den örtlichen Gutachterausschuss. Eigene Einschätzungen kennzeichnen Sie als solche. So bleiben Ihre Inhalte glaubwürdig und rechtlich auf der sicheren Seite."
+        },
+        {
+          "typ": "recht",
+          "id": "im-recht",
+          "titel": "Pflichtangaben für Makler",
+          "text": "Immobilienmakler benötigen eine Erlaubnis nach § 34c Gewerbeordnung; im Impressum sind die zuständige Aufsichtsbehörde und gegebenenfalls die Registerangaben zu nennen. In Immobilienanzeigen sind nach dem Gebäudeenergiegesetz bestimmte Angaben aus dem Energieausweis Pflicht, sofern ein Ausweis vorliegt. Für die Teilung der Provision bei Einfamilienhäusern und Wohnungen gelten besondere Regeln. Lassen Sie Ihre Website und Exposé-Vorlagen rechtlich prüfen."
+        },
+        {
+          "typ": "fehler",
+          "id": "im-fehler",
+          "titel": "Typische Fehler",
+          "punkte": [
+            "Nur Objektlisten, keine Inhalte für Eigentümer.",
+            "Verkaufte Objekte stehen monatelang als verfügbar online.",
+            "Erfundene oder nicht belegbare Aussagen wie „Wir verkaufen jede Immobilie in vier Wochen“.",
+            "Fehlende Energieausweis-Angaben in Objektbeschreibungen."
+          ]
+        },
+        {
+          "typ": "struktur",
+          "id": "im-struktur",
+          "titel": "Empfohlene Seiten",
+          "punkte": [
+            "Start mit Einstieg für Eigentümer und für Suchende",
+            "Immobilie verkaufen",
+            "Immobilie vermieten",
+            "Kostenlose Bewertung anfragen, falls angeboten",
+            "Aktuelle Angebote",
+            "Über mich",
+            "Kontakt"
+          ]
+        }
+      ],
+      "paket": "website",
+      "paket_grund": "Makler brauchen getrennte Bereiche für Eigentümer, Suchende und ihre Region. Die Website mit unbegrenzt vielen Seiten bietet Platz für Ablauf, Bewertung und Objekte.",
+      "faq_titel": "Fragen von Immobilienmaklern",
+      "faq": [
+        {
+          "f": "Brauche ich eine eigene Objektdatenbank auf der Website?",
+          "a": "Nicht zwingend. Oft genügt es, aktuelle Objekte als einfache Seiten zu zeigen oder auf Ihre Portal-Angebote zu verweisen. Eine Anbindung an Maklersoftware ist möglich, aber aufwendiger."
+        },
+        {
+          "f": "Lohnt sich ein Online-Bewertungsrechner?",
+          "a": "Er kann Anfragen bringen, liefert aber nur grobe Werte. Wichtig ist, ehrlich zu kommunizieren, dass eine echte Bewertung eine Besichtigung braucht."
+        },
+        {
+          "f": "Wie zeige ich regionale Kompetenz ohne erfundene Zahlen?",
+          "a": "Mit Beschreibungen der Stadtteile, eigenen Erfahrungen und Quellenangaben, wenn Sie Marktdaten zitieren, zum Beispiel aus dem Grundstücksmarktbericht des örtlichen Gutachterausschusses."
+        },
+        {
+          "f": "Kann ein Chatbot Besichtigungen vereinbaren?",
+          "a": "Er kann Interessenten vorqualifizieren und Terminwünsche aufnehmen. Die Bestätigung sollte durch Sie erfolgen."
+        }
+      ],
+      "verwandt": [
+        "fotograf",
+        "hausmeisterservice",
+        "umzugsunternehmen"
+      ],
+      "leistungen": [
+        "/website-unbegrenzte-seiten/",
+        "/ki-chatbot-fuer-website/",
+        "/seo-betreuung-fuer-websites/"
+      ]
+    },
+    {
+      "name": "Hausverwaltung",
+      "slug": "hausverwaltung",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Hausverwaltung"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Steuerberater",
+      "slug": "steuerberater",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Steuerberater"
+      ],
+      "grund_inaktiv": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Rechtsanwalt",
+      "slug": "rechtsanwalt",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Rechtsanwalt"
+      ],
+      "grund_inaktiv": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Versicherungsmakler",
+      "slug": "versicherungsmakler",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Versicherungsmakler"
+      ],
+      "grund_inaktiv": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Fitnessstudio und Personal Trainer",
+      "slug": "fitnessstudio-und-personal-trainer",
+      "aktiv": true,
+      "suchbegriffe": [
+        "Website für Fitnessstudio",
+        "Homepage Personal Trainer",
+        "Webseite Fitnessstudio erstellen lassen",
+        "Webdesign Fitness",
+        "Personal Trainer Internetseite"
+      ],
+      "titel": "Website für Fitnessstudios & Personal Trainer | Clearwebdesign",
+      "beschreibung": "Website für Fitnessstudios und Personal Trainer: Probetraining, Kurse, Preise und Kündigungsbutton richtig umsetzen. Inhalte, Fehler, Pflichten. Ab 299 €.",
+      "h1": "Website für Fitnessstudio und Personal Trainer: vom Probetraining zur Mitgliedschaft",
+      "kicker": "Fitness und Training",
+      "lead": "Der Entschluss, mit dem Training anzufangen, ist oft spontan, und genauso schnell ist er wieder vergessen. Ihre Website muss den Moment nutzen: mit einem einfachen Weg zum Probetraining.",
+      "kurzantwort": "Fitnessstudios und Personal Trainer gewinnen Kunden über ein unkompliziertes Probetraining. Die Website sollte dieses Angebot ins Zentrum stellen, dazu Kursplan, Preise bzw. Tarife, Trainer-Profile und echte Fotos. Studios mit Online-Verträgen müssen einen Kündigungsbutton bereitstellen. Personal Trainer starten mit der One-Page ab 299 €, Studios mit der Website ab 499 €.",
+      "abschnitte": [
+        {
+          "typ": "situationen",
+          "id": "fi-motivation",
+          "titel": "Warum Menschen jetzt nach Ihnen suchen",
+          "punkte": [
+            "Neujahr, Frühling oder nach dem Urlaub: der klassische Neustart",
+            "Rückenschmerzen oder ärztlicher Rat, mehr Bewegung einzubauen",
+            "Ein konkretes Ziel, etwa ein Lauf oder eine Hochzeit",
+            "Unzufriedenheit mit dem bisherigen Studio"
+          ]
+        },
+        {
+          "typ": "checkliste",
+          "id": "fi-inhalte",
+          "titel": "Diese Inhalte verwandeln Interesse in Termine",
+          "punkte": [
+            "Probetraining oder Erstgespräch als gut sichtbarer Knopf",
+            "Kursplan als Text oder übersichtliche Tabelle statt als Bild",
+            "Tarife bzw. Pakete mit Laufzeit und Kündigungsfrist",
+            "Trainerinnen und Trainer mit Foto und Qualifikation",
+            "Fotos der echten Trainingsfläche",
+            "Öffnungszeiten und Parkmöglichkeiten"
+          ]
+        },
+        {
+          "typ": "recht",
+          "id": "fi-recht",
+          "titel": "Pflichten bei Verträgen",
+          "text": "Wenn Verbraucher auf Ihrer Website einen Vertrag abschließen können, muss seit Juli 2022 ein gut sichtbarer Kündigungsbutton vorhanden sein (§ 312k BGB). Für Laufzeiten und Verlängerungen von Verträgen mit Verbrauchern gelten gesetzliche Grenzen. Preise sind als Endpreise anzugeben. Aussagen zu gesundheitlichen Wirkungen sollten zurückhaltend formuliert sein. Lassen Sie Vertragsunterlagen und Bestellprozess prüfen."
+        },
+        {
+          "typ": "text",
+          "id": "fi-trainer",
+          "titel": "Besonderheit für Personal Trainer",
+          "text": "Als Personal Trainer verkaufen Sie vor allem sich selbst: Ihre Art zu motivieren, Ihre Erfahrung, Ihre Spezialisierung. Zeigen Sie das mit einer persönlichen Vorstellung, einem kurzen Video, wenn Sie mögen, und klaren Paketen, etwa Einzeltraining, Zehnerkarte oder Online-Coaching. Erfolgsgeschichten von Kunden sind wirkungsvoll, aber nur mit Einwilligung und ohne übertriebene Versprechen."
+        },
+        {
+          "typ": "fehler",
+          "id": "fi-fehler",
+          "titel": "Häufige Fehler",
+          "punkte": [
+            "Kursplan als Bild, das sich auf dem Handy nicht lesen lässt.",
+            "Preise werden versteckt, Interessenten springen ab.",
+            "Vorher-nachher-Bilder mit unrealistischen Versprechen."
+          ]
+        },
+        {
+          "typ": "text",
+          "id": "fi-probe",
+          "titel": "Das Probetraining als Herzstück",
+          "text": "Die Entscheidung für ein Studio oder einen Trainer fällt selten auf der Website, sondern beim ersten Besuch. Deshalb sollte die Website vor allem eines tun: den Weg dorthin so leicht wie möglich machen. Ein Knopf „Probetraining vereinbaren“ gehört auf jede Seite, das Formular fragt nur Name, Kontakt, Ziel und Wunschzeit ab.\n\nBeschreiben Sie, wie das Probetraining abläuft: Wer begleitet, wie lange dauert es, was sollte man mitbringen? Das nimmt gerade Einsteigern die Unsicherheit. Und wenn das Probetraining kostenlos ist, sagen Sie es deutlich, ohne versteckte Bedingungen."
+        },
+        {
+          "typ": "struktur",
+          "id": "fi-struktur",
+          "titel": "Mögliche Struktur",
+          "punkte": [
+            "Start mit Probetraining-Knopf",
+            "Training und Kurse",
+            "Kursplan",
+            "Preise und Mitgliedschaft",
+            "Team",
+            "Kontakt"
+          ]
+        }
+      ],
+      "paket": "onepage",
+      "paket_grund": "Personal Trainer und kleine Studios starten gut mit einer One-Page. Studios mit Kursplan, mehreren Bereichen und Online-Verträgen sind mit der Website ab 499 € besser aufgestellt.",
+      "faq_titel": "Fragen aus der Fitnessbranche",
+      "faq": [
+        {
+          "f": "Muss ich einen Kündigungsbutton einbauen?",
+          "a": "Wenn Verbraucher über Ihre Website kostenpflichtige Dauerverträge abschließen können, ja. Wer Verträge nur vor Ort abschließt, ist davon in der Regel nicht betroffen. Lassen Sie Ihre Situation prüfen."
+        },
+        {
+          "f": "Wie halte ich den Kursplan aktuell?",
+          "a": "Wenn der Plan als Text auf der Website steht, lassen sich Änderungen schnell umsetzen. Sie schicken uns einfach den neuen Plan."
+        },
+        {
+          "f": "Lohnt sich Werbung auf Instagram?",
+          "a": "Für Fitnessangebote oft ja, weil Bilder und kurze Videos gut wirken. Wichtig ist eine passende Zielseite für das Probetraining."
+        },
+        {
+          "f": "Kann ein Chatbot Probetrainings vereinbaren?",
+          "a": "Er kann Interessierte nach Ziel und Wunschzeit fragen und die Anfrage an Sie weitergeben. Die Bestätigung erfolgt durch Ihr Team."
+        },
+        {
+          "f": "Wie präsentiere ich Online-Coaching?",
+          "a": "Als eigenes Angebot mit klarer Beschreibung: Wie läuft die Betreuung ab, über welche Wege, wie oft gibt es Rückmeldungen, und was kostet es? Achten Sie bei der Nutzung von Apps oder Videodiensten auf den Datenschutz."
+        }
+      ],
+      "verwandt": [
+        "kosmetikstudio",
+        "friseur",
+        "fotograf"
+      ],
+      "leistungen": [
+        "/one-page-website-erstellen-lassen/",
+        "/landingpage-erstellen-lassen/",
+        "/meta-ads-fuer-unternehmen/"
+      ]
+    },
+    {
+      "name": "Nachhilfe",
+      "slug": "nachhilfe",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Nachhilfe"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Optiker",
+      "slug": "optiker",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Optiker"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Reisebüro und Tourenanbieter",
+      "slug": "reisebuero-und-tourenanbieter",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Reisebüro und Tourenanbieter"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Bauunternehmen und Trockenbau",
+      "slug": "bauunternehmen-und-trockenbau",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Bauunternehmen und Trockenbau"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Solar und Photovoltaik",
+      "slug": "solar-und-photovoltaik",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Solar und Photovoltaik"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Florist",
+      "slug": "florist",
+      "aktiv": false,
+      "suchbegriffe": [
+        "Website für Florist"
+      ],
+      "grund_inaktiv": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    }
+  ]
+}

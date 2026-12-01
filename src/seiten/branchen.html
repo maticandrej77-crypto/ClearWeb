@@ -1,0 +1,41 @@
+<!--META
+{
+  "url": "/branchen/",
+  "titel": "Websites für Ihre Branche: Handwerk bis Gastro | Clearwebdesign",
+  "beschreibung": "Website für Ihre Branche: Checklisten, typische Fehler und passende Pakete für Handwerk, Dienstleistung, Beauty, Gastronomie und mehr. Jetzt Branche wählen.",
+  "crumb": "Branchen",
+  "linktext": "Alle Branchen",
+  "keyword": "Website für Branchen",
+  "neben": ["Webdesign für Handwerker", "Website für Dienstleister", "Branchen-Website"],
+  "seitentyp": "CollectionPage",
+  "aenderung": "2026-12-01"
+}
+-->
+<header class="seitenkopf">
+  <div class="wrap">
+    <p class="eyebrow">Branchen</p>
+    <h1 class="text-reveal">Websites für Ihre Branche</h1>
+    <p class="lead">Ein Notdienst braucht andere Inhalte als ein Friseursalon oder ein Restaurant. Für jede Branche hier haben wir aufgeschrieben, wonach Kunden suchen, was auf die Website gehört und welche Fehler häufig passieren.</p>
+  </div>
+</header>
+
+<section class="band band--light" aria-labelledby="b-liste">
+  <div class="wrap">
+    <h2 id="b-liste" class="sr">Alle Branchenseiten</h2>
+    {{@branchenlinks}}
+    <div class="note" style="margin-top:2rem">{{@icon info}} <span>Ihre Branche ist nicht dabei? Kein Problem. Wir bauen Websites für alle lokalen Betriebe und Selbstständigen. Weitere Branchenseiten folgen nach und nach. <a href="/kontakt/">Schreiben Sie uns</a> einfach, was Sie machen.</span></div>
+  </div>
+</section>
+
+<section class="band band--dark" aria-labelledby="b-warum">
+  <div class="wrap">
+    <div class="abschnitt-kopf"><p class="eyebrow">Warum branchenspezifisch?</p><h2 id="b-warum">Jede Branche hat eigene Fragen</h2></div>
+    <div class="grid-3">
+      <div class="card spot reveal"><div class="card__icon">{{@icon search}}</div><h3>Andere Suchen</h3><p>Manche Kunden suchen nachts im Notfall, andere planen wochenlang. Die Website muss zur Situation passen.</p></div>
+      <div class="card spot reveal" style="--i:1"><div class="card__icon">{{@icon shield}}</div><h3>Andere Pflichten</h3><p>Preisangaben, Berufsrecht, Kennzeichnungen: Je nach Branche gelten unterschiedliche Regeln.</p></div>
+      <div class="card spot reveal" style="--i:2"><div class="card__icon">{{@icon layers}}</div><h3>Andere Inhalte</h3><p>Speisekarte, Preisliste, Terminbuchung oder Vorher-nachher-Bilder: Was überzeugt, ist verschieden.</p></div>
+    </div>
+  </div>
+</section>
+
+{{@baustein cta-abschluss}}

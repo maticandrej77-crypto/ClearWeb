@@ -1,0 +1,90 @@
+<!--META
+{
+  "url": "/preise/",
+  "titel": "Website-Preise: ab 299 €, ab 499 €, ab 699 € | Clearwebdesign",
+  "beschreibung": "Was kostet eine Website? Alle drei Pakete im Vergleich: One-Page ab 299 €, unbegrenzte Seiten ab 499 €, mit KI ab 699 €. Inklusivliste und was nicht enthalten ist.",
+  "crumb": "Preise",
+  "linktext": "Preise und Pakete",
+  "keyword": "Website Preise",
+  "neben": ["Website Kosten Pakete", "Homepage Preis", "Webdesign Preise", "Website günstig", "Website Festpreis"],
+  "seitentyp": "WebPage",
+  "aenderung": "2026-12-01",
+  "faq": [
+    { "f": "Sind die Preise Festpreise?", "a": "Es sind „ab“-Preise. Den genauen Preis für Ihr Projekt nennen wir Ihnen vor dem Start. Erst wenn Sie zustimmen, beginnen wir." },
+    { "f": "Gibt es versteckte Kosten?", "a": "Nein. Was nicht im Paket enthalten ist, steht auf dieser Seite. Laufende Kosten für Domain und Hosting sowie optionale Dienste besprechen wir vorab." },
+    { "f": "Muss ich alles auf einmal bezahlen?", "a": "Die Zahlungsmodalitäten besprechen wir im Angebot mit Ihnen." },
+    { "f": "Was kosten spätere Änderungen?", "a": "Das hängt vom Umfang ab. Wie Änderungen nach der Fertigstellung abgerechnet werden, klären wir transparent, bevor die Zusammenarbeit beginnt." },
+    { "f": "Was kosten Meta Ads, Google Ads oder SEO-Betreuung?", "a": "Diese Leistungen sind nicht Teil der Pakete. Den Preis nennen wir Ihnen auf Anfrage, abhängig von Ihren Zielen und dem Umfang." }
+  ]
+}
+-->
+<header class="seitenkopf">
+  <div class="wrap">
+    <p class="eyebrow">Preise</p>
+    <h1 class="text-reveal">Website-Kosten: drei Pakete, klare Preise</h1>
+    <p class="lead">Sie zahlen die Erstellung einmal, ohne Abo. Hier sehen Sie, was in welchem Paket steckt und was nicht.</p>
+  </div>
+</header>
+
+<section class="band band--dark band--naht" aria-labelledby="p-pakete">
+  <div class="wrap">
+    <h2 class="sr" id="p-pakete">Die drei Pakete</h2>
+    {{@pakete}}
+  </div>
+</section>
+
+<section class="band band--light" aria-labelledby="p-vergleich">
+  <div class="wrap">
+    <div class="abschnitt-kopf"><p class="eyebrow">Im Vergleich</p><h2 id="p-vergleich">Was ist in welchem Paket enthalten?</h2></div>
+    {{@vergleich}}
+    <div class="nur-mobil">
+      <p>Auf dem Handy finden Sie die Inhalte der Pakete direkt in den Paketkarten oben. Kurz zusammengefasst:</p>
+      <ul class="check">
+        <li>{{@icon check}}<span><strong>One-Page ab {{@preis onepage}}:</strong> alle Grundleistungen auf einer Seite.</span></li>
+        <li>{{@icon check}}<span><strong>Website ab {{@preis website}}:</strong> zusätzlich unbegrenzt viele Seiten.</span></li>
+        <li>{{@icon check}}<span><strong>Website + KI ab {{@preis ki}}:</strong> zusätzlich KI-Systeme und Chatbots.</span></li>
+      </ul>
+    </div>
+    <p class="preishinweis">{{@icon info}} <span>Alle Preise sind „ab“-Preise. {{@cfg PREISHINWEIS}}</span></p>
+
+    <div class="grid-2" style="margin-top:clamp(40px,5vw,64px)">
+      <div class="card">
+        <h3>Nicht in den Paketen enthalten</h3>
+        {{@nichtenthalten}}
+      </div>
+      <div class="card">
+        <h3>Domain und Hosting</h3>
+        <p>Jede Website braucht eine Internetadresse (Domain) und Speicherplatz (Hosting). Diese werden bei einem Anbieter gemietet.</p>
+        <p>{{@cfg HOSTING_DOMAIN_HINWEIS}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--dark" aria-labelledby="p-finder">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Unsicher?</p>
+      <h2 id="p-finder">Finden Sie Ihr Paket in vier Fragen</h2>
+      <p class="lead">Der Paket-Finder gibt eine erste Empfehlung. Ihre Antworten bleiben in Ihrem Browser.</p>
+    </div>
+    {{@baustein paketfinder}}
+  </div>
+</section>
+
+<section class="band band--light" aria-labelledby="p-weitere">
+  <div class="wrap">
+    <div class="abschnitt-kopf"><p class="eyebrow">Auf Anfrage</p><h2 id="p-weitere">Weitere Leistungen, nicht in den Paketen</h2><p class="lead">Meta Ads, Google Ads und SEO-Betreuung bieten wir zusätzlich an. Der Preis richtet sich nach Ihren Zielen und wird auf Anfrage genannt.</p></div>
+    {{@weitereleistungen}}
+  </div>
+</section>
+
+<section class="band band--light band--naht" aria-labelledby="p-faq">
+  <div class="wrap wrap--schmal">
+    <h2 id="p-faq">Fragen zu Preisen</h2>
+    {{@faq}}
+    <p style="margin-top:1.5rem">Ausführlich erklärt: <a href="/ratgeber/was-kostet-eine-website/">Was kostet eine Website? Preise und was wirklich zählt</a>.</p>
+  </div>
+</section>
+
+{{@baustein cta-abschluss}}

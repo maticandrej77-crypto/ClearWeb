@@ -1,0 +1,85 @@
+{
+  "_hinweis": "Bewertungs-Screenshots. Neue Bilder: PNG/JPG in src/assets/bewertungen-quelle/ legen, python3 tools/bilder-vorbereiten.py ausführen, hier einen Eintrag ergänzen. Persönliche Daten (Namen, Nummern, Profilbilder) müssen VORHER geschwärzt sein. Keine Sterne-Durchschnitte, kein Bewertungs-Schema.",
+  "bewertungen": [
+    {
+      "datei": "bewertung-01",
+      "breite": 1080,
+      "hoehe": 520,
+      "alt": "WhatsApp-Nachricht eines Kunden: Lob für die neue Webseite, übersichtlich wie gewünscht, professionelle Kommunikation, Weiterempfehlung",
+      "branche": "",
+      "monat": "",
+      "aktiv": true,
+      "geschwaerzt_geprueft": true
+    },
+    {
+      "datei": "bewertung-02",
+      "breite": 1080,
+      "hoehe": 1160,
+      "alt": "WhatsApp-Verlauf: Kunde schreibt, die Website sei genau so schlicht wie vorgestellt und habe alle Erwartungen getroffen",
+      "branche": "",
+      "monat": "",
+      "aktiv": true,
+      "geschwaerzt_geprueft": true
+    },
+    {
+      "datei": "bewertung-03",
+      "breite": 1080,
+      "hoehe": 180,
+      "alt": "WhatsApp-Nachricht auf Englisch: Dank für die großartige Arbeit und die Geduld",
+      "branche": "",
+      "monat": "",
+      "aktiv": true,
+      "geschwaerzt_geprueft": true
+    },
+    {
+      "datei": "bewertung-04",
+      "breite": 1080,
+      "hoehe": 432,
+      "alt": "WhatsApp-Verlauf: Kunde bedankt sich für die schnelle Arbeit und findet die Website wirklich top",
+      "branche": "",
+      "monat": "",
+      "aktiv": true,
+      "geschwaerzt_geprueft": true
+    },
+    {
+      "datei": "bewertung-05",
+      "breite": 1080,
+      "hoehe": 300,
+      "alt": "WhatsApp-Verlauf: Kunde schreibt, die Website sei echt gut geworden",
+      "branche": "",
+      "monat": "",
+      "aktiv": true,
+      "geschwaerzt_geprueft": true
+    },
+    {
+      "datei": "bewertung-06",
+      "breite": 1080,
+      "hoehe": 820,
+      "alt": "WhatsApp-Verlauf: Nach der Nachricht, dass die Website online ist, antwortet der Kunde mit vielen Stern-Emojis und Dank",
+      "branche": "",
+      "monat": "",
+      "aktiv": true,
+      "geschwaerzt_geprueft": true
+    },
+    {
+      "datei": "bewertung-07",
+      "breite": 1080,
+      "hoehe": 288,
+      "alt": "WhatsApp-Nachricht eines Kunden: Die Website sieht sehr gut aus",
+      "branche": "",
+      "monat": "",
+      "aktiv": true,
+      "geschwaerzt_geprueft": true
+    },
+    {
+      "datei": "bewertung-08",
+      "breite": 1080,
+      "hoehe": 230,
+      "alt": "WhatsApp-Verlauf: Kunde schreibt, die Website sehe mega gut aus",
+      "branche": "",
+      "monat": "",
+      "aktiv": true,
+      "geschwaerzt_geprueft": true
+    }
+  ]
+}

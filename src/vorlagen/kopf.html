@@ -1,0 +1,24 @@
+<header class="kopf" data-kopf>
+  <div class="kopf__innen wrap">
+    <a class="logo" href="/" aria-label="{{cfg.FIRMENNAME}}, zur Startseite">
+      <picture>
+        <source type="image/webp" srcset="/assets/img/logo-zeichen-48.webp 1x, /assets/img/logo-zeichen-96.webp 2x, /assets/img/logo-zeichen-144.webp 3x">
+        <img class="logo__zeichen" src="/assets/img/logo-zeichen-96.png" width="40" height="40" alt="">
+      </picture>
+      <span class="logo__text"><span class="logo__name">Clearwebdesign<span class="logo__studio"> Studio</span></span><span class="logo__sub">{{cfg.UNTERTITEL}}</span></span>
+    </a>
+    <nav class="hauptnav" id="hauptnav" aria-label="{{t.nav_label}}" data-nav>
+      <ul>{{{nav}}}</ul>
+      <div class="hauptnav__kontakt">
+        <a class="btn btn--primary" href="/kontakt/">{{t.cta_anfrage}}</a>
+        <a class="btn btn--ghost" href="{{cfg.WHATSAPP_LINK}}" rel="noopener">{{@icon whatsapp}} {{t.cta_whatsapp}}</a>
+        <a class="btn btn--ghost" href="{{cfg.TELEFON_LINK}}">{{@icon phone}} {{cfg.TELEFON_ANZEIGE}}</a>
+      </div>
+    </nav>
+    <a class="btn btn--primary btn--klein kopf__cta magnet" href="/kontakt/">{{t.cta_anfrage}}</a>
+    <a class="menue-knopf" href="#fussnav" data-menue aria-controls="hauptnav" aria-expanded="false">
+      <span class="menue-knopf__linien" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menue-knopf__text" data-menue-text>{{t.menu_oeffnen}}</span>
+    </a>
+  </div>
+</header>

@@ -1,0 +1,773 @@
+[
+  {
+    "url": "/404.html",
+    "titel": "Seite nicht gefunden | Clearwebdesign Studio",
+    "beschreibung": "Diese Seite gibt es leider nicht. Hier finden Sie die wichtigsten Bereiche von Clearwebdesign Studio.",
+    "keyword": "",
+    "neben": [],
+    "index": false,
+    "datei": "src/seiten/404.html"
+  },
+  {
+    "url": "/agb/",
+    "titel": "Allgemeine Geschäftsbedingungen | Clearwebdesign Studio",
+    "beschreibung": "Allgemeine Geschäftsbedingungen von Clearwebdesign Studio für die Erstellung von Websites und KI-Systemen (Entwurf).",
+    "keyword": "",
+    "neben": [],
+    "index": false,
+    "datei": "src/seiten/agb.html"
+  },
+  {
+    "url": "/bewertungen/",
+    "titel": "Kundenstimmen: echte WhatsApp-Nachrichten | Clearwebdesign",
+    "beschreibung": "Das sagen unsere Kunden: echte WhatsApp-Nachrichten nach dem Livegang ihrer Website, mit Zustimmung veröffentlicht und ohne persönliche Daten.",
+    "keyword": "Clearwebdesign Erfahrungen",
+    "neben": [
+      "Clearwebdesign Studio Bewertungen",
+      "Webdesigner Erfahrungen"
+    ],
+    "index": true,
+    "datei": "src/seiten/bewertungen.html"
+  },
+  {
+    "url": "/branchen/",
+    "titel": "Websites für Ihre Branche: Handwerk bis Gastro | Clearwebdesign",
+    "beschreibung": "Website für Ihre Branche: Checklisten, typische Fehler und passende Pakete für Handwerk, Dienstleistung, Beauty, Gastronomie und mehr. Jetzt Branche wählen.",
+    "keyword": "Website für Branchen",
+    "neben": [
+      "Webdesign für Handwerker",
+      "Website für Dienstleister",
+      "Branchen-Website"
+    ],
+    "index": true,
+    "datei": "src/seiten/branchen.html"
+  },
+  {
+    "url": "/datenschutz/",
+    "titel": "Datenschutzerklärung | Clearwebdesign Studio",
+    "beschreibung": "Datenschutzerklärung von Clearwebdesign Studio: welche Daten beim Besuch der Website und bei Anfragen verarbeitet werden und welche Rechte Sie haben.",
+    "keyword": "",
+    "neben": [],
+    "index": true,
+    "datei": "src/seiten/datenschutz.html"
+  },
+  {
+    "url": "/faq/",
+    "titel": "Häufige Fragen zu Website, Preisen & KI | Clearwebdesign",
+    "beschreibung": "Antworten auf häufige Fragen: Was kostet eine Website, gibt es ein Abo, wie läuft die Zusammenarbeit, was kann ein KI-Chatbot? Kurz und ehrlich beantwortet.",
+    "keyword": "Website erstellen Fragen",
+    "neben": [
+      "FAQ Webdesign",
+      "Fragen Website Kosten",
+      "Fragen KI-Chatbot"
+    ],
+    "index": true,
+    "datei": "src/seiten/faq.html"
+  },
+  {
+    "url": "/google-ads-einrichten-lassen/",
+    "titel": "Google Ads einrichten lassen für lokale Betriebe | Clearwebdesign",
+    "beschreibung": "Google Ads einrichten lassen: Suchanzeigen für Menschen, die gerade nach Ihrer Leistung suchen. Suchbegriffe, Budget, Zielseite. Preis auf Anfrage.",
+    "keyword": "Google Ads einrichten lassen",
+    "neben": [
+      "Google Werbung schalten lassen",
+      "Suchanzeigen lokal",
+      "Google Ads für Handwerker",
+      "Google Ads Betreuung"
+    ],
+    "index": true,
+    "datei": "src/seiten/google-ads-einrichten-lassen.html"
+  },
+  {
+    "url": "/homepage-erstellen-lassen/",
+    "titel": "Homepage erstellen lassen für Ihre Firma | Clearwebdesign",
+    "beschreibung": "Firmen-Homepage erstellen lassen: Was draufgehört, für wen sie sich lohnt und wann eine Landingpage besser passt. Ab 299 €, persönlich betreut, kein Abo.",
+    "keyword": "Homepage erstellen lassen",
+    "neben": [
+      "Firmenhomepage",
+      "Homepage für Firma",
+      "Homepage machen lassen",
+      "Homepage gestalten lassen",
+      "Webauftritt"
+    ],
+    "index": true,
+    "datei": "src/seiten/homepage-erstellen-lassen.html"
+  },
+  {
+    "url": "/impressum/",
+    "titel": "Impressum | Clearwebdesign Studio",
+    "beschreibung": "Impressum von Clearwebdesign Studio: Anbieterkennzeichnung, Kontakt und Angaben nach § 5 DDG.",
+    "keyword": "",
+    "neben": [],
+    "index": true,
+    "datei": "src/seiten/impressum.html"
+  },
+  {
+    "url": "/",
+    "titel": "Website ab 299 €, persönlich betreut | Clearwebdesign Studio",
+    "beschreibung": "Websites für lokale Unternehmen und Selbstständige: One-Page ab 299 €, unbegrenzt viele Seiten ab 499 €, mit KI-Chatbot ab 699 €. Einmal zahlen, kein Abo.",
+    "keyword": "Website ab 299 Euro",
+    "neben": [
+      "Clearwebdesign Studio",
+      "Webdesign Studio",
+      "Website ohne Abo",
+      "Webdesigner für kleine Unternehmen",
+      "KI-Agentur"
+    ],
+    "index": true,
+    "datei": "src/seiten/index.html"
+  },
+  {
+    "url": "/ki-chatbot-fuer-website/",
+    "titel": "KI-Chatbot für Ihre Website ab 699 € | Clearwebdesign",
+    "beschreibung": "KI-Chatbot für die Website: beantwortet häufige Fragen, nimmt Anfragen auf, auch nach Feierabend. Nutzen, Grenzen, Datenschutz. Website + KI ab 699 €.",
+    "keyword": "KI-Chatbot für Website",
+    "neben": [
+      "Chatbot für Unternehmen",
+      "Chatbot Website erstellen lassen",
+      "KI Chatbot Kosten",
+      "Chatbot für Handwerker"
+    ],
+    "index": true,
+    "datei": "src/seiten/ki-chatbot-fuer-website.html"
+  },
+  {
+    "url": "/ki-systeme-fuer-unternehmen/",
+    "titel": "KI-Systeme für kleine Unternehmen | Clearwebdesign",
+    "beschreibung": "KI-Systeme für Unternehmen: Anfragen vorsortieren, Antworten vorbereiten, Abläufe vereinfachen. Realistisch geplant, mit Blick auf Datenschutz. Ab 699 €.",
+    "keyword": "KI-Systeme für Unternehmen",
+    "neben": [
+      "KI-Automatisierung kleine Unternehmen",
+      "KI für Handwerker",
+      "KI-Agentur",
+      "künstliche Intelligenz im Betrieb"
+    ],
+    "index": true,
+    "datei": "src/seiten/ki-systeme-fuer-unternehmen.html"
+  },
+  {
+    "url": "/kontakt/danke/",
+    "titel": "Danke für Ihre Anfrage | Clearwebdesign Studio",
+    "beschreibung": "Ihre Anfrage ist angekommen. Wir melden uns so schnell wie möglich persönlich bei Ihnen.",
+    "keyword": "",
+    "neben": [],
+    "index": false,
+    "datei": "src/seiten/kontakt-danke.html"
+  },
+  {
+    "url": "/kontakt/fehler/",
+    "titel": "Anfrage konnte nicht gesendet werden | Clearwebdesign Studio",
+    "beschreibung": "Die Anfrage konnte leider nicht gesendet werden. Bitte erreichen Sie uns per WhatsApp, Telefon oder E-Mail.",
+    "keyword": "",
+    "neben": [],
+    "index": false,
+    "datei": "src/seiten/kontakt-fehler.html"
+  },
+  {
+    "url": "/kontakt/",
+    "titel": "Kontakt: Website unverbindlich anfragen | Clearwebdesign",
+    "beschreibung": "Website oder KI-Chatbot anfragen: per WhatsApp, Telefon 0176 62524849, E-Mail oder Formular. Persönliche Antwort, unverbindlich und ohne Verkaufsdruck.",
+    "keyword": "Webdesigner kontaktieren",
+    "neben": [
+      "Website Angebot anfragen",
+      "Webdesign Anfrage",
+      "Website anfragen"
+    ],
+    "index": true,
+    "datei": "src/seiten/kontakt.html"
+  },
+  {
+    "url": "/landingpage-erstellen-lassen/",
+    "titel": "Landingpage erstellen lassen für Ihre Werbung | Clearwebdesign",
+    "beschreibung": "Landingpage erstellen lassen: eine Seite, ein Ziel, mehr Anfragen aus Meta Ads und Google Ads. Aufbau, Ablauf und worauf es ankommt. Jetzt anfragen.",
+    "keyword": "Landingpage erstellen lassen",
+    "neben": [
+      "Landing Page erstellen lassen",
+      "Landingpage für Werbung",
+      "Landingpage Facebook Werbung",
+      "Landingpage Google Ads"
+    ],
+    "index": true,
+    "datei": "src/seiten/landingpage-erstellen-lassen.html"
+  },
+  {
+    "url": "/leistungen/",
+    "titel": "Webdesign & KI-Leistungen im Überblick | Clearwebdesign",
+    "beschreibung": "Alle Leistungen auf einen Blick: Website, Homepage, Landingpage, One-Page, KI-Chatbot und KI-Systeme. Dazu Meta Ads, Google Ads und SEO auf Anfrage.",
+    "keyword": "Webdesigner für lokale Unternehmen",
+    "neben": [
+      "Webdesign Leistungen",
+      "Webdesign Studio",
+      "Freelancer Webdesign",
+      "KI-Agentur für kleine Unternehmen"
+    ],
+    "index": true,
+    "datei": "src/seiten/leistungen.html"
+  },
+  {
+    "url": "/meta-ads-fuer-unternehmen/",
+    "titel": "Meta Ads für Unternehmen: Facebook & Instagram | Clearwebdesign",
+    "beschreibung": "Meta Ads für lokale Unternehmen: Werbung auf Facebook und Instagram planen, einrichten und auswerten lassen. Ohne Erfolgsversprechen, Preis auf Anfrage.",
+    "keyword": "Meta Ads für Unternehmen",
+    "neben": [
+      "Facebook Werbung schalten lassen",
+      "Instagram Werbung für Unternehmen",
+      "Social Media Anzeigen lokal",
+      "Facebook Ads Handwerker"
+    ],
+    "index": true,
+    "datei": "src/seiten/meta-ads-fuer-unternehmen.html"
+  },
+  {
+    "url": "/one-page-website-erstellen-lassen/",
+    "titel": "One-Page-Website erstellen lassen ab 299 € | Clearwebdesign",
+    "beschreibung": "One-Page-Website ab 299 €: alles Wichtige auf einer Seite, für Handy optimiert, mit WhatsApp-Button. Für wen sie passt, was enthalten ist, wo die Grenzen sind.",
+    "keyword": "One-Page-Website erstellen lassen",
+    "neben": [
+      "Onepager erstellen lassen",
+      "One Page Website Kosten",
+      "einfache Website erstellen lassen",
+      "Website günstig"
+    ],
+    "index": true,
+    "datei": "src/seiten/one-page-website-erstellen-lassen.html"
+  },
+  {
+    "url": "/preise/",
+    "titel": "Website-Preise: ab 299 €, ab 499 €, ab 699 € | Clearwebdesign",
+    "beschreibung": "Was kostet eine Website? Alle drei Pakete im Vergleich: One-Page ab 299 €, unbegrenzte Seiten ab 499 €, mit KI ab 699 €. Inklusivliste und was nicht enthalten ist.",
+    "keyword": "Website Preise",
+    "neben": [
+      "Website Kosten Pakete",
+      "Homepage Preis",
+      "Webdesign Preise",
+      "Website günstig",
+      "Website Festpreis"
+    ],
+    "index": true,
+    "datei": "src/seiten/preise.html"
+  },
+  {
+    "url": "/ratgeber/",
+    "titel": "Ratgeber: Website, Kosten, KI & Recht | Clearwebdesign",
+    "beschreibung": "Verständliche Ratgeber für Selbstständige: Was kostet eine Website, One-Page oder mehrere Seiten, Impressum und Datenschutz, KI-Chatbots. Ohne Fachchinesisch.",
+    "keyword": "Website Ratgeber",
+    "neben": [
+      "Website Tipps Selbstständige",
+      "Homepage Ratgeber",
+      "Webdesign Wissen"
+    ],
+    "index": true,
+    "datei": "src/seiten/ratgeber.html"
+  },
+  {
+    "url": "/seo-betreuung-fuer-websites/",
+    "titel": "SEO-Betreuung für Ihre Website | Clearwebdesign",
+    "beschreibung": "SEO-Betreuung für kleine Unternehmen: Inhalte, Technik und lokale Sichtbarkeit Schritt für Schritt verbessern. Ehrlich, ohne Ranking-Garantie. Preis auf Anfrage.",
+    "keyword": "SEO-Betreuung",
+    "neben": [
+      "Suchmaschinenoptimierung kleine Unternehmen",
+      "lokale SEO",
+      "bei Google gefunden werden",
+      "SEO für Handwerker"
+    ],
+    "index": true,
+    "datei": "src/seiten/seo-betreuung-fuer-websites.html"
+  },
+  {
+    "url": "/ueber-uns/",
+    "titel": "Über uns: Andrej Matic & Clearwebdesign Studio",
+    "beschreibung": "Wer hinter Clearwebdesign Studio steht: Inhaber Andrej Matic, persönliche Betreuung und die Haltung, Kunden auch nach dem Livegang nicht allein zu lassen.",
+    "keyword": "Clearwebdesign Studio",
+    "neben": [
+      "Andrej Matic Webdesign",
+      "Webdesigner persönlich"
+    ],
+    "index": true,
+    "datei": "src/seiten/ueber-uns.html"
+  },
+  {
+    "url": "/webdesign-festpreis-ohne-abo/",
+    "titel": "Webdesign zum Festpreis, ohne Abo | Clearwebdesign",
+    "beschreibung": "Website einmal bezahlen statt monatlich mieten: Was Festpreis ohne Abo bedeutet, welche laufenden Kosten trotzdem anfallen können und worauf Sie achten sollten.",
+    "keyword": "Website ohne Abo",
+    "neben": [
+      "Webdesign Festpreis",
+      "Website einmalig bezahlen",
+      "Website ohne monatliche Kosten",
+      "Website kaufen statt mieten"
+    ],
+    "index": true,
+    "datei": "src/seiten/webdesign-festpreis-ohne-abo.html"
+  },
+  {
+    "url": "/webseite-erstellen-lassen/",
+    "titel": "Webseite erstellen lassen für Selbstständige | Clearwebdesign",
+    "beschreibung": "Webseite für Selbstständige und Kleinunternehmen erstellen lassen: was wirklich nötig ist, was es kostet und wie Sie ohne Abo starten. Ab 299 €.",
+    "keyword": "Webseite erstellen lassen",
+    "neben": [
+      "Internetseite erstellen lassen",
+      "Webseite Kleinunternehmen",
+      "Onlinepräsenz erstellen lassen",
+      "Webseite günstig erstellen lassen"
+    ],
+    "index": true,
+    "datei": "src/seiten/webseite-erstellen-lassen.html"
+  },
+  {
+    "url": "/website-erstellen-lassen/",
+    "titel": "Website erstellen lassen: Preise & Ablauf | Clearwebdesign",
+    "beschreibung": "Website erstellen lassen ab 299 €: drei Pakete, klarer Ablauf, persönlicher Ansprechpartner. Einmal zahlen, kein Abo. Jetzt unverbindlich anfragen.",
+    "keyword": "Website erstellen lassen",
+    "neben": [
+      "Website erstellen lassen Kosten",
+      "Website bauen lassen",
+      "Webseite machen lassen",
+      "Webdesigner beauftragen",
+      "Website Relaunch"
+    ],
+    "index": true,
+    "datei": "src/seiten/website-erstellen-lassen.html"
+  },
+  {
+    "url": "/website-fuer-existenzgruender/",
+    "titel": "Website für Existenzgründer: gut starten | Clearwebdesign",
+    "beschreibung": "Website für Existenzgründer ab 299 €: schnell sichtbar zum Start, klare Kosten ohne Abo, Checkliste für Impressum, Domain und Inhalte. Persönlich betreut.",
+    "keyword": "Website für Existenzgründer",
+    "neben": [
+      "Website für Gründer",
+      "Homepage Gründung",
+      "Website zur Geschäftseröffnung",
+      "Startup Website günstig"
+    ],
+    "index": true,
+    "datei": "src/seiten/website-fuer-existenzgruender.html"
+  },
+  {
+    "url": "/website-fuer-freiberufler/",
+    "titel": "Website für Freiberufler: seriös & klar | Clearwebdesign",
+    "beschreibung": "Website für Freiberufler wie Berater, Designer, Übersetzer oder Coaches: Expertise zeigen, Vertrauen aufbauen, Anfragen erleichtern. Ab 299 €, ohne Abo.",
+    "keyword": "Website für Freiberufler",
+    "neben": [
+      "Homepage Freiberufler",
+      "Website für Berater",
+      "Website für Coaches",
+      "Portfolio-Website erstellen lassen"
+    ],
+    "index": true,
+    "datei": "src/seiten/website-fuer-freiberufler.html"
+  },
+  {
+    "url": "/website-fuer-kleine-unternehmen/",
+    "titel": "Website für kleine Unternehmen & Handwerker | Clearwebdesign",
+    "beschreibung": "Website für kleine Unternehmen und Handwerksbetriebe: Anfragen gewinnen, Mitarbeitende finden, Fragen vorab klären. Ab 499 € mit unbegrenzt vielen Seiten.",
+    "keyword": "Website für kleine Unternehmen",
+    "neben": [
+      "Website für Handwerker",
+      "Website für Kleinunternehmer",
+      "Firmenwebsite KMU",
+      "Webdesign für Handwerksbetriebe"
+    ],
+    "index": true,
+    "datei": "src/seiten/website-fuer-kleine-unternehmen.html"
+  },
+  {
+    "url": "/website-fuer-selbststaendige/",
+    "titel": "Website für Selbstständige: einfach & bezahlbar | Clearwebdesign",
+    "beschreibung": "Website für Selbstständige ab 299 €: professionell auftreten, ohne eigenes Team, ohne Abo. Was Solo-Selbstständige wirklich brauchen und wie es abläuft.",
+    "keyword": "Website für Selbstständige",
+    "neben": [
+      "Homepage für Selbstständige",
+      "Webdesign für Selbstständige",
+      "Website Solo-Selbstständige",
+      "Onlinepräsenz Selbstständige"
+    ],
+    "index": true,
+    "datei": "src/seiten/website-fuer-selbststaendige.html"
+  },
+  {
+    "url": "/website-unbegrenzte-seiten/",
+    "titel": "Website mit unbegrenzt vielen Seiten ab 499 € | Clearwebdesign",
+    "beschreibung": "Website ab 499 € mit unbegrenzt vielen Seiten: eigene Seite je Leistung, Ort und Frage, alles dabei. Einmal zahlen, kein Abo. Inklusivliste ansehen.",
+    "keyword": "Website mit unbegrenzten Seiten",
+    "neben": [
+      "Firmenwebsite erstellen lassen",
+      "mehrseitige Website",
+      "Website mit Unterseiten",
+      "Website alles inklusive"
+    ],
+    "index": true,
+    "datei": "src/seiten/website-unbegrenzte-seiten.html"
+  },
+  {
+    "url": "/weitere-leistungen/",
+    "titel": "Meta Ads, Google Ads & SEO auf Anfrage | Clearwebdesign",
+    "beschreibung": "Zusätzlich zu Ihrer Website: Meta Ads, Google Ads und SEO-Betreuung auf Anfrage. Nicht in den Paketen enthalten, Preis individuell. Jetzt unverbindlich anfragen.",
+    "keyword": "Online-Marketing für kleine Unternehmen",
+    "neben": [
+      "Werbung für Handwerker",
+      "Social Media Werbung",
+      "Sichtbarkeit bei Google"
+    ],
+    "index": true,
+    "datei": "src/seiten/weitere-leistungen.html"
+  },
+  {
+    "url": "/widerruf/",
+    "titel": "Widerrufsbelehrung für Verbraucher | Clearwebdesign Studio",
+    "beschreibung": "Hinweise zum Widerrufsrecht für Verbraucher bei Verträgen mit Clearwebdesign Studio (Entwurf).",
+    "keyword": "",
+    "neben": [],
+    "index": false,
+    "datei": "src/seiten/widerruf.html"
+  },
+  {
+    "url": "/ratgeber/was-kostet-eine-website/",
+    "titel": "Was kostet eine Website? Preise & was zählt | Clearwebdesign",
+    "beschreibung": "Was kostet eine Website wirklich? Preismodelle, laufende Kosten, versteckte Posten und woran Sie ein faires Angebot erkennen. Mit unseren eigenen Preisen.",
+    "keyword": "was kostet eine Website",
+    "neben": [
+      "Website Kosten",
+      "Homepage Kosten",
+      "Kosten Webdesigner",
+      "laufende Kosten Website"
+    ],
+    "index": true,
+    "datei": "src/data/ratgeber/01-was-kostet-eine-website.html"
+  },
+  {
+    "url": "/ratgeber/one-page-oder-mehrseitige-website/",
+    "titel": "One-Page oder mehrseitige Website? Entscheidungshilfe | Clearwebdesign",
+    "beschreibung": "One-Page oder mehrseitige Website: Vor- und Nachteile, Folgen für Google und eine einfache Entscheidungshilfe für Selbstständige und kleine Unternehmen.",
+    "keyword": "One-Page oder mehrseitige Website",
+    "neben": [
+      "Onepager Vor- und Nachteile",
+      "One Page SEO",
+      "mehrseitige Website Vorteile"
+    ],
+    "index": true,
+    "datei": "src/data/ratgeber/02-one-page-oder-mehrseitige-website.html"
+  },
+  {
+    "url": "/ratgeber/homepage-webseite-landingpage-unterschiede/",
+    "titel": "Homepage, Webseite, Landingpage: Unterschiede | Clearwebdesign",
+    "beschreibung": "Homepage, Webseite, Website, Landingpage, Onepager: Was die Begriffe bedeuten, wo sie sich unterscheiden und was Sie für Ihren Betrieb wirklich brauchen.",
+    "keyword": "Unterschied Homepage Webseite Website",
+    "neben": [
+      "Was ist eine Landingpage",
+      "Website oder Webseite",
+      "Onepager Bedeutung",
+      "Internetseite Begriff"
+    ],
+    "index": true,
+    "datei": "src/data/ratgeber/03-homepage-webseite-landingpage-unterschiede.html"
+  },
+  {
+    "url": "/ratgeber/impressum-und-datenschutz-firmenwebsite/",
+    "titel": "Impressum & Datenschutz auf der Firmenwebsite | Clearwebdesign",
+    "beschreibung": "Was gehört ins Impressum und in die Datenschutzerklärung einer Firmenwebsite? Allgemeiner Überblick mit Checkliste und offiziellen Quellen. Keine Rechtsberatung.",
+    "keyword": "Impressum Datenschutz Firmenwebsite",
+    "neben": [
+      "Impressumspflicht Website",
+      "Datenschutzerklärung Website Pflicht",
+      "Impressum Angaben",
+      "DSGVO Website kleine Unternehmen"
+    ],
+    "index": true,
+    "datei": "src/data/ratgeber/04-impressum-und-datenschutz-firmenwebsite.html"
+  },
+  {
+    "url": "/ratgeber/ki-chatbot-website-nutzen-grenzen-datenschutz/",
+    "titel": "KI-Chatbot auf der Website: Nutzen & Grenzen | Clearwebdesign",
+    "beschreibung": "KI-Chatbot auf der Website: Was er kann, wo die Grenzen liegen, was beim Datenschutz zu beachten ist und für welche Betriebe er sich lohnt. Ehrlich erklärt.",
+    "keyword": "KI-Chatbot Website Datenschutz",
+    "neben": [
+      "Chatbot Vor- und Nachteile",
+      "KI Chatbot kleine Unternehmen",
+      "Chatbot DSGVO",
+      "lohnt sich ein Chatbot"
+    ],
+    "index": true,
+    "datei": "src/data/ratgeber/05-ki-chatbot-website-nutzen-grenzen-datenschutz.html"
+  },
+  {
+    "url": "/website-fuer-elektriker/",
+    "titel": "Website für Elektriker: Homepage, die Aufträge bringt | Clearwebdesign",
+    "beschreibung": "Website für Elektriker und Elektrobetriebe: was Kunden suchen, welche Inhalte überzeugen, typische Fehler und Pflichtangaben. Ab 499 €, ohne Abo.",
+    "keyword": "Website für Elektriker",
+    "neben": [
+      "Homepage für Elektriker",
+      "Webseite Elektriker erstellen lassen",
+      "Webdesign Elektriker",
+      "Elektrobetrieb Website"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-sanitaer-und-heizung/",
+    "titel": "Website für Sanitär- und Heizungsbetriebe | Clearwebdesign",
+    "beschreibung": "Website für SHK-Betriebe: Badsanierung, Heizungstausch und Notdienst klar präsentieren. Inhalte, Fehler, Seitenstruktur und Pflichtangaben. Ab 499 €.",
+    "keyword": "Website für Sanitär und Heizung",
+    "neben": [
+      "Homepage SHK-Betrieb",
+      "Webseite Installateur erstellen lassen",
+      "Webdesign Heizungsbauer",
+      "Internetseite Klempner"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-maler-und-lackierer/",
+    "titel": "Website für Maler und Lackierer: Farbe zeigen | Clearwebdesign",
+    "beschreibung": "Website für Malerbetriebe: Vorher-nachher-Bilder, Leistungen von Innenanstrich bis Fassade, Angebotsanfrage per Foto. Checkliste und Fehler. Ab 299 €.",
+    "keyword": "Website für Maler",
+    "neben": [
+      "Homepage Malerbetrieb",
+      "Webseite Maler und Lackierer erstellen lassen",
+      "Webdesign Maler",
+      "Malerbetrieb Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-dachdecker/",
+    "titel": "Website für Dachdecker: Vertrauen von oben | Clearwebdesign",
+    "beschreibung": "Website für Dachdeckerbetriebe: Sturmschaden, Sanierung, Dachfenster und Photovoltaik verständlich zeigen. Inhalte, Fehler, Pflichtangaben. Ab 499 €.",
+    "keyword": "Website für Dachdecker",
+    "neben": [
+      "Homepage Dachdeckerbetrieb",
+      "Webseite Dachdecker erstellen lassen",
+      "Webdesign Dachdecker",
+      "Dachdecker Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-fliesenleger/",
+    "titel": "Website für Fliesenleger: Präzision zeigen | Clearwebdesign",
+    "beschreibung": "Website für Fliesenleger: Bäder, Großformat, Terrassen und Details überzeugend zeigen. Was Kunden suchen, Checkliste, typische Fehler. Ab 299 €, ohne Abo.",
+    "keyword": "Website für Fliesenleger",
+    "neben": [
+      "Homepage Fliesenleger",
+      "Webseite Fliesenleger erstellen lassen",
+      "Webdesign Fliesenleger",
+      "Fliesenleger Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-garten-und-landschaftsbau/",
+    "titel": "Website für Garten- und Landschaftsbau | Clearwebdesign",
+    "beschreibung": "Website für GaLaBau-Betriebe: Gartenplanung, Pflege und Pflasterarbeiten mit Saison im Blick präsentieren. Inhalte, Fehler, Seitenstruktur. Ab 499 €.",
+    "keyword": "Website für Garten- und Landschaftsbau",
+    "neben": [
+      "Homepage Gartenbau",
+      "Webseite Galabau erstellen lassen",
+      "Webdesign Gärtner",
+      "Gartenbau Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-gebaeudereinigung/",
+    "titel": "Website für Gebäudereinigung & Reinigungsfirmen | Clearwebdesign",
+    "beschreibung": "Website für Reinigungsfirmen: Unterhaltsreinigung, Glas, Grundreinigung und Gewerbekunden überzeugen. Vertrauen, Inhalte, typische Fehler. Ab 499 €.",
+    "keyword": "Website für Gebäudereinigung",
+    "neben": [
+      "Homepage Reinigungsfirma",
+      "Webseite Reinigungsservice erstellen lassen",
+      "Webdesign Gebäudereiniger",
+      "Reinigungsfirma Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-entruempelung/",
+    "titel": "Website für Entrümpelung & Haushaltsauflösung | Clearwebdesign",
+    "beschreibung": "Website für Entrümpelungsfirmen: Haushaltsauflösung, Wohnungsräumung und Besenreinübergabe einfühlsam und klar präsentieren. Inhalte, Fehler. Ab 299 €.",
+    "keyword": "Website für Entrümpelung",
+    "neben": [
+      "brauche Website Entrümpelung",
+      "Homepage Entrümpelungsfirma",
+      "Webseite Haushaltsauflösung erstellen lassen",
+      "Webdesign Entrümpelung"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-umzugsunternehmen/",
+    "titel": "Website für Umzugsunternehmen: Angebote einfach | Clearwebdesign",
+    "beschreibung": "Website für Umzugsfirmen: Umzugsanfrage mit Volumen, Etage und Datum, Leistungen wie Möbelmontage und Halteverbot klar zeigen. Inhalte, Fehler. Ab 499 €.",
+    "keyword": "Website für Umzugsunternehmen",
+    "neben": [
+      "Homepage Umzugsfirma",
+      "Webseite Umzugsunternehmen erstellen lassen",
+      "Webdesign Umzug",
+      "Umzugsfirma Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-hausmeisterservice/",
+    "titel": "Website für Hausmeisterservice & Objektbetreuung | Clearwebdesign",
+    "beschreibung": "Website für Hausmeisterdienste: Leistungen für Verwaltungen und Eigentümer klar gliedern, Reaktionszeiten und Einsatzgebiet zeigen. Inhalte, Fehler. Ab 299 €.",
+    "keyword": "Website für Hausmeisterservice",
+    "neben": [
+      "Homepage Hausmeisterdienst",
+      "Webseite Hausmeister erstellen lassen",
+      "Webdesign Hausmeisterservice",
+      "Hausmeisterservice Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-schluesseldienst/",
+    "titel": "Website für Schlüsseldienste: seriös & transparent | Clearwebdesign",
+    "beschreibung": "Website für Schlüsseldienste: transparente Preise, echte Adresse, schnelle Erreichbarkeit. So heben Sie sich von unseriösen Anbietern ab. Inhalte, Fehler.",
+    "keyword": "Website für Schlüsseldienst",
+    "neben": [
+      "Homepage Schlüsseldienst",
+      "Webseite Schlüsseldienst erstellen lassen",
+      "Webdesign Schlüsseldienst",
+      "Schlüsselnotdienst Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-autowerkstatt/",
+    "titel": "Website für Autowerkstätten & Kfz-Betriebe | Clearwebdesign",
+    "beschreibung": "Website für Kfz-Werkstätten: Inspektion, HU-Termine, Reifen und Reparatur klar zeigen, Terminanfrage leicht machen. Inhalte, Fehler, Pflichten. Ab 499 €.",
+    "keyword": "Website für Autowerkstatt",
+    "neben": [
+      "Homepage Kfz-Werkstatt",
+      "Webseite Autowerkstatt erstellen lassen",
+      "Webdesign Kfz-Betrieb",
+      "Werkstatt Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-fahrzeugaufbereitung/",
+    "titel": "Website für Fahrzeugaufbereitung & Detailing | Clearwebdesign",
+    "beschreibung": "Website für Autoaufbereitung und Car Detailing: Pakete, Vorher-nachher-Bilder und Terminanfrage überzeugend präsentieren. Checkliste, Fehler. Ab 299 €.",
+    "keyword": "Website für Fahrzeugaufbereitung",
+    "neben": [
+      "Homepage Autoaufbereitung",
+      "Webseite Car Detailing erstellen lassen",
+      "Webdesign Fahrzeugpflege",
+      "Autoaufbereitung Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-friseur/",
+    "titel": "Website für Friseure: Salon online zeigen | Clearwebdesign",
+    "beschreibung": "Website für Friseursalons: Preisliste, Team, Terminbuchung und Stil überzeugend präsentieren. Was Kunden suchen, typische Fehler, Pflichtangaben. Ab 299 €.",
+    "keyword": "Website für Friseur",
+    "neben": [
+      "Homepage für Friseur",
+      "Webseite Friseursalon erstellen lassen",
+      "Webdesign Friseur",
+      "Friseursalon Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-kosmetikstudio/",
+    "titel": "Website für Kosmetikstudios: Ruhe & Vertrauen | Clearwebdesign",
+    "beschreibung": "Website für Kosmetikstudios: Behandlungen verständlich erklären, Preise und Termine klar zeigen, Werbeaussagen sauber formulieren. Inhalte, Fehler. Ab 299 €.",
+    "keyword": "Website für Kosmetikstudio",
+    "neben": [
+      "Homepage Kosmetikstudio",
+      "Webseite Kosmetikerin erstellen lassen",
+      "Webdesign Kosmetik",
+      "Beautysalon Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-restaurant/",
+    "titel": "Website für Restaurants: Speisekarte & Reservierung | Clearwebdesign",
+    "beschreibung": "Website für Restaurants: lesbare Speisekarte, Reservierung, Öffnungszeiten und Feiern auf dem Handy. Allergene, typische Fehler, Seitenstruktur. Ab 299 €.",
+    "keyword": "Website für Restaurant",
+    "neben": [
+      "Homepage Restaurant",
+      "Webseite Restaurant erstellen lassen",
+      "Webdesign Gastronomie",
+      "Restaurant Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-cafe-und-baeckerei/",
+    "titel": "Website für Cafés & Bäckereien: duftend online | Clearwebdesign",
+    "beschreibung": "Website für Cafés, Bäckereien und Konditoreien: Öffnungszeiten, Angebot, Vorbestellung von Torten und Frühstück. Inhalte, Fehler, Allergene. Ab 299 €.",
+    "keyword": "Website für Café",
+    "neben": [
+      "Homepage Bäckerei",
+      "Webseite Café erstellen lassen",
+      "Webdesign Bäckerei",
+      "Konditorei Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-fotograf/",
+    "titel": "Website für Fotografen: Portfolio, das bucht | Clearwebdesign",
+    "beschreibung": "Website für Fotografen: schnelles Portfolio, klare Pakete, Anfrage mit Datum und Anlass. Bildrechte und Einwilligungen kurz erklärt. Ab 299 €, ohne Abo.",
+    "keyword": "Website für Fotografen",
+    "neben": [
+      "Homepage Fotograf",
+      "Webseite Fotograf erstellen lassen",
+      "Webdesign Fotografie",
+      "Portfolio Website Fotograf"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-immobilienmakler/",
+    "titel": "Website für Immobilienmakler: Verkäufer gewinnen | Clearwebdesign",
+    "beschreibung": "Website für Immobilienmakler: Eigentümer überzeugen, Objekte zeigen, Pflichtangaben nach § 34c GewO und Energieausweis beachten. Inhalte, Fehler. Ab 499 €.",
+    "keyword": "Website für Immobilienmakler",
+    "neben": [
+      "Homepage Makler",
+      "Webseite Immobilienmakler erstellen lassen",
+      "Webdesign Immobilien",
+      "Maklerbüro Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  },
+  {
+    "url": "/website-fuer-fitnessstudio-und-personal-trainer/",
+    "titel": "Website für Fitnessstudios & Personal Trainer | Clearwebdesign",
+    "beschreibung": "Website für Fitnessstudios und Personal Trainer: Probetraining, Kurse, Preise und Kündigungsbutton richtig umsetzen. Inhalte, Fehler, Pflichten. Ab 299 €.",
+    "keyword": "Website für Fitnessstudio",
+    "neben": [
+      "Homepage Personal Trainer",
+      "Webseite Fitnessstudio erstellen lassen",
+      "Webdesign Fitness",
+      "Personal Trainer Internetseite"
+    ],
+    "index": true,
+    "datei": "src/data/branchen.json"
+  }
+]

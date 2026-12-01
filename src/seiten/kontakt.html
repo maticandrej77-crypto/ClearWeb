@@ -1,0 +1,48 @@
+<!--META
+{
+  "url": "/kontakt/",
+  "titel": "Kontakt: Website unverbindlich anfragen | Clearwebdesign",
+  "beschreibung": "Website oder KI-Chatbot anfragen: per WhatsApp, Telefon 0176 62524849, E-Mail oder Formular. Persönliche Antwort, unverbindlich und ohne Verkaufsdruck.",
+  "crumb": "Kontakt",
+  "linktext": "Kontakt",
+  "keyword": "Webdesigner kontaktieren",
+  "neben": ["Website Angebot anfragen", "Webdesign Anfrage", "Website anfragen"],
+  "seitentyp": "ContactPage",
+  "aenderung": "2026-12-01"
+}
+-->
+<header class="seitenkopf">
+  <div class="wrap">
+    <p class="eyebrow">Kontakt</p>
+    <h1 class="text-reveal">Schreiben Sie uns, wir antworten persönlich</h1>
+    <p class="lead">Ob konkrete Anfrage oder erste Frage: Wählen Sie den Weg, der für Sie am bequemsten ist. Unverbindlich und ohne Verkaufsdruck.</p>
+  </div>
+</header>
+
+<section class="band band--light" id="formular" aria-labelledby="k-form">
+  <div class="wrap kontakt-layout">
+    <div>
+      <h2 id="k-form">Anfrage senden</h2>
+      <p>Füllen Sie die Felder aus, die Sie schon beantworten können. Den Rest klären wir gemeinsam.</p>
+      {{@kontaktformular}}
+    </div>
+    <aside aria-labelledby="k-wege">
+      <h2 id="k-wege">Direkt erreichen</h2>
+      <div class="kontaktwege">
+        <a class="kontaktweg kontaktweg--wa" href="{{cfg.WHATSAPP_LINK}}" rel="noopener"><span class="card__icon">{{@icon whatsapp}}</span><span><strong>WhatsApp</strong><span>Am schnellsten: einfach schreiben</span></span></a>
+        <a class="kontaktweg" href="{{cfg.TELEFON_LINK}}"><span class="card__icon">{{@icon phone}}</span><span><strong>{{cfg.TELEFON_ANZEIGE}}</strong><span>Anrufen</span></span></a>
+        <a class="kontaktweg" href="mailto:{{cfg.EMAIL}}"><span class="card__icon">{{@icon mail}}</span><span><strong>E-Mail</strong><span>{{cfg.EMAIL}}</span></span></a>
+      </div>
+      <p class="note" style="margin-top:1.4rem">{{@icon lock}} <span>Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten. Details in der <a href="/datenschutz/">Datenschutzerklärung</a>. Beim Klick auf WhatsApp gelten die Datenschutzbestimmungen von WhatsApp.</span></p>
+    </aside>
+  </div>
+</section>
+
+{{#if cfg.SHOW_REVIEWS}}
+<section class="band band--dark" aria-labelledby="k-stimmen">
+  <div class="wrap">
+    <div class="abschnitt-kopf"><p class="eyebrow">Das sagen unsere Kunden</p><h2 id="k-stimmen">Echte Nachrichten nach dem Livegang</h2></div>
+    {{@galerie 3}}
+  </div>
+</section>
+{{/if}}

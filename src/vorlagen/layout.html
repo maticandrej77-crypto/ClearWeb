@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{titel}}</title>
+<meta name="description" content="{{beschreibung}}">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{canonical}}">
+{{{hreflang}}}
+<meta name="author" content="{{cfg.INHABER}}">
+<meta name="theme-color" content="#070B18">
+<meta name="color-scheme" content="dark light">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="{{cfg.FIRMENNAME}}">
+<meta property="og:title" content="{{ogtitel}}">
+<meta property="og:description" content="{{beschreibung}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{og}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{cfg.FIRMENNAME}}: {{ogtitel}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ogtitel}}">
+<meta name="twitter:description" content="{{beschreibung}}">
+<meta name="twitter:image" content="{{og}}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{css}}">
+<script src="{{js}}" defer></script>
+<script type="application/ld+json">{{{schema}}}</script>
+</head>
+<body class="{{bodyklasse}}" data-modus="{{modus}}" data-demo="{{demo}}" data-consent="{{cfg.CONSENT_AKTIV}}" data-consent-version="{{cfg.CONSENT_VERSION}}">
+<a class="skip" href="#inhalt">{{t.skip}}</a>
+<div class="fortschritt" aria-hidden="true"><span></span></div>
+{{{kopf}}}
+<main id="inhalt" tabindex="-1">
+{{{brotkrumen}}}
+{{{body}}}
+</main>
+{{{fuss}}}
+</body>
+</html>

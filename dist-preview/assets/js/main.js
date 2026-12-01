@@ -1,0 +1,369 @@
+/* Clearwebdesign Studio – Interaktionen
+ * Ohne externe Bibliotheken, ohne Tracking, ohne Datenübertragung an Dritte.
+ * Die Seite funktioniert vollständig auch ohne JavaScript.
+ */
+(function () {
+  'use strict';
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var body = document.body;
+  var weniger = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var feinerZeiger = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var $ = function (s, k) { return (k || document).querySelector(s); };
+  var $$ = function (s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
+
+  /* ---------- Kopfzeile & Scroll-Fortschritt ---------- */
+  var kopf = $('[data-kopf]');
+  var balken = $('.fortschritt span');
+  var tick = false;
+  function aufScroll() {
+    var y = window.scrollY || 0;
+    if (kopf) kopf.classList.toggle('ist-gescrollt', y > 8);
+    if (balken) {
+      var h = doc.scrollHeight - window.innerHeight;
+      balken.style.setProperty('--s', h > 0 ? Math.min(1, y / h).toFixed(4) : 0);
+    }
+    parallax();
+    tick = false;
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(aufScroll); } }, { passive: true });
+
+  /* ---------- Mobiles Menü ---------- */
+  var menueKnopf = $('[data-menue]');
+  var nav = $('[data-nav]');
+  if (menueKnopf && nav && kopf) {
+    menueKnopf.setAttribute('role', 'button');
+    var text = $('[data-menue-text]', menueKnopf);
+    var setze = function (offen) {
+      kopf.classList.toggle('ist-offen', offen);
+      menueKnopf.setAttribute('aria-expanded', String(offen));
+      if (text) text.textContent = offen ? 'Schließen' : 'Menü';
+      body.style.overflow = offen ? 'hidden' : '';
+      if (offen) { var erster = $('a', nav); if (erster) erster.focus(); }
+    };
+    menueKnopf.addEventListener('click', function (e) { e.preventDefault(); setze(!kopf.classList.contains('ist-offen')); });
+    menueKnopf.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); menueKnopf.click(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && kopf.classList.contains('ist-offen')) { setze(false); menueKnopf.focus(); } });
+    $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setze(false); }); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1100 && kopf.classList.contains('ist-offen')) setze(false); });
+  }
+
+  /* ---------- Text-Reveal (Wörter einzeln) ---------- */
+  $$('.text-reveal').forEach(function (el) {
+    if (weniger) { el.classList.add('ist-da'); return; }
+    var i = 0;
+    (function zerlege(knoten) {
+      Array.prototype.slice.call(knoten.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (teil) {
+            if (!teil) return;
+            if (/^\s+$/.test(teil)) { frag.appendChild(document.createTextNode(teil)); return; }
+            var s = document.createElement('span');
+            s.className = 'wort'; s.style.setProperty('--w', i++); s.textContent = teil;
+            frag.appendChild(s);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') { zerlege(n); }
+      });
+    })(el);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('ist-da'); }); });
+  });
+
+  /* ---------- Scroll-Reveals ---------- */
+  var reveals = $$('.reveal');
+  if ('IntersectionObserver' in window && !weniger) {
+    var io = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ist-da'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('ist-da');
+      else io.observe(el);
+    });
+  } else { reveals.forEach(function (el) { el.classList.add('ist-da'); }); }
+
+  /* ---------- Ablauf-Linie wächst beim Scrollen ---------- */
+  var ablauf = $$('.ablauf li');
+
+  /* ---------- Parallax-Mockup ---------- */
+  var parallaxEls = weniger ? [] : $$('[data-parallax] [data-tiefe]');
+  function parallax() {
+    if (parallaxEls.length) {
+      var y = window.scrollY || 0;
+      if (y < window.innerHeight * 1.5) {
+        parallaxEls.forEach(function (el) { el.style.setProperty('--py', (y * parseFloat(el.getAttribute('data-tiefe'))).toFixed(1) + 'px'); });
+      }
+    }
+    if (ablauf.length && !weniger) {
+      ablauf.forEach(function (li) {
+        var r = li.getBoundingClientRect();
+        var f = Math.max(0, Math.min(1, (window.innerHeight * 0.85 - r.top) / (r.height + 120)));
+        li.style.setProperty('--fortschritt', f.toFixed(3));
+      });
+    }
+  }
+  aufScroll();
+
+  /* ---------- Desktop-Effekte: Tilt, Spotlight, Magnet ---------- */
+  if (feinerZeiger && !weniger) {
+    $$('.tilt').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', function () { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
+    $$('.spot').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+      });
+    });
+    $$('.magnet').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px');
+        el.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + 'px');
+      });
+      el.addEventListener('pointerleave', function () { el.style.setProperty('--mx', '0px'); el.style.setProperty('--my', '0px'); });
+    });
+  }
+
+  /* ---------- Paket-Finder ---------- */
+  $$('[data-finder]').forEach(function (finder) {
+    var form = $('[data-finder-form]', finder);
+    var fragen = $$('[data-schritt]', finder);
+    var weiter = $('[data-finder-weiter]', finder);
+    var zurueck = $('[data-finder-zurueck]', finder);
+    var zaehler = $('[data-finder-zaehler]', finder);
+    var balkenF = $('[data-finder-balken]', finder);
+    var ergebnis = $('[data-finder-ergebnis]', finder);
+    var daten = JSON.parse($('[data-finder-daten]', finder).textContent);
+    var schritt = 0;
+    function zeige(n) {
+      schritt = n;
+      fragen.forEach(function (f, i) { f.classList.toggle('ist-aktiv', i === n); });
+      ergebnis.hidden = true;
+      weiter.hidden = false;
+      zurueck.hidden = n === 0;
+      weiter.lastChild.previousSibling && (weiter.firstChild.textContent = n === fragen.length - 1 ? 'Empfehlung zeigen ' : 'Weiter ');
+      zaehler.textContent = 'Frage ' + (n + 1) + ' von ' + fragen.length;
+      balkenF.style.setProperty('--f', ((n + 1) / (fragen.length + 1)).toFixed(3));
+    }
+    function wert(name) { var x = $('input[name="' + name + '"]:checked', form); return x ? x.value : ''; }
+    function empfehlung() {
+      var ki = wert('ki'), seiten = wert('seiten'), bedarf = wert('bedarf');
+      var paket = 'website';
+      if (ki === 'ja') paket = 'ki';
+      else if (seiten === 'eine' && bedarf !== 'relaunch') paket = 'onepage';
+      var texte = {
+        onepage: 'Eine kompakte One-Page-Website passt gut, wenn Ihre Inhalte übersichtlich sind und Kunden Sie schnell erreichen sollen. Wenn Sie später wachsen, lässt sie sich erweitern.',
+        website: 'Mit mehreren Leistungen oder viel Inhalt lohnt sich die Website mit unbegrenzt vielen Seiten: Jede Leistung bekommt ihre eigene Seite und kann so besser gefunden werden.',
+        ki: 'Sie möchten KI-Funktionen nutzen. Das Paket Website + KI-Systeme verbindet Ihre Website mit einem Chatbot, der häufige Fragen beantwortet und Anfragen vorsortiert.'
+      };
+      if (bedarf === 'werbung' && paket !== 'ki') texte[paket] += ' Für Werbeanzeigen planen wir die Seite gezielt als Landingpage.';
+      var labels = { bedarf: { neu: 'Erste eigene Website', relaunch: 'Neue Website statt alter', werbung: 'Seite für Werbung', unsicher: 'Noch unsicher' }, seiten: { eine: 'Kompakt', einige: 'Mehrere Leistungen', viele: 'Viel Inhalt' }, ki: { ja: 'KI gewünscht', spaeter: 'KI vielleicht später', nein: 'Keine KI' }, zeit: { sofort: 'Start so schnell wie möglich', monat: 'Start in den nächsten Wochen', offen: 'Zeitpunkt offen' } };
+      var info = ['bedarf', 'seiten', 'ki', 'zeit'].map(function (k) { return labels[k][wert(k)]; }).filter(Boolean).join(', ');
+      $('[data-ergebnis-name]', finder).textContent = daten[paket].name;
+      $('[data-ergebnis-preis]', finder).textContent = daten[paket].preis;
+      $('[data-ergebnis-text]', finder).textContent = texte[paket];
+      var link = $('[data-ergebnis-link]', finder);
+      var basis = link.getAttribute('href').split('?')[0];
+      link.setAttribute('href', basis + '?paket=' + paket + '&info=' + encodeURIComponent('Paket-Finder: ' + info));
+      fragen.forEach(function (f) { f.classList.remove('ist-aktiv'); });
+      weiter.hidden = true; zurueck.hidden = false;
+      zaehler.textContent = 'Ihre Empfehlung';
+      balkenF.style.setProperty('--f', 1);
+      ergebnis.hidden = false;
+      ergebnis.focus({ preventScroll: true });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var aktiv = fragen[schritt];
+      if (!aktiv) return;
+      if (!$('input:checked', aktiv)) { var erstes = $('input', aktiv); if (erstes) erstes.focus(); aktiv.animate && aktiv.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
+      if (schritt < fragen.length - 1) zeige(schritt + 1); else empfehlung();
+    });
+    fragen.forEach(function (f, i) {
+      $$('input', f).forEach(function (inp) {
+        inp.addEventListener('change', function () { setTimeout(function () { if (schritt === i) { if (i < fragen.length - 1) zeige(i + 1); else empfehlung(); } }, weniger ? 0 : 260); });
+      });
+    });
+    zurueck.addEventListener('click', function () { if (!ergebnis.hidden) zeige(fragen.length - 1); else if (schritt > 0) zeige(schritt - 1); });
+    $('[data-finder-neu]', finder).addEventListener('click', function () { form.reset(); zeige(0); var erstes = $('input', fragen[0]); if (erstes) erstes.focus(); });
+    $$('input', form).forEach(function (i) { i.removeAttribute('required'); });
+    zeige(0);
+  });
+
+  /* ---------- Chatbot-Demo (regelbasiert, nur im Browser) ---------- */
+  $$('[data-chatdemo]').forEach(function (demo) {
+    var verlauf = $('[data-chat-verlauf]', demo);
+    $$('[data-frage]', demo).forEach(function (knopf) {
+      knopf.addEventListener('click', function () {
+        var antwort = knopf.closest('.chatdemo__paar').querySelector('dd').textContent;
+        knopf.disabled = true;
+        var ich = document.createElement('p'); ich.className = 'msg msg--ich'; ich.textContent = knopf.textContent;
+        verlauf.appendChild(ich);
+        var tippt = document.createElement('p'); tippt.className = 'msg msg--tippt'; tippt.setAttribute('aria-label', 'Assistent schreibt'); tippt.innerHTML = '<i></i><i></i><i></i>';
+        verlauf.appendChild(tippt);
+        verlauf.scrollTop = verlauf.scrollHeight;
+        setTimeout(function () {
+          tippt.remove();
+          var bot = document.createElement('p'); bot.className = 'msg msg--bot'; bot.textContent = antwort;
+          verlauf.appendChild(bot);
+          verlauf.scrollTop = verlauf.scrollHeight;
+        }, weniger ? 50 : 900);
+      });
+    });
+  });
+
+  /* ---------- Bewertungs-Galerie mit Lightbox (Tastatur & Wischen) ---------- */
+  var galerie = $('[data-galerie]');
+  if (galerie) {
+    var links = $$('.galerie__link', galerie);
+    var lb = document.createElement('div');
+    lb.className = 'lightbox'; lb.hidden = true;
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Screenshot-Ansicht');
+    lb.innerHTML = '<button type="button" class="lightbox__vor" aria-label="Vorheriges Bild"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><img class="lightbox__bild" alt=""><button type="button" class="lightbox__nach" aria-label="Nächstes Bild"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="lightbox__zu" aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="lightbox__zaehler" aria-live="polite"></p>';
+    body.appendChild(lb);
+    var bild = $('.lightbox__bild', lb), zaehlerLb = $('.lightbox__zaehler', lb);
+    var aktuell = 0, zuletzt = null;
+    function oeffne(i) {
+      aktuell = (i + links.length) % links.length;
+      var a = links[aktuell];
+      bild.src = a.getAttribute('data-gross');
+      bild.alt = $('img', a).alt;
+      zaehlerLb.textContent = 'Bild ' + (aktuell + 1) + ' von ' + links.length;
+      if (lb.hidden) { zuletzt = document.activeElement; lb.hidden = false; body.style.overflow = 'hidden'; $('.lightbox__zu', lb).focus(); }
+    }
+    function schliesse() { lb.hidden = true; body.style.overflow = ''; if (zuletzt) zuletzt.focus(); }
+    links.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); oeffne(i); }); });
+    $('.lightbox__vor', lb).addEventListener('click', function () { oeffne(aktuell - 1); });
+    $('.lightbox__nach', lb).addEventListener('click', function () { oeffne(aktuell + 1); });
+    $('.lightbox__zu', lb).addEventListener('click', schliesse);
+    lb.addEventListener('click', function (e) { if (e.target === lb) schliesse(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') schliesse();
+      else if (e.key === 'ArrowLeft') oeffne(aktuell - 1);
+      else if (e.key === 'ArrowRight') oeffne(aktuell + 1);
+      else if (e.key === 'Tab') {
+        var f = $$('button', lb), erstes = f[0], letztes = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === erstes) { e.preventDefault(); letztes.focus(); }
+        else if (!e.shiftKey && document.activeElement === letztes) { e.preventDefault(); erstes.focus(); }
+      }
+    });
+    var startX = null;
+    lb.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 45) oeffne(aktuell + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+  }
+
+  /* ---------- Kontaktformular ---------- */
+  var formular = $('[data-formular]');
+  if (formular) {
+    var demo = formular.getAttribute('data-demo') === 'true' || body.getAttribute('data-demo') === 'true';
+    var status = $('[data-status]', formular);
+    var senden = $('[data-senden]', formular);
+    var params = new URLSearchParams(window.location.search);
+    var sel = $('#f-paket', formular);
+    if (params.get('paket') && sel && $('option[value="' + params.get('paket').replace(/[^a-z-]/g, '') + '"]', sel)) sel.value = params.get('paket');
+    if (params.get('branche')) $('#f-branche', formular).value = params.get('branche').slice(0, 100);
+    if (params.get('info')) $('#f-nachricht', formular).value = params.get('info').slice(0, 600) + '\n\n';
+    if (params.get('fehler')) { status.className = 'formular__status ist-fehler'; status.innerHTML = '<strong>Bitte prüfen Sie Ihre Eingaben.</strong> Pflichtfelder fehlen oder sind ungültig. Alternativ erreichen Sie uns direkt per WhatsApp, Telefon oder E-Mail.'; }
+
+    // Zeitsperre / Token (nur für den echten Server; Fehler sind unkritisch)
+    if (!demo) {
+      var tokenFeld = $('[data-token]', formular);
+      var url = formular.getAttribute('action') + '?token=1';
+      fetch(url, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && d.token) tokenFeld.value = d.token; })
+        .catch(function () {});
+    }
+
+    var pruefe = function () {
+      var ok = true;
+      var regeln = {
+        name: function (v) { return v.trim().length >= 2; },
+        email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+        nachricht: function (v) { return v.trim().length >= 10; }
+      };
+      Object.keys(regeln).forEach(function (n) {
+        var f = formular.elements[n];
+        var gut = regeln[n](f.value);
+        f.closest('.feld').classList.toggle('hat-fehler', !gut);
+        f.setAttribute('aria-invalid', String(!gut));
+        if (!gut && ok) { f.focus(); }
+        ok = ok && gut;
+      });
+      var ds = formular.elements.datenschutz;
+      ds.closest('.feld').classList.toggle('hat-fehler', !ds.checked);
+      ds.setAttribute('aria-invalid', String(!ds.checked));
+      if (!ds.checked && ok) ds.focus();
+      return ok && ds.checked;
+    };
+    $$('input, textarea', formular).forEach(function (f) {
+      f.addEventListener('input', function () { var feld = f.closest('.feld'); if (feld && feld.classList.contains('hat-fehler')) { feld.classList.remove('hat-fehler'); f.setAttribute('aria-invalid', 'false'); } });
+    });
+    var zeigeStatus = function (art, html) {
+      status.className = 'formular__status ' + (art === 'ok' ? 'ist-ok' : 'ist-fehler');
+      status.innerHTML = html;
+      status.focus({ preventScroll: false });
+    };
+    var alternativen = ' <a href="' + ($('.handyleiste__wa') || { href: 'https://wa.me/4917662524849' }).href + '" rel="noopener">WhatsApp</a> · <a href="' + ($('.handyleiste a') || { href: 'tel:+4917662524849' }).href + '">Anrufen</a>';
+    formular.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!pruefe()) { zeigeStatus('fehler', 'Bitte prüfen Sie die markierten Felder.'); return; }
+      if (demo) { zeigeStatus('fehler', '<strong>Vorschau:</strong> Die Anfrage wird hier nicht versendet. Bitte schreiben Sie uns direkt:' + alternativen); return; }
+      senden.disabled = true;
+      var label = $('span', senden); var alt = label.textContent; label.textContent = 'Wird gesendet …';
+      fetch(formular.getAttribute('action'), { method: 'POST', body: new FormData(formular), headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (d) {
+          if (d && d.ok) {
+            formular.reset();
+            zeigeStatus('ok', '<strong>Danke, Ihre Anfrage ist angekommen.</strong> Wir melden uns so schnell wie möglich persönlich bei Ihnen.');
+          } else {
+            zeigeStatus('fehler', '<strong>Das hat leider nicht geklappt.</strong> ' + ((d && d.meldung) ? d.meldung.replace(/</g, '&lt;') + ' ' : '') + 'Bitte schreiben Sie uns direkt:' + alternativen);
+          }
+        })
+        .catch(function () { zeigeStatus('fehler', '<strong>Das hat leider nicht geklappt.</strong> Bitte schreiben Sie uns direkt:' + alternativen); })
+        .then(function () { senden.disabled = false; label.textContent = alt; });
+    });
+  }
+
+  /* ---------- Consent-Modul (nur aktiv, wenn CONSENT_AKTIV=true) ---------- */
+  if (body.getAttribute('data-consent') === 'true') {
+    var banner = $('[data-consent-banner]');
+    var version = body.getAttribute('data-consent-version') || '1';
+    var lies = function () { try { var x = JSON.parse(localStorage.getItem('cw-consent') || 'null'); return x && x.version === version ? x : null; } catch (e) { return null; } };
+    var schreibe = function (wahl) {
+      var d = { version: version, datum: new Date().toISOString(), statistik: !!wahl.statistik, medien: !!wahl.medien };
+      try { localStorage.setItem('cw-consent', JSON.stringify(d)); } catch (e) { /* ohne Speicher: Banner erscheint wieder */ }
+      banner.hidden = true;
+      document.dispatchEvent(new CustomEvent('cw:consent', { detail: d }));
+    };
+    if (banner) {
+      var optionen = $('[data-consent-optionen]', banner);
+      if (!lies()) banner.hidden = false;
+      banner.addEventListener('click', function (e) {
+        var k = e.target.closest('[data-consent]'); if (!k) return;
+        var art = k.getAttribute('data-consent');
+        if (art === 'alle') schreibe({ statistik: true, medien: true });
+        else if (art === 'notwendig') schreibe({});
+        else if (art === 'einstellungen') { optionen.hidden = false; $('[data-consent="speichern"]', banner).hidden = false; k.hidden = true; }
+        else if (art === 'speichern') schreibe({ statistik: optionen.elements.statistik.checked, medien: optionen.elements.medien.checked });
+      });
+      $$('[data-consent-oeffnen]').forEach(function (b) { b.addEventListener('click', function () { var d = lies() || {}; optionen.elements.statistik.checked = !!d.statistik; optionen.elements.medien.checked = !!d.medien; banner.hidden = false; }); });
+    }
+  }
+})();

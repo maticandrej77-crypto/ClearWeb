@@ -1,0 +1,81 @@
+<footer class="fuss">
+  <div class="fuss__glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="fuss__top">
+      <div class="fuss__marke">
+        <a class="logo logo--fuss" href="/">
+          <img class="logo__zeichen" src="/assets/img/logo-zeichen-96.png" width="40" height="40" alt="" loading="lazy">
+          <span class="logo__text"><span class="logo__name">Clearwebdesign<span class="logo__studio"> Studio</span></span><span class="logo__sub">{{cfg.UNTERTITEL}}</span></span>
+        </a>
+        <p>{{t.fuss.zeile}}</p>
+        <ul class="fuss__kontakt">
+          <li><a href="{{cfg.WHATSAPP_LINK}}" rel="noopener">{{@icon whatsapp}} WhatsApp</a></li>
+          <li><a href="{{cfg.TELEFON_LINK}}">{{@icon phone}} {{cfg.TELEFON_ANZEIGE}}</a></li>
+          <li><a href="mailto:{{cfg.EMAIL}}">{{@icon mail}} {{cfg.EMAIL}}</a></li>
+        </ul>
+      </div>
+      <nav class="fuss__spalte" id="fussnav" aria-label="{{t.fuss.navigation}}">
+        <p class="fuss__titel">{{t.fuss.navigation}}</p>
+        <ul>
+          <li><a href="/">Startseite</a></li>
+          <li><a href="/leistungen/">{{t.nav.leistungen}}</a></li>
+          <li><a href="/preise/">{{t.nav.preise}}</a></li>
+          <li><a href="/branchen/">{{t.nav.branchen}}</a></li>
+          {{#if cfg.SHOW_REFERENZEN}}<li><a href="/referenzen/">{{t.nav.referenzen}}</a></li>{{/if}}
+          {{#if cfg.SHOW_REVIEWS}}<li><a href="/bewertungen/">{{t.nav.bewertungen}}</a></li>{{/if}}
+          <li><a href="/ratgeber/">{{t.nav.ratgeber}}</a></li>
+          <li><a href="/ueber-uns/">{{t.fuss.ueber_uns}}</a></li>
+          <li><a href="/faq/">{{t.fuss.faq}}</a></li>
+          <li><a href="/kontakt/">{{t.nav.kontakt}}</a></li>
+        </ul>
+      </nav>
+      <nav class="fuss__spalte" aria-label="{{t.fuss.leistungen}}">
+        <p class="fuss__titel">{{t.fuss.leistungen}}</p>
+        <ul>{{@fussleistungen}}</ul>
+      </nav>
+      <nav class="fuss__spalte" aria-label="{{t.fuss.branchen}}">
+        <p class="fuss__titel">{{t.fuss.branchen}}</p>
+        <ul>{{@fussbranchen}}<li><a href="/branchen/">{{t.fuss.alle_branchen}}</a></li></ul>
+      </nav>
+      <nav class="fuss__spalte" aria-label="{{t.fuss.rechtliches}}">
+        <p class="fuss__titel">{{t.fuss.rechtliches}}</p>
+        <ul>
+          <li><a href="/impressum/">{{t.fuss.impressum}}</a></li>
+          <li><a href="/datenschutz/">{{t.fuss.datenschutz}}</a></li>
+          <li><a href="/agb/">{{t.fuss.agb}}</a></li>
+          <li><a href="/widerruf/">{{t.fuss.widerruf}}</a></li>
+          {{#if cfg.CONSENT_AKTIV}}<li><button type="button" class="linkknopf" data-consent-oeffnen>{{t.fuss.cookie_einstellungen}}</button></li>{{/if}}
+        </ul>
+      </nav>
+    </div>
+    <div class="fuss__unten">
+      <p>© {{@jahr}} {{cfg.FIRMENNAME}} · Inhaber {{cfg.INHABER}}</p>
+      <p>Ohne Tracking, ohne Fremd-Cookies, ohne externe Schriften.</p>
+    </div>
+  </div>
+</footer>
+
+<nav class="handyleiste" aria-label="Schnellkontakt">
+  <a href="{{cfg.TELEFON_LINK}}">{{@icon phone}}<span>{{t.cta_anrufen}}</span></a>
+  <a href="{{cfg.WHATSAPP_LINK}}" rel="noopener" class="handyleiste__wa">{{@icon whatsapp}}<span>{{t.cta_whatsapp}}</span></a>
+  <a href="/kontakt/" class="handyleiste__anfrage">{{@icon mail}}<span>{{t.cta_anfrage_kurz}}</span></a>
+</nav>
+<a class="wa-float magnet" href="{{cfg.WHATSAPP_LINK}}" rel="noopener" aria-label="{{t.whatsapp_float}}">{{@icon whatsapp}}<span class="wa-float__text">{{t.whatsapp_float}}</span></a>
+
+{{#if cfg.CONSENT_AKTIV}}
+<div class="consent" role="dialog" aria-modal="false" aria-labelledby="consent-titel" data-consent-banner hidden>
+  <p class="consent__titel" id="consent-titel">{{t.consent.titel}}</p>
+  <p>{{t.consent.text}} <a href="/datenschutz/">{{t.fuss.datenschutz}}</a></p>
+  <form class="consent__optionen" data-consent-optionen hidden>
+    <label><input type="checkbox" checked disabled> {{t.consent.kat_notwendig}}</label>
+    <label><input type="checkbox" name="statistik"> {{t.consent.kat_statistik}}</label>
+    <label><input type="checkbox" name="medien"> {{t.consent.kat_medien}}</label>
+  </form>
+  <div class="consent__knoepfe">
+    <button type="button" class="btn btn--ghost" data-consent="notwendig">{{t.consent.notwendig}}</button>
+    <button type="button" class="btn btn--ghost" data-consent="einstellungen">{{t.consent.einstellungen}}</button>
+    <button type="button" class="btn btn--ghost" data-consent="speichern" hidden>{{t.consent.speichern}}</button>
+    <button type="button" class="btn btn--ghost" data-consent="alle">{{t.consent.alle}}</button>
+  </div>
+</div>
+{{/if}}

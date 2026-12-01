@@ -1,0 +1,15 @@
+{
+  "_hinweis": "Referenzen NUR mit schriftlicher Erlaubnis der Kunden eintragen (erlaubnis: true). Sichtbar erst, wenn SHOW_REFERENZEN in site.config.json auf true steht. Bilder in src/assets/referenzen/ (800x500).",
+  "referenzen": [
+    {
+      "name": "[KUNDENNAME]",
+      "branche": "[BRANCHE]",
+      "leistung": "[LEISTUNG, z. B. Website ab 499 €]",
+      "bild": "",
+      "alt": "",
+      "beschreibung": "[KURZBESCHREIBUNG DES PROJEKTS]",
+      "link": "",
+      "erlaubnis": false
+    }
+  ]
+}

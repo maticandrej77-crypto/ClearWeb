@@ -1,0 +1,324 @@
+{
+  "grenze": 0.3,
+  "hoechsteAehnlichkeit": {
+    "a": "Maler und Lackierer",
+    "b": "Fliesenleger",
+    "w": 0.02535211267605634
+  },
+  "branchen": [
+    {
+      "name": "Zimmerer und Schreiner",
+      "slug": "zimmerer-und-schreiner",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Bodenleger",
+      "slug": "bodenleger",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Rohrreinigung",
+      "slug": "rohrreinigung",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Schädlingsbekämpfung",
+      "slug": "schaedlingsbekaempfung",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Autohaus und Gebrauchtwagen",
+      "slug": "autohaus-und-gebrauchtwagen",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Autoglas und Reifenservice",
+      "slug": "autoglas-und-reifenservice",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Fahrschule",
+      "slug": "fahrschule",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Taxi und Fahrdienst",
+      "slug": "taxi-und-fahrdienst",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Barbershop",
+      "slug": "barbershop",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Nagelstudio",
+      "slug": "nagelstudio",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Massage und Physiotherapie",
+      "slug": "massage-und-physiotherapie",
+      "status": "inaktiv",
+      "grund": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Arztpraxis",
+      "slug": "arztpraxis",
+      "status": "inaktiv",
+      "grund": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Zahnarzt",
+      "slug": "zahnarzt",
+      "status": "inaktiv",
+      "grund": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Heilpraktiker",
+      "slug": "heilpraktiker",
+      "status": "inaktiv",
+      "grund": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Tierarzt und Hundeschule",
+      "slug": "tierarzt-und-hundeschule",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Imbiss und Döner",
+      "slug": "imbiss-und-doener",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Catering",
+      "slug": "catering",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Hochzeitslocation und Eventlocation",
+      "slug": "hochzeitslocation-und-eventlocation",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "DJ und Eventservice",
+      "slug": "dj-und-eventservice",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Hausverwaltung",
+      "slug": "hausverwaltung",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Steuerberater",
+      "slug": "steuerberater",
+      "status": "inaktiv",
+      "grund": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Rechtsanwalt",
+      "slug": "rechtsanwalt",
+      "status": "inaktiv",
+      "grund": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Versicherungsmakler",
+      "slug": "versicherungsmakler",
+      "status": "inaktiv",
+      "grund": "Berufsrechtlich sensible Branche: erst mit geprüften Hinweisen zum Berufs- und Werberecht veröffentlichen."
+    },
+    {
+      "name": "Nachhilfe",
+      "slug": "nachhilfe",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Optiker",
+      "slug": "optiker",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Reisebüro und Tourenanbieter",
+      "slug": "reisebuero-und-tourenanbieter",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Bauunternehmen und Trockenbau",
+      "slug": "bauunternehmen-und-trockenbau",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Solar und Photovoltaik",
+      "slug": "solar-und-photovoltaik",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Florist",
+      "slug": "florist",
+      "status": "inaktiv",
+      "grund": "Noch kein eigener, geprüfter Inhalt. Wird erst veröffentlicht, wenn ein einzigartiger Text vorliegt."
+    },
+    {
+      "name": "Elektriker",
+      "slug": "elektriker",
+      "status": "aktiv",
+      "woerter": 630,
+      "grund": ""
+    },
+    {
+      "name": "Sanitär und Heizung",
+      "slug": "sanitaer-und-heizung",
+      "status": "aktiv",
+      "woerter": 575,
+      "grund": ""
+    },
+    {
+      "name": "Maler und Lackierer",
+      "slug": "maler-und-lackierer",
+      "status": "aktiv",
+      "woerter": 554,
+      "grund": ""
+    },
+    {
+      "name": "Dachdecker",
+      "slug": "dachdecker",
+      "status": "aktiv",
+      "woerter": 570,
+      "grund": ""
+    },
+    {
+      "name": "Fliesenleger",
+      "slug": "fliesenleger",
+      "status": "aktiv",
+      "woerter": 546,
+      "grund": ""
+    },
+    {
+      "name": "Garten- und Landschaftsbau",
+      "slug": "garten-und-landschaftsbau",
+      "status": "aktiv",
+      "woerter": 527,
+      "grund": ""
+    },
+    {
+      "name": "Gebäudereinigung",
+      "slug": "gebaeudereinigung",
+      "status": "aktiv",
+      "woerter": 549,
+      "grund": ""
+    },
+    {
+      "name": "Entrümpelung",
+      "slug": "entruempelung",
+      "status": "aktiv",
+      "woerter": 545,
+      "grund": ""
+    },
+    {
+      "name": "Umzugsunternehmen",
+      "slug": "umzugsunternehmen",
+      "status": "aktiv",
+      "woerter": 530,
+      "grund": ""
+    },
+    {
+      "name": "Hausmeisterservice",
+      "slug": "hausmeisterservice",
+      "status": "aktiv",
+      "woerter": 518,
+      "grund": ""
+    },
+    {
+      "name": "Schlüsseldienst",
+      "slug": "schluesseldienst",
+      "status": "aktiv",
+      "woerter": 532,
+      "grund": ""
+    },
+    {
+      "name": "Autowerkstatt",
+      "slug": "autowerkstatt",
+      "status": "aktiv",
+      "woerter": 542,
+      "grund": ""
+    },
+    {
+      "name": "Fahrzeugaufbereitung",
+      "slug": "fahrzeugaufbereitung",
+      "status": "aktiv",
+      "woerter": 555,
+      "grund": ""
+    },
+    {
+      "name": "Friseur",
+      "slug": "friseur",
+      "status": "aktiv",
+      "woerter": 555,
+      "grund": ""
+    },
+    {
+      "name": "Kosmetikstudio",
+      "slug": "kosmetikstudio",
+      "status": "aktiv",
+      "woerter": 549,
+      "grund": ""
+    },
+    {
+      "name": "Restaurant",
+      "slug": "restaurant",
+      "status": "aktiv",
+      "woerter": 530,
+      "grund": ""
+    },
+    {
+      "name": "Café und Bäckerei",
+      "slug": "cafe-und-baeckerei",
+      "status": "aktiv",
+      "woerter": 538,
+      "grund": ""
+    },
+    {
+      "name": "Fotograf",
+      "slug": "fotograf",
+      "status": "aktiv",
+      "woerter": 548,
+      "grund": ""
+    },
+    {
+      "name": "Immobilienmakler",
+      "slug": "immobilienmakler",
+      "status": "aktiv",
+      "woerter": 530,
+      "grund": ""
+    },
+    {
+      "name": "Fitnessstudio und Personal Trainer",
+      "slug": "fitnessstudio-und-personal-trainer",
+      "status": "aktiv",
+      "woerter": 548,
+      "grund": ""
+    }
+  ]
+}
