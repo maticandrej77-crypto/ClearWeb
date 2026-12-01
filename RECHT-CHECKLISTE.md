@@ -26,6 +26,8 @@
 - [ ] Sitzungs-Cookie beim Formular (Rate-Limit) – in der Datenschutzerklärung beschrieben, Formulierung prüfen.
 - [ ] Cookie-Hinweis ist aktiv (gleichwertiges Ablehnen, keine vorausgewählten Haken, jederzeit änderbar). Wenn später Statistik oder externe Medien dazukommen: Dienste erst nach Einwilligung laden und Datenschutzerklärung ergänzen.
 
+- [ ] **Formspree (USA):** Auftragsverarbeitungsvertrag (DPA) von Formspree abschließen/prüfen, Grundlage der USA-Übermittlung klären und in der Datenschutzerklärung „Angabe folgt“ ersetzen.
+
 ## Verträge mit Kunden
 - [ ] **AGB** sind ausformuliert (kostenloser Entwurf, Zahlung nach Abnahme, Nutzungsrechte, Haftung) – vor Verwendung anwaltlich prüfen lassen, v. a. wegen Sitz außerhalb der EU.
 - [ ] **Widerrufsbelehrung** nach gesetzlichem Muster inkl. Muster-Formular ist eingebaut – prüfen lassen.

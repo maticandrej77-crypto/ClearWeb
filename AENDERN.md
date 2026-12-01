@@ -35,7 +35,8 @@ Am einfachsten: Projektordner als ZIP an Claude schicken, sagen was geändert we
 | Logo | Originale in `src/assets/logo-quelle/`, dann `python3 tools/bilder-vorbereiten.py` | |
 | Vorschaubilder für Social Media | `node build.js && node tools/og-bilder.js && node build.js` | braucht Playwright |
 | .htaccess (Weiterleitungen, Header) | `src/server/htaccess.txt` | nach Änderung unbedingt testen |
-| Kontaktformular-Logik | `src/server/kontakt-senden.php` | Empfänger/Absender werden automatisch eingesetzt |
+| Formular-Versand | `src/data/site.config.json` → `FORMULAR_ZIEL` (`"formspree"` oder `"php"`), `FORMSPREE_ENDPOINT` | Standard: Formspree (funktioniert überall, auch bei Netlify). Bei `"php"` wird `kontakt-senden.php` auf IONOS genutzt – dann den Formspree-Absatz in der Datenschutzerklärung entfernen. |
+| Kontaktformular-Logik (nur PHP-Variante) | `src/server/kontakt-senden.php` | Empfänger/Absender werden automatisch eingesetzt |
 | Cookie-Banner einschalten | `CONSENT_AKTIV: true` | erst nötig, wenn Statistik oder externe Medien dazukommen |
 
 ## Platzhalter-Schreibweise in Texten

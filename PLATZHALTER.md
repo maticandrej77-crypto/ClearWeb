@@ -14,6 +14,7 @@ Zusätzlich gibt es Schalter in `site.config.json`, die bestätigt werden müsse
 | Platzhalter | Fundstellen (Datei:Zeile) |
 |---|---|
 | ` Angabe folgt nach Gewerbeanmeldung` | src/data/site.config.json:6 |
+| ` Angabe folgt nach Prüfung des Formspree-Auftragsvera` | src/seiten/datenschutz.html:35 |
 | ` Angabe folgt nach der Anmeldung` | src/data/site.config.json:25 |
 | ` Angabe folgt` | src/data/site.config.json:20<br>src/seiten/datenschutz.html:26 |
 | ` Angaben mit „Angabe folgt“ ersetzen und das Impressum rechtlich p` | src/seiten/impressum.html:12 |

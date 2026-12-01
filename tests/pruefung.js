@@ -252,18 +252,23 @@ async function funktion(browser) {
   pruefe('Seite ohne JavaScript vollständig lesbar (Pakete + FAQ im HTML)', (await np.locator('.paket').count()) === 3 && (await np.locator('.faq__item').count()) > 3);
   await nojs.close();
 
-  // Vorschau (Netlify): Demo-Modus
+  // Vorschau (Netlify) mit Formspree – Anfrage wird abgefangen, nichts geht an das echte Formspree
   const pv = await browser.newContext();
   const pp = await pv.newPage();
-  const fremd = [];
-  pp.on('request', (r) => { if (/kontakt-senden/.test(r.url())) fremd.push(r.url()); });
+  let fsAnfrage = null;
+  await pp.route('https://formspree.io/**', async (route) => { fsAnfrage = route.request(); await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"next":"/thanks"}' }); });
   await pp.goto(PREVIEW + '/kontakt/', { waitUntil: 'networkidle' });
-  pruefe('Vorschau: Demo-Hinweis sichtbar', await pp.isVisible('[data-demo-hinweis]'));
-  await pp.fill('#f-name', 'Vorschau'); await pp.fill('#f-email', 'v@example.org'); await pp.fill('#f-nachricht', 'Nur ein Test in der Vorschau.'); await pp.check('#f-datenschutz');
-  await pp.click('[data-senden]');
-  await warte(300);
-  pruefe('Vorschau: Absenden zeigt „Vorschau: … nicht versendet“ + WhatsApp', (await pp.textContent('[data-status]')).includes('nicht versendet') && (await pp.locator('[data-status] a[href*="wa.me"]').count()) === 1);
-  pruefe('Vorschau: keine Anfrage an PHP', fremd.length === 0);
+  pruefe('Formspree: Formular zeigt auf https://formspree.io/f/xzernrwe (POST)', (await pp.getAttribute('[data-hauptformular]', 'action')) === 'https://formspree.io/f/xzernrwe' && (await pp.getAttribute('[data-hauptformular]', 'method')) === 'post');
+  pruefe('Formspree: Honeypot heißt _gotcha', (await pp.locator('[data-hauptformular] input[name="_gotcha"]').count()) === 1);
+  await pp.click('[data-hauptformular] .auswahl__kopf');
+  await pp.check('[data-hauptformular] input[value="website"]', { force: true });
+  await pp.fill('#f-name', 'Formspree Test'); await pp.fill('#f-email', 'fs@example.org'); await pp.fill('#f-telefon', '0151 999'); await pp.fill('#f-nachricht', 'Testanfrage über Formspree.'); await pp.check('#f-datenschutz');
+  await pp.click('[data-hauptformular] [data-senden]');
+  await pp.waitForSelector('[data-hauptformular] .formular__status.ist-ok, [data-hauptformular] .formular__status.ist-fehler', { timeout: 8000 });
+  const fsBody = fsAnfrage ? fsAnfrage.postData() || '' : '';
+  pruefe('Formspree: Erfolgsmeldung ohne Seitenwechsel', await pp.isVisible('[data-hauptformular] .ist-ok'));
+  pruefe('Formspree: Betreff, E-Mail (Reply-To), Leistungen, Telefon werden gesendet', /Neue Anfrage über die Website: Website, unbegrenzte Seiten/.test(fsBody) && fsBody.includes('fs@example.org') && fsBody.includes('0151 999') && fsBody.includes('name="Leistungen"'), fsBody.slice(0, 300));
+  pruefe('Formspree: interne Felder (token, kurzform) werden nicht gesendet', !/name="token"|name="kurzform"/.test(fsBody));
   const pr = await (await pv.request.get(PREVIEW + '/robots.txt')).text();
   pruefe('Vorschau: robots.txt Disallow + noindex-Meta', /Disallow: \//.test(pr) && /noindex, nofollow/.test(await (await pv.request.get(PREVIEW + '/')).text()));
   await pv.close();

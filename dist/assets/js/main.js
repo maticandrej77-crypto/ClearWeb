@@ -343,11 +343,37 @@
     }
     tokenGeholt.then(function (d) { if (d && d.token) feld.value = d.token; });
   };
+  // Formspree: lesbare Feldnamen, Betreff und gewählte Leistungen als Text
+  var fuerFormspree = function (formular, roh) {
+    var namen = { name: 'Name', telefon: 'Telefon', branche: 'Branche', nachricht: 'Nachricht', website_url: 'Website', quelle: 'Quelle', datenschutz: 'Datenschutz bestätigt' };
+    var aus = new FormData();
+    var gewaehlt = $$('input[name="leistungen[]"]', formular).filter(function (i) { return i.type === 'hidden' || i.checked; }).map(function (i) {
+      if (i.type === 'hidden') return i.value === 'check' ? 'Website-Check' : i.value;
+      var sp = i.closest('.wahl').querySelector('span'); return sp.childNodes[0].textContent.trim();
+    });
+    var seite = document.documentElement.lang === 'en' ? 'EN' : 'DE';
+    var web = (roh.get('website_url') || '').toString().trim();
+    var betreff = gewaehlt.indexOf('Website-Check') > -1 && web ? 'Website-Check: ' + web : 'Neue Anfrage über die Website: ' + (gewaehlt.join(', ') || 'Allgemein');
+    aus.append('_subject', betreff.slice(0, 150));
+    aus.append('email', (roh.get('email') || '').toString());
+    aus.append('Leistungen', gewaehlt.join(', ') || 'Nicht angegeben');
+    roh.forEach(function (v, k) {
+      if (k === 'email' || k === 'token' || k === 'kurzform' || k === 'sprache' || k === 'leistungen[]') return;
+      if (k === '_gotcha') { aus.append('_gotcha', v); return; }
+      if (v === '' || v === null) return;
+      aus.append(namen[k] || k, v);
+    });
+    aus.append('Sprache der Seite', seite);
+    aus.append('Seite', location.pathname);
+    return aus;
+  };
+
   $$('[data-formular]').forEach(function (formular) {
-    var demo = formular.getAttribute('data-demo') === 'true' || body.getAttribute('data-demo') === 'true';
+    var formspree = formular.getAttribute('data-formspree') === 'true';
+    var demo = !formspree && (formular.getAttribute('data-demo') === 'true' || body.getAttribute('data-demo') === 'true');
     var status = $('[data-status]', formular);
     var senden = $('[data-senden]', formular);
-    if (!demo) holeToken(formular);
+    if (!demo && !formspree) holeToken(formular);
 
     if (formular.hasAttribute('data-hauptformular')) {
       var aw = $('[data-auswahl]', formular);
@@ -397,8 +423,10 @@
       if (demo) { zeigeStatus('fehler', tx('f_demo', '<strong>Vorschau:</strong> Die Anfrage wird hier nicht versendet. Bitte schreiben Sie mir direkt:') + alternativen); return; }
       senden.disabled = true;
       var label = $('span', senden); var alt = label.textContent; label.textContent = tx('f_sendet', 'Wird gesendet …');
-      fetch(formular.getAttribute('action'), { method: 'POST', body: new FormData(formular), headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
-        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      var daten = new FormData(formular);
+      if (formspree) daten = fuerFormspree(formular, daten);
+      fetch(formular.getAttribute('action'), { method: 'POST', body: daten, headers: { 'Accept': 'application/json' }, credentials: formspree ? 'omit' : 'same-origin' })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (formspree) return { ok: r.ok && !(d && d.errors) }; return d; }); })
         .then(function (d) {
           if (d && d.ok) {
             formular.reset();

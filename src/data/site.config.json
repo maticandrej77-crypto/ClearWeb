@@ -256,5 +256,7 @@
     "referenzen": "50+",
     "zufriedenheit": "100 %",
     "entwurf_tage": "1–2"
-  }
+  },
+  "FORMULAR_ZIEL": "formspree",
+  "FORMSPREE_ENDPOINT": "https://formspree.io/f/xzernrwe"
 }

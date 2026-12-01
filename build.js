@@ -46,6 +46,8 @@ function tiefMischen(a, b) {
   for (const k of Object.keys(b)) o[k] = (a && typeof a[k] === 'object' && !Array.isArray(a[k])) ? tiefMischen(a[k], b[k]) : b[k];
   return o;
 }
+// Formular-Ziel: "formspree" (Standard, wenn Endpoint gesetzt) oder "php" (eigenes Skript auf IONOS). Für Tests: CW_FORMULAR=php
+const FORMULAR = process.env.CW_FORMULAR || (cfgDe.FORMULAR_ZIEL === 'formspree' && /^https:\/\/formspree\.io\/f\/\w+$/.test(cfgDe.FORMSPREE_ENDPOINT || '') ? 'formspree' : 'php');
 const cfgEn = tEn ? tiefMischen(cfgDe, tEn.cfg || {}) : cfgDe;
 // Aktive Sprache (wird je Seite umgeschaltet)
 let cfg = cfgDe;
@@ -678,7 +680,7 @@ function zipOrdner(ordner, zielDatei) {
 
 // ---------------------------------------------------------------- Server-Dateien
 function htaccess() {
-  return renderTpl(lies(path.join(SRC, 'server', 'htaccess.txt')), { basis: BASIS, wwwRegel: cfg.MIT_WWW ? 'www.' : '' });
+  return renderTpl(lies(path.join(SRC, 'server', 'htaccess.txt')), { basis: BASIS, wwwRegel: cfg.MIT_WWW ? 'www.' : '', formspree: FORMULAR === 'formspree' ? ' https://formspree.io' : '' });
 }
 function kontaktPhp() {
   const absender = istPlatzhalter(cfg.ABSENDER_EMAIL) ? 'noreply@' + (domainOffen ? 'example.invalid' : cfg.DOMAIN.replace(/^www\./, '')) : cfg.ABSENDER_EMAIL;
@@ -692,6 +694,7 @@ function kontaktPhp() {
 function baue() {
   const t0 = Date.now();
   console.log('Clearwebdesign Studio – Build startet …');
+  console.log('  Formular: ' + (FORMULAR === 'formspree' ? 'Formspree (' + cfgDe.FORMSPREE_ENDPOINT + ')' : 'eigenes PHP-Skript (kontakt-senden.php)'));
 
   // 1) Assets vorbereiten
   const cssRoh = lies(path.join(SRC, 'assets', 'css', 'style.css'));
@@ -742,7 +745,11 @@ function baue() {
       let html = seiteRendern(s, modus, assets);
       if (s.url === '/404.html') html = relativiere(html, s.url, BASIS);
       else html = relativiere(html, s.url);
-      if (modus.name === 'preview') {
+      if (FORMULAR === 'formspree') {
+        // Formulare gehen direkt an Formspree (funktioniert auch ohne PHP, z. B. bei Netlify)
+        html = html.replace(/action="[^"]*kontakt-senden\.php" method="post"/g, `action="${esc(cfgDe.FORMSPREE_ENDPOINT)}" method="post" data-formspree="true"`)
+          .replace(/name="firmen_webadresse"/g, 'name="_gotcha"');
+      } else if (modus.name === 'preview') {
         html = html.replace(/action="[^"]*kontakt-senden\.php" method="post"/g, 'action="#" method="get" data-demo="true"')
           .replace(/hidden data-demo-hinweis/g, 'data-demo-hinweis');
       }

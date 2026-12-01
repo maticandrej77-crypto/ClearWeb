@@ -62,6 +62,14 @@ Telefon und E-Mail. (Netlify kann kein PHP.)
 Die Seite läuft auch in einem **Unterordner** (z. B. `ihre-domain.de/neu/`): Alle Links sind relativ. Nur die Fehlerseite braucht
 den Pfad – dafür in `site.config.json` `BASIS_PFAD` auf `"/neu/"` setzen und neu bauen.
 
+## Kontaktformular über Formspree
+
+Alle Formulare (Kontakt, Website-Check, Kurzanfrage) senden an Formspree: `https://formspree.io/f/xzernrwe`. Das funktioniert bei Netlify und bei IONOS, ganz ohne PHP.
+
+1. Beim **ersten** Absenden schickt Formspree eine Bestätigungs-E-Mail an die hinterlegte Adresse – einmal bestätigen, danach kommen alle Anfragen an.
+2. Empfehlung im Formspree-Dashboard: unter „Settings“ die eigene Domain (und die Netlify-Adresse) als erlaubte Domain eintragen, reCAPTCHA aus lassen (die Seite hat einen eigenen Spam-Schutz und lädt keine Google-Skripte).
+3. Ohne JavaScript zeigt Formspree nach dem Absenden seine eigene Danke-Seite, mit JavaScript erscheint die Bestätigung direkt im Formular.
+
 ## 3. Fehlerhilfe
 
 | Problem | Lösung |
