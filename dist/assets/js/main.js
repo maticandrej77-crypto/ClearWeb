@@ -341,6 +341,22 @@
     });
   }
 
+  /* ---------- Sprachhinweis (nur wenn eine englische Version existiert; keine automatische Weiterleitung) ---------- */
+  var alt = document.querySelector('link[rel="alternate"][hreflang="en"]');
+  if (alt && /^en\b/i.test(navigator.language || '') && !/^en/i.test(doc.lang)) {
+    var weg = false;
+    try { weg = sessionStorage.getItem('cw-sprache') === 'nein'; } catch (e) {}
+    if (!weg) {
+      var box = document.createElement('div');
+      box.className = 'sprachhinweis';
+      box.setAttribute('role', 'region');
+      box.setAttribute('aria-label', 'Language');
+      box.innerHTML = '<a href="' + alt.getAttribute('href') + '" hreflang="en" lang="en">This page is also available in English</a><button type="button" aria-label="Schließen">×</button>';
+      box.querySelector('button').addEventListener('click', function () { box.remove(); try { sessionStorage.setItem('cw-sprache', 'nein'); } catch (e) {} });
+      body.appendChild(box);
+    }
+  }
+
   /* ---------- Consent-Modul (nur aktiv, wenn CONSENT_AKTIV=true) ---------- */
   if (body.getAttribute('data-consent') === 'true') {
     var banner = $('[data-consent-banner]');

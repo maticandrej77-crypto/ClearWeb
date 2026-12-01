@@ -377,7 +377,7 @@ function renderRatgeber(s) {
   const tocHtml = `<nav class="toc" aria-label="Inhaltsverzeichnis"><p class="toc__titel">Inhalt</p><ol>${toc.map((x) => `<li><a href="#${x.id}">${esc(x.text)}</a></li>`).join('')}</ol></nav>`;
   const datum = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
   return `<header class="seitenkopf seitenkopf--artikel">
-  <div class="wrap wrap--schmal">
+  <div class="wrap">
     <p class="eyebrow">Ratgeber</p>
     <h1 class="text-reveal">${esc(m.h1)}</h1>
     <p class="lead">${m.lead}</p>

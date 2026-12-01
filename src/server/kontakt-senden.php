@@ -153,7 +153,7 @@ $_SESSION['zeiten'] = $verlauf;
 
 if (TEST_MODUS || getenv('CW_TEST_MAIL')) {
     $ausgabe = getenv('CW_TEST_MAIL') ?: 'php://stderr';
-    file_put_contents($ausgabe, json_encode(['an' => EMPFAENGER, 'betreff' => $betreff, 'header' => $header, 'text' => $text], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . "\n", FILE_APPEND);
+    file_put_contents($ausgabe, json_encode(['an' => EMPFAENGER, 'betreff' => $betreff, 'header' => $header, 'text' => $text], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . "\n", FILE_APPEND);
     antwort(true);
 }
 

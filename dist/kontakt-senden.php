@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 const EMPFAENGER   = 'clearwebdesignstudio@gmail.com';
 const ABSENDER     = 'noreply@example.invalid';
-const GEHEIM       = '36a4a1f5ec2a91addd8d9494107fd8417a8563d38d489a05';      // zufälliger Schlüssel nur für das Zeit-Token, kein Passwort
+const GEHEIM       = 'a8580ad679658103fda5e252e644c1f6dcf321ec80d4d009';      // zufälliger Schlüssel nur für das Zeit-Token, kein Passwort
 const MIN_SEKUNDEN = 4;                 // schneller kann ein Mensch das Formular nicht ausfüllen
 const MAX_ALTER    = 7200;              // Token ist 2 Stunden gültig
 const MAX_PRO_SITZUNG = 3;              // höchstens 3 Anfragen …
@@ -153,7 +153,7 @@ $_SESSION['zeiten'] = $verlauf;
 
 if (TEST_MODUS || getenv('CW_TEST_MAIL')) {
     $ausgabe = getenv('CW_TEST_MAIL') ?: 'php://stderr';
-    file_put_contents($ausgabe, json_encode(['an' => EMPFAENGER, 'betreff' => $betreff, 'header' => $header, 'text' => $text], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . "\n", FILE_APPEND);
+    file_put_contents($ausgabe, json_encode(['an' => EMPFAENGER, 'betreff' => $betreff, 'header' => $header, 'text' => $text], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . "\n", FILE_APPEND);
     antwort(true);
 }
 
