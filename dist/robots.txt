@@ -1,3 +1,6 @@
-# Go-live-Schutz aktiv: Diese Website ist noch nicht zur Indexierung freigegeben.
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /kontakt/danke/
+Disallow: /kontakt/fehler/
+
+Sitemap: https://clearwebstudio.de/sitemap.xml

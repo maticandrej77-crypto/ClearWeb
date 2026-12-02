@@ -200,7 +200,8 @@
   "SHOW_TEAMFOTO": false,
   "CONSENT_AKTIV": true,
   "CONSENT_VERSION": "1",
-  "GO_LIVE": false,
+  "GO_LIVE": true,
+  "INDEXIERUNG_ERZWINGEN": true,
   "IMPRESSUM_BESTAETIGT": false,
   "GEWERBE_STATUS_BESTAETIGT": false,
   "SPRACHEN": [

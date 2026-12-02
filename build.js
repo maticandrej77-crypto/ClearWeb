@@ -727,7 +727,9 @@ function baue() {
   for (const s of seiten) probeHtml[s.url] = seiteRendern(s, probe, assets);
   setzeSprache('de');
   const golive = pruefeGoLive(cfg, probeHtml);
-  const indexierbar = golive.indexierbar;
+  // Inhaber-Entscheidung: Freigabe trotz offener Punkte (GO_LIVE + INDEXIERUNG_ERZWINGEN)
+  const erzwungen = !golive.indexierbar && cfg.GO_LIVE === true && cfg.INDEXIERUNG_ERZWINGEN === true;
+  const indexierbar = golive.indexierbar || erzwungen;
 
   // 4) Beide Ausgaben schreiben
   const modi = [
@@ -792,7 +794,10 @@ function baue() {
   const aktiv = branchenBericht.filter((b) => b.status === 'aktiv');
   console.log(`  Branchenseiten aktiv: ${aktiv.length}, nicht veröffentlicht: ${branchenBericht.length - aktiv.length}` + (maxPaar ? ` (höchste Ähnlichkeit ${(maxPaar.w * 100).toFixed(1)} %: ${maxPaar.a} / ${maxPaar.b})` : ''));
   console.log('');
-  if (indexierbar) console.log('  GO-LIVE: aktiv. Die Live-Version ist für Suchmaschinen freigegeben.');
+  if (erzwungen) {
+    console.log('  GO-LIVE ERZWUNGEN (INDEXIERUNG_ERZWINGEN=true): freigegeben, obwohl noch offen ist:');
+    for (const p of golive.offen) console.log('   - ' + p);
+  } else if (indexierbar) console.log('  GO-LIVE: aktiv. Die Live-Version ist für Suchmaschinen freigegeben.');
   else {
     console.log(`  GO-LIVE-SCHUTZ aktiv: dist/ bleibt auf noindex.${cfg.GO_LIVE ? ' (GO_LIVE=true, aber es fehlt noch etwas)' : ''}`);
     console.log('  Noch offen:');

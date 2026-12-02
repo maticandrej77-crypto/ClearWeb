@@ -20,6 +20,11 @@ const pruefe = (n, b, i = '') => { if (b) { ok++; console.log('  ✓ ' + n); } e
 function kopie() {
   const ziel = fs.mkdtempSync(path.join(os.tmpdir(), 'cw-golive-'));
   for (const e of ['build.js', 'src', 'tools', 'package.json']) fs.cpSync(path.join(ROOT, e), path.join(ziel, e), { recursive: true });
+  // Szenarien starten immer vom gesperrten Zustand, unabhängig von der aktuellen Live-Einstellung
+  const cp = path.join(ziel, 'src', 'data', 'site.config.json');
+  const c = JSON.parse(fs.readFileSync(cp, 'utf8'));
+  Object.assign(c, { GO_LIVE: false, INDEXIERUNG_ERZWINGEN: false });
+  fs.writeFileSync(cp, JSON.stringify(c, null, 2));
   return ziel;
 }
 function bauen(dir) { return execFileSync(process.execPath, ['build.js'], { cwd: dir, encoding: 'utf8' }); }
@@ -31,6 +36,21 @@ bauen(d);
 pruefe('GO_LIVE=false: noindex auf der Startseite', /content="noindex, nofollow"/.test(lies(d, 'index.html')));
 pruefe('GO_LIVE=false: robots.txt Disallow: /', /Disallow: \/\s*$/m.test(lies(d, 'robots.txt')));
 pruefe('GO_LIVE=false: keine sitemap.xml', !fs.existsSync(path.join(d, 'dist', 'sitemap.xml')));
+fs.rmSync(d, { recursive: true, force: true });
+
+// Szenario 1b: Inhaber erzwingt die Freigabe trotz offener Punkte
+d = kopie();
+{
+  const cp = path.join(d, 'src', 'data', 'site.config.json');
+  const c = JSON.parse(fs.readFileSync(cp, 'utf8'));
+  Object.assign(c, { GO_LIVE: true, INDEXIERUNG_ERZWINGEN: true });
+  fs.writeFileSync(cp, JSON.stringify(c, null, 2));
+  const out = bauen(d);
+  pruefe('Erzwungen: index auf der Startseite', /content="index, follow/.test(lies(d, 'index.html')));
+  pruefe('Erzwungen: sitemap.xml vorhanden', fs.existsSync(path.join(d, 'dist', 'sitemap.xml')));
+  pruefe('Erzwungen: Build warnt mit offenen Punkten', /GO-LIVE ERZWUNGEN/.test(out) && /Impressum: noch/.test(out));
+  pruefe('Erzwungen: Vorschau bleibt noindex', /content="noindex, nofollow"/.test(fs.readFileSync(path.join(d, 'dist-preview', 'index.html'), 'utf8')));
+}
 fs.rmSync(d, { recursive: true, force: true });
 
 // Szenario 2

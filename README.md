@@ -119,3 +119,9 @@ sind deutlich realistischer als „Webdesign“ allein. Was nach dem Livegang zu
 - Keine externen Ressourcen, kein Tracking, keine Fremd-Cookies; beim Seitenaufruf gehen keine Anfragen an fremde Server.
 - Das Formular speichert nichts auf dem Server und keine IP-Adressen. Spam-Schutz: Honeypot, Zeitsperre, Rate-Limit über eine kurze Sitzung.
 - In diesem Projekt stehen **keine Passwörter oder Zugangsdaten**. Bitte auch keine hineinschreiben.
+
+## Freigabe trotz offener Punkte (Entscheidung des Inhabers)
+
+`GO_LIVE: true` **und** `INDEXIERUNG_ERZWINGEN: true` in `site.config.json` geben die Live-Version für Suchmaschinen frei, auch wenn
+Impressum/Datenschutz noch Platzhalter enthalten. Der Build listet die offenen Punkte trotzdem als Warnung auf. Zurück zum Schutz:
+`INDEXIERUNG_ERZWINGEN` auf `false` setzen und neu bauen.
