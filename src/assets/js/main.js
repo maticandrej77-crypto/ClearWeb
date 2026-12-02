@@ -447,11 +447,19 @@
   if (kurz) {
     var darf = !/\/(kontakt|impressum|datenschutz|agb|widerruf|contact|legal-notice|privacy)\//.test(location.pathname);
     try { var zuletztGez = parseInt(localStorage.getItem('cw-kurz-zeit') || '0', 10); if (Date.now() - zuletztGez < 7 * 864e5 || localStorage.getItem('cw-kurz') === 'gesendet') darf = false; } catch (e) {}
-    var vorher = null;
+    // Zum Testen: Adresse mit ?kurz=1 öffnen → Fenster erscheint nach 2 Sekunden, unabhängig von der 7-Tage-Sperre
+    var testModus = /[?&]kurz=1(&|$)/.test(location.search);
+    if (testModus) darf = true;
+    var vorher = null, wiederholung = null;
     var zeigeKurz = function () {
       if (!darf || !kurz.hidden) return;
-      var banner = $('[data-consent-banner]'); if (banner && !banner.hidden) return;
-      if ($('.lightbox') && !$('.lightbox').hidden) return;
+      var banner = $('[data-consent-banner]');
+      var blockiert = (banner && !banner.hidden) || ($('.lightbox') && !$('.lightbox').hidden);
+      if (blockiert) {
+        // Cookie-Hinweis oder Bildansicht ist offen: später erneut versuchen statt das Fenster ganz zu verlieren
+        if (!wiederholung) wiederholung = setInterval(function () { var b = $('[data-consent-banner]'); if (!(b && !b.hidden) && !($('.lightbox') && !$('.lightbox').hidden)) { clearInterval(wiederholung); wiederholung = null; setTimeout(zeigeKurz, 1500); } }, 1000);
+        return;
+      }
       darf = false;
       try { localStorage.setItem('cw-kurz-zeit', String(Date.now())); } catch (e) {}
       vorher = document.activeElement;
@@ -463,7 +471,20 @@
     kurz.addEventListener('click', function (e) { if (e.target === kurz) schliesseKurz(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !kurz.hidden) schliesseKurz(); });
     document.addEventListener('mouseout', function (e) { if (!e.relatedTarget && e.clientY <= 0) zeigeKurz(); });
-    if (!feinerZeiger) setTimeout(zeigeKurz, 45000);
+    if (testModus) setTimeout(zeigeKurz, 2000);
+    else if (!feinerZeiger) {
+      // Handy/Tablet: nach 45 Sekunden – oder früher, wenn jemand nach dem Lesen schnell nach oben wischt (typisch vor dem Verlassen)
+      setTimeout(zeigeKurz, 45000);
+      var tiefste = 0, letzteY = window.scrollY, letzteZeit = Date.now();
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY, jetzt = Date.now();
+        var hoehe = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        tiefste = Math.max(tiefste, y / hoehe);
+        var dt = jetzt - letzteZeit;
+        if (dt > 0 && dt < 600 && letzteY - y > window.innerHeight * 0.8 && tiefste > 0.35) zeigeKurz();
+        if (dt >= 150) { letzteY = y; letzteZeit = jetzt; }
+      }, { passive: true });
+    }
     window.cwKurzanfrage = zeigeKurz;
   }
 

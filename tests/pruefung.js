@@ -35,20 +35,30 @@ async function funktion(browser) {
   const page = await ctx.newPage();
 
   // Alle Seiten erreichbar, noindex aktiv (GO_LIVE=false)
-  let alle200 = true, alleNoindex = true, telWa = true;
+  const cfgT = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'data', 'site.config.json'), 'utf8'));
+  const frei = cfgT.GO_LIVE === true && cfgT.INDEXIERUNG_ERZWINGEN === true; // vom Inhaber freigegeben
+  let alle200 = true, alleNoindex = true, alleIndex = true, telWa = true;
   for (const s of seiten) {
     const r = await ctx.request.get(LIVE + s.url, { maxRedirects: 0 });
     if (r.status() !== 200) { alle200 = false; log.push(`    ${s.url} → ${r.status()}`); continue; }
     const h = await r.text();
     if (!/<meta name="robots" content="noindex, nofollow">/.test(h)) alleNoindex = false;
+    const sollGesperrt = s.index === false || /\/(kontakt\/(danke|fehler)|en\/contact\/(thank-you|error))\/|404/.test(s.url);
+    if (!sollGesperrt && !/<meta name="robots" content="index, follow/.test(h)) alleIndex = false;
     if (!h.includes('href="tel:+4917662524849"') || !h.includes('href="https://wa.me/4917662524849"')) telWa = false;
   }
   pruefe(`Alle ${seiten.length} Seiten liefern HTTP 200`, alle200);
-  pruefe('GO-LIVE-Schutz: jede Seite hat noindex, nofollow', alleNoindex);
+  if (frei) pruefe('Freigegeben: Seiten haben index, follow', alleIndex);
+  else pruefe('GO-LIVE-Schutz: jede Seite hat noindex, nofollow', alleNoindex);
   pruefe('WhatsApp- (wa.me/4917662524849) und Telefon-Link (tel:+4917662524849) auf jeder Seite', telWa);
   const robots = await (await ctx.request.get(LIVE + '/robots.txt')).text();
-  pruefe('robots.txt sperrt alles (Disallow: /)', /Disallow: \/\s*$/m.test(robots));
-  pruefe('keine sitemap.xml solange nicht freigegeben', (await ctx.request.get(LIVE + '/sitemap.xml')).status() === 404);
+  if (frei) {
+    pruefe('robots.txt erlaubt Crawling und nennt die Sitemap', /Allow: \/\s*$/m.test(robots) && /Sitemap: https:\/\/clearwebstudio\.de\/sitemap\.xml/.test(robots));
+    pruefe('sitemap.xml erreichbar', (await ctx.request.get(LIVE + '/sitemap.xml')).status() === 200);
+  } else {
+    pruefe('robots.txt sperrt alles (Disallow: /)', /Disallow: \/\s*$/m.test(robots));
+    pruefe('keine sitemap.xml solange nicht freigegeben', (await ctx.request.get(LIVE + '/sitemap.xml')).status() === 404);
+  }
   pruefe('llms.txt vorhanden', (await ctx.request.get(LIVE + '/llms.txt')).status() === 200);
   const r404 = await ctx.request.get(LIVE + '/gibt-es-nicht/');
   pruefe('eigene 404-Seite mit Status 404', r404.status() === 404 && (await r404.text()).includes('Diese Seite gibt es leider nicht'));
