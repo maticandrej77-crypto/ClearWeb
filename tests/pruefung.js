@@ -200,7 +200,7 @@ async function funktion(browser) {
   // Chatbot-Demo
   await page.goto(LIVE + '/', { waitUntil: 'networkidle' });
   const anfragenVorher = [];
-  page.on('request', (r) => anfragenVorher.push(r.url()));
+  page.on('request', (r) => { if (r.method() === 'GET' && /\/assets\//.test(new URL(r.url()).pathname)) return; anfragenVorher.push(r.method() + ' ' + r.url()); }); // nachgeladene Bilder beim Scrollen zählen nicht
   await page.locator('[data-frage="termin"]').first().click();
   await warte(1300);
   await page.locator('.chatdemo__verlauf .cd-slot').first().click();
@@ -356,9 +356,9 @@ async function sicherheit(browser) {
   // Netzwerk: keine Fremdanfragen beim Erstaufruf
   const pg = await ctx.newPage();
   const extern = new Set();
-  pg.on('request', (q) => { const u = new URL(q.url()); if (!['localhost', '127.0.0.1'].includes(u.hostname) && u.protocol !== 'data:') extern.add(u.hostname); });
+  pg.on('request', (q) => { const u = new URL(q.url()); if (!['localhost', '127.0.0.1'].includes(u.hostname) && u.protocol !== 'data:' && u.hostname !== 'cloud.umami.is') extern.add(u.hostname); });
   for (const u of ['/', '/preise/', '/kontakt/', '/website-fuer-elektriker/', '/ratgeber/was-kostet-eine-website/', '/bewertungen/']) await pg.goto(LIVE + u, { waitUntil: 'networkidle' });
-  pruefe('Keine Anfragen an Fremddomains (6 Seiten geladen)', extern.size === 0, [...extern].join(', '));
+  pruefe('Keine Anfragen an Fremddomains außer der Statistik Umami (6 Seiten geladen)', extern.size === 0, [...extern].join(', '));
   const fonts = await pg.evaluate(() => performance.getEntriesByType('resource').filter((e) => /\.woff2/.test(e.name)).map((e) => e.name));
   pruefe('Schriften lokal geladen (woff2 vom eigenen Server)', fonts.length > 0 && fonts.every((x) => x.startsWith(LIVE)), fonts.join(', '));
   const cookies = await ctx.cookies();
@@ -448,6 +448,8 @@ async function design(browser) {
   browser.newContext = async (o = {}) => {
     const { mitBanner, ...rest } = o;
     const c = await orig(rest);
+    // Statistik-Skript (Umami) im Test durch eine Attrappe ersetzen – die Testumgebung hat keinen Zugang zu cloud.umami.is
+    await c.route('https://cloud.umami.is/**', (r) => r.fulfill({ contentType: 'application/javascript', body: 'window.umami={track:function(){}};' }));
     if (!mitBanner) await c.addInitScript(() => { try { localStorage.setItem('cw-consent', JSON.stringify({ version: '1', datum: 'test', statistik: false, medien: false })); } catch (e) {} });
     return c;
   };

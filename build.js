@@ -47,6 +47,8 @@ function tiefMischen(a, b) {
   return o;
 }
 // Formular-Ziel: "formspree" (Standard, wenn Endpoint gesetzt) oder "php" (eigenes Skript auf IONOS). Für Tests: CW_FORMULAR=php
+// Besucherstatistik (Umami, cookiefrei) – nur in der Live-Version und nur, wenn eine Website-ID eingetragen ist
+const UMAMI = /^[0-9a-f-]{36}$/.test(cfgDe.UMAMI_WEBSITE_ID || '') && /^https:\/\/[\w.-]+\/[\w./-]+\.js$/.test(cfgDe.UMAMI_SKRIPT || '');
 const FORMULAR = process.env.CW_FORMULAR || (cfgDe.FORMULAR_ZIEL === 'formspree' && /^https:\/\/formspree\.io\/f\/\w+$/.test(cfgDe.FORMSPREE_ENDPOINT || '') ? 'formspree' : 'php');
 const cfgEn = tEn ? tiefMischen(cfgDe, tEn.cfg || {}) : cfgDe;
 // Aktive Sprache (wird je Seite umgeschaltet)
@@ -583,7 +585,7 @@ function seiteRendern(s, modus, assets) {
 
   const ctx = {
     titel, beschreibung, robots, hreflang, og: abs(og), ogtitel: m.ogtitel || titel,
-    lang: sprache, locale: sprache === 'en' ? 'en_US' : 'de_DE', sprachschalter, jstexte: JSON.stringify(t.js || {}).replace(/</g, '\\u003c'),
+    lang: sprache, locale: sprache === 'en' ? 'en_US' : 'de_DE', sprachschalter, umami: (modus.name === 'live' && UMAMI) ? `<script defer src="${esc(cfgDe.UMAMI_SKRIPT)}" data-website-id="${esc(cfgDe.UMAMI_WEBSITE_ID)}" data-domains="${esc(cfgDe.DOMAIN)}"></script>` : '', jstexte: JSON.stringify(t.js || {}).replace(/</g, '\\u003c'),
     canonical: abs(s.url), css: assets.css, js: assets.js, thema: assets.thema, body, brotkrumen: crumbHtml,
     schema: schemaFuer(s, crumbs, titel, beschreibung),
     bodyklasse: (m.bodyklasse || '') + (s.url === '/' ? ' ist-start' : ''),
@@ -680,7 +682,7 @@ function zipOrdner(ordner, zielDatei) {
 
 // ---------------------------------------------------------------- Server-Dateien
 function htaccess() {
-  return renderTpl(lies(path.join(SRC, 'server', 'htaccess.txt')), { basis: BASIS, wwwRegel: cfg.MIT_WWW ? 'www.' : '', formspree: FORMULAR === 'formspree' ? ' https://formspree.io' : '' });
+  return renderTpl(lies(path.join(SRC, 'server', 'htaccess.txt')), { basis: BASIS, wwwRegel: cfg.MIT_WWW ? 'www.' : '', formspree: FORMULAR === 'formspree' ? ' https://formspree.io' : '', umamiSkript: UMAMI ? ' ' + new URL(cfgDe.UMAMI_SKRIPT).origin : '', umamiVerbindung: UMAMI ? ' ' + new URL(cfgDe.UMAMI_SKRIPT).origin + ' https://api-gateway.umami.dev' : '' });
 }
 function kontaktPhp() {
   const absender = istPlatzhalter(cfg.ABSENDER_EMAIL) ? 'noreply@' + (domainOffen ? 'example.invalid' : cfg.DOMAIN.replace(/^www\./, '')) : cfg.ABSENDER_EMAIL;

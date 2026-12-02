@@ -26,6 +26,7 @@
 - [ ] Sitzungs-Cookie beim Formular (Rate-Limit) – in der Datenschutzerklärung beschrieben, Formulierung prüfen.
 - [ ] Cookie-Hinweis ist aktiv (gleichwertiges Ablehnen, keine vorausgewählten Haken, jederzeit änderbar). Wenn später Statistik oder externe Medien dazukommen: Dienste erst nach Einwilligung laden und Datenschutzerklärung ergänzen.
 
+- [ ] **Umami Cloud (Besucherstatistik, cookiefrei, ohne Einwilligung):** Anbieter, Serverstandort und AVV prüfen und in der Datenschutzerklärung „Angabe folgt“ ersetzen. Prüfen lassen, ob die Nutzung ohne Einwilligung (Art. 6 Abs. 1 lit. f DSGVO / § 25 TDDDG) für diesen Fall zulässig ist – sonst `UMAMI_WEBSITE_ID` leeren oder an die Einwilligung koppeln.
 - [ ] **Formspree (USA):** Auftragsverarbeitungsvertrag (DPA) von Formspree abschließen/prüfen, Grundlage der USA-Übermittlung klären und in der Datenschutzerklärung „Angabe folgt“ ersetzen.
 
 ## Verträge mit Kunden

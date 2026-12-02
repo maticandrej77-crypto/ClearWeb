@@ -110,7 +110,7 @@ for (const s of bericht) {
   }
   // Externe Links nur per Klick (keine eingebetteten Fremdressourcen)
   for (const m of html.matchAll(/<(?:script|link|img|iframe|source)\b[^>]*(?:src|href|srcset)="(https?:\/\/[^"]+)"/g)) {
-    if (!/rel="canonical"|rel="alternate"/.test(m[0])) F(s.url, 'eingebettete Fremdressource: ' + m[1]);
+    if (!/rel="canonical"|rel="alternate"/.test(m[0]) && !/^https:\/\/cloud\.umami\.is\/script\.js$/.test(m[1])) F(s.url, 'eingebettete Fremdressource: ' + m[1]);
   }
 
   // Preise im sichtbaren Text identisch zur Konfiguration

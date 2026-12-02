@@ -8,6 +8,7 @@
   doc.classList.add('js');
   var body = document.body;
   var weniger = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var zaehle = function (name, daten) { try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, daten); } catch (e) {} };
   var feinerZeiger = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var TX = {};
   try { TX = JSON.parse(document.getElementById('cw-texte').textContent) || {}; } catch (e) {}
@@ -431,6 +432,7 @@
           if (d && d.ok) {
             formular.reset();
             $$('[data-auswahl]', formular).forEach(function (x) { if (x.aktualisiere) x.aktualisiere(); });
+            zaehle('Anfrage', { formular: (($('[name="quelle"]', formular) || {}).value || 'Formular') });
             zeigeStatus('ok', tx('f_ok', '<strong>Danke, Ihre Anfrage ist angekommen.</strong> Ich melde mich so schnell wie möglich persönlich – Ihren kostenlosen Entwurf bekommen Sie in 1–2 Tagen.'));
             try { localStorage.setItem('cw-kurz', 'gesendet'); } catch (x) {}
           } else {
@@ -440,6 +442,15 @@
         .catch(function () { zeigeStatus('fehler', tx('f_fehler', '<strong>Das hat leider nicht geklappt.</strong> Bitte schreiben Sie mir direkt:') + alternativen); })
         .then(function () { senden.disabled = false; label.textContent = alt; });
     });
+  });
+
+  /* ---------- Klicks auf WhatsApp, Telefon und E-Mail zählen (Umami, falls geladen) ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/^https:\/\/wa\.me\//.test(h)) zaehle('WhatsApp-Klick');
+    else if (/^tel:/.test(h)) zaehle('Anruf-Klick');
+    else if (/^mailto:/.test(h)) zaehle('E-Mail-Klick');
   });
 
   /* ---------- Kurzanfrage-Fenster (beim Verlassen bzw. nach einiger Zeit, höchstens 1× in 7 Tagen) ---------- */

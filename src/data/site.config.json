@@ -259,5 +259,7 @@
     "entwurf_tage": "1–2"
   },
   "FORMULAR_ZIEL": "formspree",
+  "UMAMI_WEBSITE_ID": "aafd6f60-72c7-4cad-8310-b6ebab8fad50",
+  "UMAMI_SKRIPT": "https://cloud.umami.is/script.js",
   "FORMSPREE_ENDPOINT": "https://formspree.io/f/xzernrwe"
 }

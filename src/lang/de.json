@@ -64,13 +64,13 @@
   },
   "consent": {
     "titel": "Ihre Privatsphäre",
-    "text": "Diese Website verwendet nur technisch notwendige Speicherungen. Statistik- oder Marketing-Dienste setzen wir derzeit nicht ein; sollten sie später dazukommen, werden sie nur mit Ihrer Zustimmung geladen.",
+    "text": "Diese Website verwendet nur technisch notwendige Speicherungen und eine cookiefreie, anonyme Besucherstatistik (Umami), die keine Cookies setzt und keine Personen wiedererkennt. Marketing-Dienste setzen wir nicht ein; sollten sie später dazukommen, werden sie nur mit Ihrer Zustimmung geladen. Details in der Datenschutzerklärung.",
     "alle": "Alle akzeptieren",
     "notwendig": "Nur notwendige",
     "einstellungen": "Einstellungen",
     "speichern": "Auswahl speichern",
     "kat_notwendig": "Notwendig (immer aktiv)",
-    "kat_statistik": "Statistik (derzeit nicht im Einsatz)",
+    "kat_statistik": "Statistik mit Cookies (nicht im Einsatz – unsere anonyme Statistik kommt ohne Cookies aus)",
     "kat_medien": "Externe Medien (derzeit nicht im Einsatz)"
   },
   "sprache_hinweis": "Diese Seite gibt es auch auf Englisch."

@@ -116,7 +116,7 @@ sind deutlich realistischer als „Webdesign“ allein. Was nach dem Livegang zu
 
 ## Sicherheit und Datenschutz
 
-- Keine externen Ressourcen, kein Tracking, keine Fremd-Cookies; beim Seitenaufruf gehen keine Anfragen an fremde Server.
+- Keine Fremd-Cookies, kein werbliches Tracking. Einzige externe Anfrage beim Seitenaufruf: die cookiefreie Besucherstatistik **Umami** (nur Live-Version, `UMAMI_WEBSITE_ID` in `site.config.json`; leeren = abgeschaltet). Gezählt werden Seitenaufrufe, Anfragen (Ereignis „Anfrage“) sowie Klicks auf WhatsApp, Telefon und E-Mail.
 - Das Formular speichert nichts auf dem Server und keine IP-Adressen. Spam-Schutz: Honeypot, Zeitsperre, Rate-Limit über eine kurze Sitzung.
 - In diesem Projekt stehen **keine Passwörter oder Zugangsdaten**. Bitte auch keine hineinschreiben.
 
