@@ -449,6 +449,21 @@
     else if (/^mailto:/.test(h)) zaehle('E-Mail-Klick');
   });
 
+  /* ---------- Anrufe pausiert: Klick auf Telefon-Links zeigt Hinweis auf WhatsApp ---------- */
+  var anrufHinweis = $('[data-anruf-hinweis]');
+  if (anrufHinweis && body.getAttribute('data-anruf-pause') === 'true') {
+    var anrufZurueck = null;
+    var anrufZu = function () { anrufHinweis.hidden = true; if (anrufZurueck) anrufZurueck.focus(); };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="tel:"]'); if (!a) return;
+      e.preventDefault(); anrufZurueck = a; anrufHinweis.hidden = false;
+      var w = $('a[href^="https://wa.me/"]', anrufHinweis); if (w) w.focus();
+    });
+    $$('[data-anruf-zu]', anrufHinweis).forEach(function (b) { b.addEventListener('click', anrufZu); });
+    anrufHinweis.addEventListener('click', function (e) { if (e.target === anrufHinweis) anrufZu(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !anrufHinweis.hidden) anrufZu(); });
+  }
+
   /* ---------- Kurzanfrage-Fenster ----------
      Erscheint nur bei jedem 5. Seitenaufruf, frühestens nach 12 Sekunden und erst,
      wenn ein Stück der Seite gelesen (gescrollt) wurde. Nach dem Absenden nie wieder. */
@@ -470,7 +485,7 @@
     var zeigeKurz = function () {
       if (!darf || !kurz.hidden) return;
       var banner = $('[data-consent-banner]');
-      var blockiert = (banner && !banner.hidden) || ($('.lightbox') && !$('.lightbox').hidden);
+      var blockiert = (banner && !banner.hidden) || ($('.lightbox') && !$('.lightbox').hidden) || ($('[data-anruf-hinweis]') && !$('[data-anruf-hinweis]').hidden);
       if (blockiert) {
         // Cookie-Hinweis oder Bildansicht ist offen: später erneut versuchen statt das Fenster ganz zu verlieren
         if (!wiederholung) wiederholung = setInterval(function () { var b = $('[data-consent-banner]'); if (!(b && !b.hidden) && !($('.lightbox') && !$('.lightbox').hidden)) { clearInterval(wiederholung); wiederholung = null; setTimeout(zeigeKurz, 1500); } }, 1000);

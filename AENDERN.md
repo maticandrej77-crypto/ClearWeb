@@ -35,6 +35,7 @@ Dateien, die es nicht mehr gibt, werden dort gelöscht. Dauer: etwa 1–2 Minute
 | **Neue Branchenseite** | `src/data/branchen.json` | Eintrag einer aktiven Branche kopieren, **alle Texte neu und eigenständig schreiben**, `"aktiv": true`. Der Build veröffentlicht die Seite nur, wenn sie ≥ 500 Wörter hat und keiner anderen Branchenseite zu mehr als 30 % gleicht. |
 | Bewertungs-Screenshots | Bild in `src/assets/bewertungen-quelle/`, dann `python3 tools/bilder-vorbereiten.py`, Eintrag in `src/data/bewertungen.json` | persönliche Daten vorher schwärzen! |
 | Bewertungen ein/aus | `src/data/site.config.json` → `SHOW_REVIEWS` | |
+| **Anrufe pausieren** (z. B. im Urlaub) | `src/data/site.config.json` → `ANRUF_PAUSIERT` | `true`: Klick auf die Telefonnummer zeigt einen Hinweis „Telefonisch gerade nicht erreichbar“ mit WhatsApp-Knopf. `false`: Anrufen funktioniert wieder normal. |
 | Referenzen | `src/data/referenzen.json` + `SHOW_REFERENZEN: true` | nur mit Erlaubnis der Kunden (`"erlaubnis": true`) |
 | Teamfoto | Foto als `src/assets/img/team.jpg` (800×600) + `SHOW_TEAMFOTO: true` | |
 | Menü, Buttons, Formular-Beschriftungen | `src/lang/de.json` | |

@@ -1099,3 +1099,6 @@ html[data-theme="hell"] .maus-licht { display: none; }
 
 /* Englische Seite: kurz ausblenden, während auf die deutsche Seite umgeleitet wird */
 html.cw-umleitung body { visibility: hidden; }
+/* Hinweis „Anrufe pausiert“ (nutzt die Karte der Kurzanfrage) */
+.anruf-hinweis .btn-reihe { margin-top: 4px; }
+.anruf-hinweis .anruf-hinweis__zu { color: var(--tinte); border-color: rgba(10,16,32,.2); background: transparent; }

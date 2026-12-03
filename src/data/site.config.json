@@ -13,6 +13,7 @@
   "TELEFON_INTERNATIONAL": "+49 176 62524849",
   "TELEFON_LINK": "tel:+4917662524849",
   "WHATSAPP_LINK": "https://wa.me/4917662524849",
+  "ANRUF_PAUSIERT": true,
   "EMAIL": "clearwebdesignstudio@gmail.com",
   "ABSENDER_EMAIL": "noreply@clearwebstudio.de",
   "ANSCHRIFT_IMPRESSUM": {

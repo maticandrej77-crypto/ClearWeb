@@ -62,6 +62,17 @@
 </nav>
 <a class="wa-float magnet" href="{{cfg.WHATSAPP_LINK}}" rel="noopener" aria-label="{{t.whatsapp_float}}">{{@icon whatsapp}}<span class="wa-float__text">{{t.whatsapp_float}}</span></a>
 
+{{#if cfg.ANRUF_PAUSIERT}}
+<div class="kurzanfrage anruf-hinweis" role="dialog" aria-modal="true" aria-labelledby="anruf-titel" data-anruf-hinweis hidden>
+  <div class="kurzanfrage__karte">
+    <button type="button" class="kurzanfrage__zu" aria-label="Schließen" data-anruf-zu>{{@icon close}}</button>
+    <span class="kurzanfrage__ic">{{@icon phone}}</span>
+    <p class="kurzanfrage__titel" id="anruf-titel">Telefonisch gerade nicht erreichbar</p>
+    <p class="kurzanfrage__text">Anrufe sind im Moment leider nicht möglich. Schreiben Sie uns bitte per WhatsApp – dort können Sie uns auch über einen WhatsApp-Anruf erreichen. Wir antworten so schnell wie möglich.</p>
+    <div class="btn-reihe"><a class="btn btn--primary btn--glanz" href="{{cfg.WHATSAPP_LINK}}" target="_blank" rel="noopener">{{@icon whatsapp}} Per WhatsApp schreiben</a> <button type="button" class="btn btn--ghost anruf-hinweis__zu" data-anruf-zu>Schließen</button></div>
+  </div>
+</div>
+{{/if}}
 <div class="kurzanfrage" role="dialog" aria-modal="true" aria-labelledby="kurz-titel" data-kurzanfrage hidden>
   <div class="kurzanfrage__karte">
     <button type="button" class="kurzanfrage__zu" aria-label="Schließen" data-kurz-zu>{{@icon close}}</button>
