@@ -1,0 +1,12 @@
+name: tmp umami pruefen
+on:
+  push:
+    branches: [claude/prompt-schreiben-104ewk]
+    paths: ['.github/workflows/tmp-umami.yml']
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sL https://cloud.umami.is/script.js | head -c 6000; echo; echo ====
+          for u in distinct-ids tracker-functions tracker-configuration; do echo "#### $u"; curl -sL https://umami.is/docs/$u | sed 's/<[^>]*>/ /g' | tr -s ' \n' | grep -oiE ".{0,400}(identify|distinct|session|auto-track|salt|unique).{0,400}" | head -20; done
