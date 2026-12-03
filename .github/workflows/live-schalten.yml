@@ -1,5 +1,5 @@
 # Baut die Website und lädt sie per SFTP auf den IONOS-Webspace.
-# Läuft automatisch bei jeder Änderung auf dem Branch "main" – oder per Knopf "Run workflow" unter Actions.
+# Läuft automatisch bei jeder Änderung auf dem Haupt-Branch – oder per Knopf "Run workflow" unter Actions.
 #
 # Einmalig in GitHub eintragen (Repository → Settings → Secrets and variables → Actions → New repository secret):
 #   SFTP_SERVER    z. B. access-5022040322.webspace-host.com
@@ -11,7 +11,7 @@ name: Website live schalten
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/prompt-schreiben-104ewk]
   workflow_dispatch:
 
 concurrency:
@@ -29,13 +29,14 @@ jobs:
         with:
           node-version: 22
 
+      - name: Prüfung Platzhalter-Schutz
+        run: node tests/golive-test.js
+
       - name: Website bauen
         run: node build.js
 
-      - name: Prüfungen (SEO, Platzhalter-Schutz)
-        run: |
-          node tools/check-seo.js
-          node tests/golive-test.js
+      - name: SEO-Prüfung
+        run: node tools/check-seo.js
 
       - name: Zugangsdaten vorhanden?
         env:
