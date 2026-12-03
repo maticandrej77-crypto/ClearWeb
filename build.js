@@ -684,7 +684,7 @@ function zipOrdner(ordner, zielDatei) {
 
 // ---------------------------------------------------------------- Server-Dateien
 function htaccess() {
-  return renderTpl(lies(path.join(SRC, 'server', 'htaccess.txt')), { basis: BASIS, wwwRegel: cfg.MIT_WWW ? 'www.' : '', formspree: FORMULAR === 'formspree' ? ' https://formspree.io' : '', umamiSkript: UMAMI ? ' ' + new URL(cfgDe.UMAMI_SKRIPT).origin : '', umamiVerbindung: UMAMI ? ' ' + new URL(cfgDe.UMAMI_SKRIPT).origin + ' https://api-gateway.umami.dev' : '' });
+  return renderTpl(lies(path.join(SRC, 'server', 'htaccess.txt')), { basis: BASIS, wwwRegel: cfg.MIT_WWW ? 'www.' : '', formspree: FORMULAR === 'formspree' ? ' https://formspree.io' : '', umamiSkript: UMAMI ? ' ' + new URL(cfgDe.UMAMI_SKRIPT).origin : '', umamiVerbindung: UMAMI ? ' ' + new URL(cfgDe.UMAMI_SKRIPT).origin + ' https://gateway.umami.is https://api-gateway.umami.dev' : '' });
 }
 function kontaktPhp() {
   const absender = istPlatzhalter(cfg.ABSENDER_EMAIL) ? 'noreply@' + (domainOffen ? 'example.invalid' : cfg.DOMAIN.replace(/^www\./, '')) : cfg.ABSENDER_EMAIL;
