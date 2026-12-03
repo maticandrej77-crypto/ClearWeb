@@ -157,7 +157,7 @@ async function funktion(browser) {
   pruefe('Cookie-Hinweis erscheint beim ersten Besuch', await cp.isVisible('[data-consent-banner]'));
   pruefe('Cookie-Hinweis: „Nur notwendige“ und „Alle akzeptieren“ gleichwertig (beide gleiche Klasse)', (await cp.getAttribute('[data-consent="notwendig"]', 'class')) === (await cp.getAttribute('[data-consent="alle"]', 'class')));
   await cp.click('[data-consent="notwendig"]');
-  pruefe('Cookie-Hinweis: Auswahl wird gespeichert und Hinweis verschwindet', !(await cp.isVisible('[data-consent-banner]')) && /"version":"1"/.test(await cp.evaluate(() => localStorage.getItem('cw-consent'))));
+  pruefe('Cookie-Hinweis: Auswahl wird gespeichert und Hinweis verschwindet', !(await cp.isVisible('[data-consent-banner]')) && /"version":"2"/.test(await cp.evaluate(() => localStorage.getItem('cw-consent'))));
   await cp.reload({ waitUntil: 'networkidle' });
   pruefe('Cookie-Hinweis erscheint nach Auswahl nicht erneut', !(await cp.isVisible('[data-consent-banner]')));
   await cp.click('[data-consent-oeffnen]');
@@ -479,7 +479,7 @@ async function design(browser) {
     const c = await orig(rest);
     // Statistik-Skript (Umami) im Test durch eine Attrappe ersetzen – die Testumgebung hat keinen Zugang zu cloud.umami.is
     await c.route('https://cloud.umami.is/**', (r) => r.fulfill({ contentType: 'application/javascript', body: 'window.umami={track:function(){}};' }));
-    if (!mitBanner) await c.addInitScript(() => { try { localStorage.setItem('cw-consent', JSON.stringify({ version: '1', datum: 'test', statistik: false, medien: false })); } catch (e) {} });
+    if (!mitBanner) await c.addInitScript(() => { try { localStorage.setItem('cw-consent', JSON.stringify({ version: '2', datum: 'test', statistik: false, medien: false })); } catch (e) {} });
     return c;
   };
   try {

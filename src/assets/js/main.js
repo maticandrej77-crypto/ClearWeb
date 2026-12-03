@@ -455,7 +455,7 @@
   var KURZ_JEDES = 5, KURZ_SEKUNDEN = 12, KURZ_SCROLL = 0.25;
   var kurz = $('[data-kurzanfrage]');
   if (kurz) {
-    var darf = !/\/(kontakt|impressum|datenschutz|agb|widerruf|contact|legal-notice|privacy|statistik-test)\//.test(location.pathname);
+    var darf = !/\/(kontakt|impressum|datenschutz|agb|widerruf|contact|legal-notice|privacy|statistik-test|nicht-zaehlen)\//.test(location.pathname);
     var aufrufe = 0;
     try {
       aufrufe = (parseInt(localStorage.getItem('cw-aufrufe') || '0', 10) || 0) + 1;
@@ -497,6 +497,36 @@
       window.addEventListener('scroll', beimScrollen, { passive: true });
     }
     window.cwKurzanfrage = zeigeKurz;
+  }
+
+  /* ---------- Besucherstatistik: jedes Gerät einmalig als „Neues Gerät“ zählen (nur mit Statistik-Einwilligung) ---------- */
+  var geraetZaehlen = function () {
+    try {
+      var c = JSON.parse(localStorage.getItem('cw-consent') || 'null');
+      if (!c || !c.statistik) { localStorage.removeItem('cw-geraet-gezaehlt'); return; }
+      if (localStorage.getItem('umami.disabled') || localStorage.getItem('cw-geraet-gezaehlt')) return;
+      if (!(window.umami && typeof window.umami.track === 'function')) return;
+      window.umami.track('Neues Gerät');
+      localStorage.setItem('cw-geraet-gezaehlt', new Date().toISOString().slice(0, 10));
+    } catch (e) { /* ohne Speicher keine Zählung */ }
+  };
+  window.addEventListener('load', function () { setTimeout(geraetZaehlen, 1500); setTimeout(geraetZaehlen, 6000); });
+  document.addEventListener('cw:consent', function () { setTimeout(geraetZaehlen, 300); });
+
+  /* ---------- Eigene Besuche nicht zählen (/nicht-zaehlen/) ---------- */
+  var nz = $('[data-nicht-zaehlen]');
+  if (nz) {
+    var nzStatus = $('[data-nz-status]', nz);
+    var nzZeige = function () {
+      var aus = false; try { aus = !!localStorage.getItem('umami.disabled'); } catch (e) { nzStatus.textContent = '❌ Dieser Browser erlaubt keine Speicherung (privater Modus?). Bitte im normalen Browserfenster öffnen.'; return; }
+      nzStatus.innerHTML = aus ? '✅ <strong>Dieses Gerät wird nicht gezählt.</strong> Ihre Besuche erscheinen nicht mehr in der Statistik.' : '⚠️ <strong>Dieses Gerät wird gerade mitgezählt.</strong>';
+    };
+    nz.addEventListener('click', function (e) {
+      var k = e.target.closest('[data-nz]'); if (!k) return;
+      try { if (k.getAttribute('data-nz') === 'aus') localStorage.setItem('umami.disabled', '1'); else localStorage.removeItem('umami.disabled'); } catch (x) {}
+      nzZeige();
+    });
+    nzZeige();
   }
 
   /* ---------- Prüfseite für die Besucherstatistik (/statistik-test/) ---------- */

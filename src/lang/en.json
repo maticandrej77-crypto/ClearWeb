@@ -91,13 +91,13 @@
   },
   "consent": {
     "titel": "Your privacy",
-    "text": "This website only uses technically necessary storage and a cookie-free, anonymous visitor statistic (Umami) that sets no cookies and does not recognise individuals. We do not use marketing services; if they are added later, they will only load with your consent. Details in the privacy policy.",
+    "text": "This website uses technically necessary storage and a cookie-free visitor statistic (Umami). Only with your consent (\"Analytics\") does your browser also remember that your device has already been counted, so it counts only once as a new visitor. We do not use marketing services; if they are added later, they will only load with your consent. Details in the privacy policy.",
     "alle": "Accept all",
     "notwendig": "Necessary only",
     "einstellungen": "Settings",
     "speichern": "Save selection",
     "kat_notwendig": "Necessary (always active)",
-    "kat_statistik": "Analytics with cookies (not in use – our anonymous statistic works without cookies)",
+    "kat_statistik": "Analytics: your browser remembers (without a cookie) that this device has already been counted, so each device counts only once as a new visitor",
     "kat_medien": "External media (not in use)"
   },
   "sprache_hinweis": "This page is also available in English.",

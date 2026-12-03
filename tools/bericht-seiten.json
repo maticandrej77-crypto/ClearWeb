@@ -238,6 +238,15 @@
     "datei": "src/seiten/meta-ads-fuer-unternehmen.html"
   },
   {
+    "url": "/nicht-zaehlen/",
+    "titel": "Eigene Besuche nicht zählen | Clearwebdesign Studio",
+    "beschreibung": "Interne Seite: Besuche dieses Geräts aus der Besucherstatistik ausnehmen.",
+    "keyword": "",
+    "neben": [],
+    "index": false,
+    "datei": "src/seiten/nicht-zaehlen.html"
+  },
+  {
     "url": "/one-page-website-erstellen-lassen/",
     "titel": "One-Page-Website erstellen lassen ab 299 € | Clearwebdesign",
     "beschreibung": "One-Page-Website ab 299 €: alles Wichtige auf einer Seite, für Handy optimiert, mit WhatsApp-Button. Für wen sie passt, was enthalten ist, wo die Grenzen sind.",
