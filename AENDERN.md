@@ -3,7 +3,17 @@
 Ganz einfach: **Alles wird in `src/` geändert.** Danach einmal `node build.js` ausführen – fertig sind `dist/`, `dist-preview/` und die
 beiden ZIP-Dateien. Die Ordner `dist/` und `dist-preview/` nie direkt bearbeiten, sie werden bei jedem Build überschrieben.
 
-Am einfachsten: Projektordner als ZIP an Claude schicken, sagen was geändert werden soll, neue ZIP zurückbekommen.
+## Automatisch online (seit 3. Dezember 2026)
+
+Jede Änderung, die auf GitHub im Branch `claude/prompt-schreiben-104ewk` (oder `main`) landet, geht von selbst live:
+GitHub baut die Seite (`.github/workflows/live-schalten.yml`), prüft sie und lädt `dist/` per SFTP auf den IONOS-Webspace.
+Dateien, die es nicht mehr gibt, werden dort gelöscht. Dauer: etwa 1–2 Minuten. Kein ZIP und kein CX mehr nötig.
+
+- Zugangsdaten liegen nur als GitHub-Secrets (`SFTP_SERVER`, `SFTP_BENUTZER`, `SFTP_PASSWORT`) unter
+  Settings → Secrets and variables → Actions. Ändert sich das SFTP-Passwort bei IONOS, dort `SFTP_PASSWORT` neu eintragen.
+- Status/Fehler: im Repository unter **Actions** → „Website live schalten“ (grüner Haken = online).
+- Von Hand erneut hochladen: Actions → „Website live schalten“ → „Run workflow“.
+- Schlägt eine Prüfung fehl (z. B. SEO-Fehler), wird **nichts** hochgeladen – die alte Version bleibt online.
 
 ## Häufige Änderungen
 
