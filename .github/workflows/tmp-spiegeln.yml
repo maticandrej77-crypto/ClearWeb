@@ -23,9 +23,4 @@ jobs:
           # externe Schriften/Assets der Startseite mitnehmen (Google Fonts u. ä.)
           grep -rhoE "https://(fonts\.googleapis\.com|fonts\.gstatic\.com)[^\"') ]*" . | sort -u > ../extern.txt || true
           [ -s ../extern.txt ] && wget -x -nc -e robots=off -i ../extern.txt 2>&1 | tail -2 || true
-          cd .. && cp urls.txt extern.txt spiegel/ 2>/dev/null; tar czf spiegel.tgz spiegel && ls -la spiegel.tgz
-      - uses: actions/upload-artifact@v4
-        with:
-          name: spiegel
-          path: spiegel.tgz
-          retention-days: 1
+          cd .. && cp urls.txt extern.txt spiegel/ 2>/dev/null; tar czf spiegel.tgz spiegel && ls -la spiegel.tgz && sha256sum spiegel.tgz && echo ANFANG-ARCHIV && base64 -w 76 spiegel.tgz && echo ENDE-ARCHIV
