@@ -294,15 +294,6 @@
     "datei": "src/seiten/seo-betreuung-fuer-websites.html"
   },
   {
-    "url": "/statistik-test/",
-    "titel": "Statistik-Test | Clearwebdesign Studio",
-    "beschreibung": "Interne Prüfseite für die Besucherstatistik.",
-    "keyword": "",
-    "neben": [],
-    "index": false,
-    "datei": "src/seiten/statistik-test.html"
-  },
-  {
     "url": "/ueber-uns/",
     "titel": "Über uns: Andrej Matic & Clearwebdesign Studio",
     "beschreibung": "Andrej Matic programmiert seit Jahren Websites und KI-Systeme: über 50 Projekte, 100 % zufriedene Kunden, viele Empfehlungen. Persönlich, 24/7 erreichbar.",

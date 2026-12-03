@@ -132,4 +132,4 @@ Impressum/Datenschutz noch Platzhalter enthalten. Der Build listet die offenen P
 - **Bewertungs-Laufband** hält bei Berührung oder Mauszeiger nicht mehr an (38 s bzw. 44 s pro Durchlauf).
 - **Sprache:** Besucher landen immer auf Deutsch. Englisch nur über den DE|EN-Schalter (gilt für den aktuellen Besuch). Englische Seiten sind auf `noindex`, ohne hreflang und nicht in der Sitemap (`EN_INDEXIEREN: false` in `site.config.json`).
 - **Kurzanfrage-Fenster:** nur bei jedem 5. Seitenaufruf, frühestens nach 12 Sekunden und erst nach etwas Scrollen; nach dem Absenden nie wieder. Einstellbar oben im Abschnitt „Kurzanfrage-Fenster“ in `src/assets/js/main.js` (`KURZ_JEDES`, `KURZ_SEKUNDEN`, `KURZ_SCROLL`). Test: Adresse mit `?kurz=1` aufrufen.
-- **Statistik-Test:** `https://clearwebstudio.de/statistik-test/` zeigt auf dem jeweiligen Gerät, ob Umami geladen wird und Daten ankommen.
+- **Statistik-Test:** Die Prüfseite wurde nach erfolgreichem Test entfernt. Zum erneuten Prüfen eine Seite mit `<div data-statistik-test>` anlegen (Auswertung steckt noch in `main.js`).
