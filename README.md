@@ -125,3 +125,11 @@ sind deutlich realistischer als „Webdesign“ allein. Was nach dem Livegang zu
 `GO_LIVE: true` **und** `INDEXIERUNG_ERZWINGEN: true` in `site.config.json` geben die Live-Version für Suchmaschinen frei, auch wenn
 Impressum/Datenschutz noch Platzhalter enthalten. Der Build listet die offenen Punkte trotzdem als Warnung auf. Zurück zum Schutz:
 `INDEXIERUNG_ERZWINGEN` auf `false` setzen und neu bauen.
+
+## Verhalten (Stand 3. Dezember 2026)
+
+- **Animationen** laufen immer, auch wenn im Betriebssystem „Bewegung reduzieren“/„Animationseffekte aus“ eingestellt ist (Entscheidung des Inhabers). Nur das weiche Scrollen bei Sprungmarken richtet sich nach dieser Einstellung.
+- **Bewertungs-Laufband** hält bei Berührung oder Mauszeiger nicht mehr an (38 s bzw. 44 s pro Durchlauf).
+- **Sprache:** Besucher landen immer auf Deutsch. Englisch nur über den DE|EN-Schalter (gilt für den aktuellen Besuch). Englische Seiten sind auf `noindex`, ohne hreflang und nicht in der Sitemap (`EN_INDEXIEREN: false` in `site.config.json`).
+- **Kurzanfrage-Fenster:** nur bei jedem 5. Seitenaufruf, frühestens nach 12 Sekunden und erst nach etwas Scrollen; nach dem Absenden nie wieder. Einstellbar oben im Abschnitt „Kurzanfrage-Fenster“ in `src/assets/js/main.js` (`KURZ_JEDES`, `KURZ_SEKUNDEN`, `KURZ_SCROLL`). Test: Adresse mit `?kurz=1` aufrufen.
+- **Statistik-Test:** `https://clearwebstudio.de/statistik-test/` zeigt auf dem jeweiligen Gerät, ob Umami geladen wird und Daten ankommen.

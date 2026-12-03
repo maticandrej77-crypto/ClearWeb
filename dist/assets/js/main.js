@@ -7,7 +7,7 @@
   var doc = document.documentElement;
   doc.classList.add('js');
   var body = document.body;
-  var weniger = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var weniger = false; // Animationen immer an (auch bei „Bewegung reduzieren“)
   var zaehle = function (name, daten) { try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, daten); } catch (e) {} };
   var feinerZeiger = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var TX = {};
@@ -309,11 +309,7 @@
       if (Math.abs(dx) > 45) oeffne(aktuell + (dx < 0 ? 1 : -1));
       startX = null;
     });
-    // Laufband: bei Berührung anhalten
-    $$('.rband').forEach(function (band) {
-      band.addEventListener('touchstart', function () { band.classList.add('ist-pausiert'); }, { passive: true });
-      band.addEventListener('touchend', function () { setTimeout(function () { band.classList.remove('ist-pausiert'); }, 2500); }, { passive: true });
-    });
+    // Laufband läuft immer weiter (kein Anhalten bei Berührung)
   }
 
   /* ---------- Leistungs-Auswahl (aufklappbar) ---------- */
@@ -453,12 +449,21 @@
     else if (/^mailto:/.test(h)) zaehle('E-Mail-Klick');
   });
 
-  /* ---------- Kurzanfrage-Fenster (beim Verlassen bzw. nach einiger Zeit, höchstens 1× in 7 Tagen) ---------- */
+  /* ---------- Kurzanfrage-Fenster ----------
+     Erscheint nur bei jedem 5. Seitenaufruf, frühestens nach 12 Sekunden und erst,
+     wenn ein Stück der Seite gelesen (gescrollt) wurde. Nach dem Absenden nie wieder. */
+  var KURZ_JEDES = 5, KURZ_SEKUNDEN = 12, KURZ_SCROLL = 0.25;
   var kurz = $('[data-kurzanfrage]');
   if (kurz) {
-    var darf = !/\/(kontakt|impressum|datenschutz|agb|widerruf|contact|legal-notice|privacy)\//.test(location.pathname);
-    try { var zuletztGez = parseInt(localStorage.getItem('cw-kurz-zeit') || '0', 10); if (Date.now() - zuletztGez < 7 * 864e5 || localStorage.getItem('cw-kurz') === 'gesendet') darf = false; } catch (e) {}
-    // Zum Testen: Adresse mit ?kurz=1 öffnen → Fenster erscheint nach 2 Sekunden, unabhängig von der 7-Tage-Sperre
+    var darf = !/\/(kontakt|impressum|datenschutz|agb|widerruf|contact|legal-notice|privacy|statistik-test)\//.test(location.pathname);
+    var aufrufe = 0;
+    try {
+      aufrufe = (parseInt(localStorage.getItem('cw-aufrufe') || '0', 10) || 0) + 1;
+      localStorage.setItem('cw-aufrufe', String(aufrufe));
+      if (localStorage.getItem('cw-kurz') === 'gesendet') darf = false;
+    } catch (e) { aufrufe = 0; }
+    if (aufrufe % KURZ_JEDES !== 0) darf = false;
+    // Zum Testen: Adresse mit ?kurz=1 öffnen → Fenster erscheint nach 2 Sekunden, ohne die Regeln oben
     var testModus = /[?&]kurz=1(&|$)/.test(location.search);
     if (testModus) darf = true;
     var vorher = null, wiederholung = null;
@@ -472,7 +477,6 @@
         return;
       }
       darf = false;
-      try { localStorage.setItem('cw-kurz-zeit', String(Date.now())); } catch (e) {}
       vorher = document.activeElement;
       kurz.hidden = false; body.style.overflow = 'hidden';
       setTimeout(function () { var n = $('input[name="name"]', kurz); if (n) n.focus(); }, 50);
@@ -481,22 +485,42 @@
     $$('[data-kurz-zu]', kurz).forEach(function (b) { b.addEventListener('click', schliesseKurz); });
     kurz.addEventListener('click', function (e) { if (e.target === kurz) schliesseKurz(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !kurz.hidden) schliesseKurz(); });
-    document.addEventListener('mouseout', function (e) { if (!e.relatedTarget && e.clientY <= 0) zeigeKurz(); });
     if (testModus) setTimeout(zeigeKurz, 2000);
-    else if (!feinerZeiger) {
-      // Handy/Tablet: nach 45 Sekunden – oder früher, wenn jemand nach dem Lesen schnell nach oben wischt (typisch vor dem Verlassen)
-      setTimeout(zeigeKurz, 45000);
-      var tiefste = 0, letzteY = window.scrollY, letzteZeit = Date.now();
-      window.addEventListener('scroll', function () {
-        var y = window.scrollY, jetzt = Date.now();
+    else if (darf) {
+      var zeitUm = false, gelesen = false;
+      var pruefeKurz = function () { if (zeitUm && gelesen) zeigeKurz(); };
+      setTimeout(function () { zeitUm = true; pruefeKurz(); }, KURZ_SEKUNDEN * 1000);
+      var beimScrollen = function () {
         var hoehe = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        tiefste = Math.max(tiefste, y / hoehe);
-        var dt = jetzt - letzteZeit;
-        if (dt > 0 && dt < 600 && letzteY - y > window.innerHeight * 0.8 && tiefste > 0.35) zeigeKurz();
-        if (dt >= 150) { letzteY = y; letzteZeit = jetzt; }
-      }, { passive: true });
+        if (window.scrollY / hoehe >= KURZ_SCROLL || window.scrollY > window.innerHeight * 1.2) { gelesen = true; window.removeEventListener('scroll', beimScrollen); pruefeKurz(); }
+      };
+      window.addEventListener('scroll', beimScrollen, { passive: true });
     }
     window.cwKurzanfrage = zeigeKurz;
+  }
+
+  /* ---------- Prüfseite für die Besucherstatistik (/statistik-test/) ---------- */
+  var stTest = $('[data-statistik-test]');
+  if (stTest) {
+    var stZeilen = [];
+    var stZeige = function () { stTest.innerHTML = stZeilen.map(function (z) { return '<li><strong>' + (z[0] ? '✅' : '❌') + '</strong> ' + z[1] + '</li>'; }).join(''); };
+    var stCsp = [];
+    document.addEventListener('securitypolicyviolation', function (e) { stCsp.push(e.violatedDirective + ' → ' + e.blockedURI); });
+    var stSkript = document.querySelector('script[data-website-id]');
+    stZeilen.push([!!stSkript, stSkript ? 'Statistik-Code ist auf der Seite eingebaut.' : 'Statistik-Code fehlt auf der Seite (alte Dateien auf dem Server?).']);
+    stZeige();
+    setTimeout(function () {
+      stZeilen.push([!!(window.umami && window.umami.track), (window.umami && window.umami.track) ? 'Statistik-Skript wurde geladen.' : 'Statistik-Skript wurde NICHT geladen – meist blockiert durch Werbeblocker, privates DNS (z. B. AdGuard) oder die Sicherheitseinstellungen (.htaccess).']);
+      var stLs = false; try { stLs = !!localStorage.getItem('umami.disabled'); } catch (e) {}
+      if (stLs) stZeilen.push([false, 'In diesem Browser ist die Statistik abgeschaltet (umami.disabled).']);
+      stZeige();
+      if (!stSkript) return;
+      var stZiel = (stSkript.getAttribute('data-host-url') || stSkript.src.split('/').slice(0, -1).join('/')).replace(/\/$/, '') + '/api/send';
+      fetch(stZiel, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'event', payload: { website: stSkript.getAttribute('data-website-id'), hostname: location.hostname, url: location.pathname, title: document.title, language: navigator.language, screen: screen.width + 'x' + screen.height, name: 'Statistik-Test' } }) })
+        .then(function (r) { return r.text().then(function (t) { stZeilen.push([r.ok, 'Verbindung zu Umami: Antwort ' + r.status + (t ? ' (' + t.slice(0, 80).replace(/</g, '&lt;') + ')' : '') + (r.ok ? ' – Daten kommen an. In Umami unter „Events“ steht jetzt „Statistik-Test“.' : '')]); }); })
+        .catch(function (e) { stZeilen.push([false, 'Verbindung zu Umami blockiert: ' + String(e && e.message || e).replace(/</g, '&lt;') + ' (Werbeblocker, privates DNS oder Sicherheitseinstellungen).']); })
+        .then(function () { if (stCsp.length) stZeilen.push([false, 'Von den Sicherheitseinstellungen blockiert: ' + stCsp.join(', ').replace(/</g, '&lt;')]); stZeilen.push([true, 'Gerät: ' + navigator.userAgent.replace(/</g, '&lt;')]); stZeige(); });
+    }, 6000);
   }
 
   /* ---------- Hell/Dunkel-Umschalter ---------- */
@@ -605,20 +629,15 @@
     window.addEventListener('pageshow', function () { wechsel.classList.remove('ist-aktiv'); });
   }
 
-  /* ---------- Sprachhinweis (nur wenn eine englische Version existiert; keine automatische Weiterleitung) ---------- */
-  var alt = document.querySelector('.kopf .sprache a[hreflang="en"]');
-  if (alt && /^en\b/i.test(navigator.language || '') && !/^en/i.test(doc.lang)) {
-    var weg = false;
-    try { weg = sessionStorage.getItem('cw-sprache') === 'nein'; } catch (e) {}
-    if (!weg) {
-      var box = document.createElement('div');
-      box.className = 'sprachhinweis';
-      box.setAttribute('role', 'region');
-      box.setAttribute('aria-label', 'Language');
-      box.innerHTML = '<a href="' + alt.getAttribute('href') + '" hreflang="en" lang="en">This page is also available in English</a><button type="button" aria-label="Schließen">×</button>';
-      box.querySelector('button').addEventListener('click', function () { box.remove(); try { sessionStorage.setItem('cw-sprache', 'nein'); } catch (e) {} });
-      body.appendChild(box);
-    }
+  /* ---------- Sprache: Englisch nur nach eigener Wahl ----------
+     Wer von außen (Google, Link, Lesezeichen) auf einer englischen Seite landet, kommt auf die deutsche Seite.
+     Englisch bleibt, wenn man es selbst über den DE|EN-Schalter gewählt hat (gilt für den aktuellen Besuch). */
+  $$('.sprache a[hreflang]').forEach(function (a) {
+    a.addEventListener('click', function () { try { sessionStorage.setItem('cw-sprache-wahl', a.getAttribute('hreflang')); } catch (e) {} });
+  });
+  if (doc.classList.contains('cw-umleitung')) {
+    var deLink = document.querySelector('.kopf .sprache a[hreflang="de"]');
+    if (deLink) location.replace(deLink.href); else doc.classList.remove('cw-umleitung');
   }
 
   /* ---------- Consent-Modul (nur aktiv, wenn CONSENT_AKTIV=true) ---------- */

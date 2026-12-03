@@ -43,7 +43,7 @@ async function funktion(browser) {
     if (r.status() !== 200) { alle200 = false; log.push(`    ${s.url} → ${r.status()}`); continue; }
     const h = await r.text();
     if (!/<meta name="robots" content="noindex, nofollow">/.test(h)) alleNoindex = false;
-    const sollGesperrt = s.index === false || /\/(kontakt\/(danke|fehler)|en\/contact\/(thank-you|error))\/|404/.test(s.url);
+    const sollGesperrt = s.index === false || (cfgT.EN_INDEXIEREN !== true && s.url.startsWith('/en/')) || /\/(kontakt\/(danke|fehler)|en\/contact\/(thank-you|error))\/|404/.test(s.url);
     if (!sollGesperrt && !/<meta name="robots" content="index, follow/.test(h)) alleIndex = false;
     if (!h.includes('href="tel:+4917662524849"') || !h.includes('href="https://wa.me/4917662524849"')) telWa = false;
   }
@@ -66,32 +66,48 @@ async function funktion(browser) {
   // Kurzanfrage-Fenster
   fs.writeFileSync(MAIL, '');
   const kc = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 } });
-  const kp = await kc.newPage();
-  await kp.goto(LIVE + '/preise/', { waitUntil: 'networkidle' });
-  pruefe('Kurzanfrage-Fenster ist anfangs geschlossen', !(await kp.isVisible('[data-kurzanfrage]')));
-  await kp.evaluate(() => document.dispatchEvent(new MouseEvent('mouseout', { clientY: -2, relatedTarget: null, bubbles: true })));
-  await warte(400);
-  pruefe('Kurzanfrage-Fenster öffnet beim Verlassen der Seite', await kp.isVisible('[data-kurzanfrage]'));
+  // Fenster erscheint nur bei jedem 5. Seitenaufruf, nach 12 s und nach etwas Scrollen
+  const kpc = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 } });
+  const kpp = await kpc.newPage();
+  await kpp.goto(LIVE + '/preise/', { waitUntil: 'load' });
+  await kpp.evaluate(() => localStorage.setItem('cw-aufrufe', '3'));
+  await kpp.clock.install();
+  await kpp.goto(LIVE + '/preise/', { waitUntil: 'load' }); // 4. Aufruf
+  await kpp.evaluate(() => window.scrollTo(0, 2500)); await kpp.clock.runFor(20000);
+  pruefe('Kurzanfrage-Fenster erscheint nicht bei jedem Aufruf (4. Aufruf)', !(await kpp.isVisible('[data-kurzanfrage]')));
+  await kpp.goto(LIVE + '/preise/', { waitUntil: 'load' }); // 5. Aufruf
+  await kpp.clock.runFor(6000);
+  pruefe('Kurzanfrage-Fenster ist anfangs geschlossen (5. Aufruf, 6 s)', !(await kpp.isVisible('[data-kurzanfrage]')));
+  await kpp.clock.runFor(7000);
+  pruefe('Kurzanfrage-Fenster wartet auf Scrollen (13 s, nicht gescrollt)', !(await kpp.isVisible('[data-kurzanfrage]')));
+  await kpp.evaluate(() => window.scrollTo(0, 2500)); await kpp.clock.runFor(500);
+  pruefe('Kurzanfrage-Fenster erscheint nach 12 s und Scrollen beim 5. Aufruf', await kpp.isVisible('[data-kurzanfrage]'));
+  const kp = kpp;
   await kp.fill('#p-name', 'Popup Kunde'); await kp.fill('#p-email', 'popup@example.org'); await kp.fill('#p-telefon', '0151 1234567'); await kp.check('#p-datenschutz');
-  await warte(4200);
+  await kp.clock.runFor(4200); await warte(4200); // Zeitsperre: Browser-Uhr und echte Server-Zeit
   await kp.click('[data-kurzanfrage] [data-senden]');
+  await kp.clock.runFor(1000);
   await kp.waitForSelector('[data-kurzanfrage] .formular__status.ist-ok, [data-kurzanfrage] .formular__status.ist-fehler', { timeout: 8000 });
   const mk = mails();
   pruefe('Kurzanfrage wird direkt verschickt (Name, E-Mail, Telefon)', await kp.isVisible('[data-kurzanfrage] .ist-ok') && mk.includes('popup@example.org') && mk.includes('0151 1234567') && mk.includes('Kurzanfrage-Fenster'), mk.slice(0, 200));
-  await kp.goto(LIVE + '/leistungen/', { waitUntil: 'networkidle' });
-  await kp.evaluate(() => document.dispatchEvent(new MouseEvent('mouseout', { clientY: -2, relatedTarget: null, bubbles: true })));
-  pruefe('Kurzanfrage-Fenster erscheint danach nicht erneut', !(await kp.isVisible('[data-kurzanfrage]')));
+  await kp.evaluate(() => localStorage.setItem('cw-aufrufe', '9'));
+  await kp.goto(LIVE + '/leistungen/', { waitUntil: 'load' });
+  await kp.evaluate(() => window.scrollTo(0, 2500)); await kp.clock.runFor(15000);
+  pruefe('Kurzanfrage-Fenster erscheint nach dem Absenden nicht erneut', !(await kp.isVisible('[data-kurzanfrage]')));
+  await kpc.close();
+  const kp2 = await kc.newPage();
+  await kp2.goto(LIVE + '/leistungen/', { waitUntil: 'networkidle' });
   // Hell/Dunkel
-  await kp.click('[data-thema-knopf]');
-  pruefe('Hell/Dunkel-Umschalter wechselt und merkt sich die Wahl', (await kp.getAttribute('html', 'data-theme')) === 'hell' && (await kp.evaluate(() => localStorage.getItem('cw-thema'))) === 'hell');
-  await kp.reload({ waitUntil: 'networkidle' });
-  pruefe('Helle Ansicht bleibt nach Neuladen aktiv', (await kp.getAttribute('html', 'data-theme')) === 'hell');
-  await kp.click('[data-thema-knopf]');
+  await kp2.click('[data-thema-knopf]');
+  pruefe('Hell/Dunkel-Umschalter wechselt und merkt sich die Wahl', (await kp2.getAttribute('html', 'data-theme')) === 'hell' && (await kp2.evaluate(() => localStorage.getItem('cw-thema'))) === 'hell');
+  await kp2.reload({ waitUntil: 'networkidle' });
+  pruefe('Helle Ansicht bleibt nach Neuladen aktiv', (await kp2.getAttribute('html', 'data-theme')) === 'hell');
+  await kp2.click('[data-thema-knopf]');
   // Seitenübergang
-  await kp.click('.kopf a[href="../preise/"]');
-  pruefe('Seitenübergang mit Logo wird angezeigt', await kp.evaluate(() => document.querySelector('.wechsel') && document.querySelector('.wechsel').classList.contains('ist-aktiv')));
-  await kp.waitForURL(/\/preise\/$/);
-  pruefe('Seitenübergang führt zur Zielseite', kp.url().endsWith('/preise/'));
+  await kp2.click('.kopf a[href="../preise/"]');
+  pruefe('Seitenübergang mit Logo wird angezeigt', await kp2.evaluate(() => document.querySelector('.wechsel') && document.querySelector('.wechsel').classList.contains('ist-aktiv')));
+  await kp2.waitForURL(/\/preise\/$/);
+  pruefe('Seitenübergang führt zur Zielseite', kp2.url().endsWith('/preise/'));
   await kc.close();
 
   // Englische Version
@@ -102,7 +118,14 @@ async function funktion(browser) {
   await ep.click('.kopf__innen > .sprache a[hreflang="en"]');
   await ep.waitForURL(/\/en\/pricing\/$/);
   pruefe('Schalter führt von /preise/ zur englischen Preisseite', ep.url().endsWith('/en/pricing/'));
-  pruefe('Englische Seite hat lang="en" und hreflang de/en/x-default', (await ep.getAttribute('html', 'lang')) === 'en' && (await ep.locator('link[rel="alternate"][hreflang]').count()) === 3);
+  pruefe('Englische Seite hat lang="en", ist nicht indexiert und ohne hreflang (Besucher kommen auf Deutsch an)', (await ep.getAttribute('html', 'lang')) === 'en' && (await ep.locator('link[rel="alternate"][hreflang]').count()) === 0 && /noindex/.test(await ep.getAttribute('meta[name="robots"]', 'content')));
+  {
+    const fc = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 } });
+    const fp = await fc.newPage();
+    await fp.goto(LIVE + '/en/pricing/', { waitUntil: 'load' }); await fp.waitForURL(/\/preise\/$/, { timeout: 5000 }).catch(() => {});
+    pruefe('Direkter Aufruf einer englischen Seite (z. B. über einen Link) landet auf der deutschen Seite', new URL(fp.url()).pathname === '/preise/', fp.url());
+    await fc.close();
+  }
   const enSeiten = seiten.filter((x) => x.url.startsWith('/en/'));
   let deutschReste = [];
   for (const x of enSeiten) {
@@ -417,10 +440,16 @@ async function design(browser) {
   const rm = await browser.newContext({ ignoreHTTPSErrors: true, reducedMotion: 'reduce', viewport: { width: 1280, height: 900 } });
   const rp = await rm.newPage();
   await rp.goto(LIVE + '/', { waitUntil: 'load' });
-  const versteckt = await rp.evaluate(() => [...document.querySelectorAll('.reveal')].filter((e) => getComputedStyle(e).opacity !== '1').length);
+  // Entscheidung des Inhabers: Animationen laufen auch bei „Bewegung reduzieren“
   const anim = await rp.evaluate(() => getComputedStyle(document.querySelector('.marquee__spur')).animationName);
-  pruefe('prefers-reduced-motion: alle Inhalte sofort sichtbar', versteckt === 0, String(versteckt));
-  pruefe('prefers-reduced-motion: Laufband steht still', anim === 'none', anim);
+  const t1 = await rp.evaluate(() => getComputedStyle(document.querySelector('.marquee__spur')).transform); await warte(1200);
+  const t2 = await rp.evaluate(() => getComputedStyle(document.querySelector('.marquee__spur')).transform);
+  pruefe('„Bewegung reduzieren“ eingestellt: Laufband läuft trotzdem', anim !== 'none' && t1 !== t2, anim);
+  await rp.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
+  await warte(1200);
+  const versteckt = await rp.evaluate(() => [...document.querySelectorAll('.reveal')].filter((e) => getComputedStyle(e).opacity !== '1').length);
+  pruefe('„Bewegung reduzieren“ eingestellt: alle Inhalte werden beim Scrollen eingeblendet', versteckt === 0, String(versteckt));
+  pruefe('„Bewegung reduzieren“ eingestellt: Sprungmarken springen direkt (kein weiches Scrollen)', (await rp.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)) === 'auto');
   await rm.close();
 
   // Screenshots für die Sichtprüfung

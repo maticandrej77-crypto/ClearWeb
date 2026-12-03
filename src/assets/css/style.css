@@ -303,7 +303,6 @@ mark.ph, .ph-mini { background: rgba(255, 196, 0, .16); color: #FFD54A; border: 
 /* ---------- Marquee ---------- */
 .marquee { position: relative; overflow: hidden; padding: 22px 0; border-block: 1px solid var(--linie-dunkel); background: var(--nacht-950); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .marquee__spur { display: flex; width: max-content; animation: laufband 70s linear infinite; }
-.marquee:hover .marquee__spur { animation-play-state: paused; }
 .marquee__inhalt { display: flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--schrift-titel); font-weight: 600; font-size: clamp(1.05rem, .9rem + .8vw, 1.5rem); color: var(--text-dunkel); white-space: nowrap; }
 .marquee__inhalt i { font-style: normal; color: var(--cyan); font-size: .7em; }
 @keyframes laufband { to { transform: translateX(-50%); } }
@@ -971,11 +970,10 @@ mark.ph, .ph-mini { background: rgba(255, 196, 0, .16); color: #FFD54A; border: 
 /* Bewertungen als Laufband */
 .rband { position: relative; display: grid; gap: 18px; width: 100vw; margin-left: calc(50% - 50vw); padding-block: 6px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .rband__reihe { overflow: hidden; }
-.rband__spur { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 18px; width: max-content; animation: rband-rechts 60s linear infinite; }
-.rband__reihe--links .rband__spur { animation-name: rband-links; animation-duration: 70s; }
+.rband__spur { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 18px; width: max-content; animation: rband-rechts 38s linear infinite; }
+.rband__reihe--links .rband__spur { animation-name: rband-links; animation-duration: 44s; }
 @keyframes rband-rechts { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @keyframes rband-links { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.rband:hover .rband__spur, .rband.ist-pausiert .rband__spur, .rband:focus-within .rband__spur { animation-play-state: paused; }
 .rband__item { flex: none; width: clamp(240px, 70vw, 340px); }
 .rband__link { display: block; max-height: 300px; overflow: hidden; border-radius: 18px; border: 1px solid var(--linie-dunkel); box-shadow: var(--schatten); transition: transform .4s var(--ease), border-color .3s; position: relative; }
 .rband__link::after { content: ""; position: absolute; inset: auto 0 0 0; height: 60px; background: linear-gradient(transparent, rgba(7,11,24,.9)); pointer-events: none; }
@@ -1080,21 +1078,9 @@ html[data-theme="hell"] .maus-licht { display: none; }
 .wechsel.ist-aktiv img { transform: scale(1) rotate(0); }
 .wechsel__ring { position: absolute; width: 140px; height: 140px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--cyan); border-right-color: var(--blau); animation: dreh .8s linear infinite; }
 
-/* ---------- Reduzierte Bewegung ---------- */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
-  .marquee__spur { animation: none !important; flex-wrap: wrap; width: auto; }
-  .marquee__inhalt + .marquee__inhalt { display: none; }
-  .marquee__inhalt { white-space: normal; flex-wrap: wrap; justify-content: center; padding-inline: var(--rand); }
-  .mockup__seite { animation: none !important; }
-  .rband__spur { animation: none !important; } .rband__reihe { overflow-x: auto; } .check-box__strahl { display: none; } .z, .z-block { opacity: 1 !important; transform: none !important; }
-  .mg-login__ok, .mg-buchung__toast, .mg-shop__flug, .mg-flow__punkt, .hero__funken { display: none; }
-  .serp__eintrag--wir { transform: translateY(-192px) !important; } .serp__eintrag:nth-child(2), .serp__eintrag:nth-child(3), .serp__eintrag:nth-child(4) { transform: translateY(64px) !important; } .serp__eintrag--wir em { opacity: 1 !important; }
-  .js .reveal { opacity: 1; transform: none; }
-  .js .text-reveal .wort { transform: none; }
-  @view-transition { navigation: none; }
-}
+/* Animationen laufen bewusst immer, auch bei der Systemeinstellung „Bewegung reduzieren“ (Entscheidung des Inhabers). */
+/* Nur das weiche Scrollen bei Sprungmarken richtet sich weiter nach der Systemeinstellung. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ---------- Druck ---------- */
 @media print {
@@ -1110,3 +1096,6 @@ html[data-theme="hell"] .maus-licht { display: none; }
 /* Sprachschalter im Handy-Menü nicht wie Menüeinträge darstellen */
 .js .hauptnav .sprache a { display: inline-grid; width: auto; min-height: 48px; padding: 0 8px; border-bottom: 0; border-radius: 999px; font-family: var(--schrift-text); font-size: .95rem; font-weight: 700; color: var(--text-dunkel); }
 .js .hauptnav .sprache a::before, .js .hauptnav .sprache a::after { display: none; }
+
+/* Englische Seite: kurz ausblenden, während auf die deutsche Seite umgeleitet wird */
+html.cw-umleitung body { visibility: hidden; }

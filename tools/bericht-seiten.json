@@ -104,10 +104,12 @@
   },
   {
     "url": "/",
-    "titel": "Website ab 299 €, persönlich betreut | Clearwebdesign Studio",
-    "beschreibung": "Websites & KI-Systeme für Unternehmen: ab 299 €, selbst programmiert. Kostenloser Entwurf in 1–2 Tagen, Bezahlung erst, wenn Sie zufrieden sind.",
-    "keyword": "Website ab 299 Euro",
+    "titel": "Webdesign ab 299 €, persönlich betreut | Clearwebdesign Studio",
+    "beschreibung": "Webdesign & KI-Systeme für Unternehmen: Websites ab 299 €, selbst programmiert. Kostenloser Entwurf in 1–2 Tagen, Bezahlung erst, wenn Sie zufrieden sind.",
+    "keyword": "Webdesign ab 299 Euro",
     "neben": [
+      "Website ab 299 Euro",
+      "Clear Web Design",
       "Clearwebdesign Studio",
       "Webdesign Studio",
       "Website ohne Abo",
@@ -290,6 +292,15 @@
     ],
     "index": true,
     "datei": "src/seiten/seo-betreuung-fuer-websites.html"
+  },
+  {
+    "url": "/statistik-test/",
+    "titel": "Statistik-Test | Clearwebdesign Studio",
+    "beschreibung": "Interne Prüfseite für die Besucherstatistik.",
+    "keyword": "",
+    "neben": [],
+    "index": false,
+    "datei": "src/seiten/statistik-test.html"
   },
   {
     "url": "/ueber-uns/",

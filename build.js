@@ -465,7 +465,7 @@ function orgSchema() {
     '@type': 'ProfessionalService',
     '@id': abs('/#organisation'),
     name: cfg.FIRMENNAME,
-    alternateName: cfg.FIRMENNAME_KURZ,
+    alternateName: [cfg.FIRMENNAME_KURZ, 'Clear Web Design Studio', 'Clear Web Design', 'ClearWeb Studio', 'clearwebstudio.de'],
     url: abs('/'),
     logo: { '@type': 'ImageObject', url: abs('/assets/img/icon-512.png'), width: 512, height: 512 },
     image: abs('/assets/img/og-image.jpg'),
@@ -489,7 +489,7 @@ function schemaFuer(s, crumbs, titel, beschreibung) {
   const m = s.meta;
   const url = abs(s.url);
   const graph = [orgSchema(), {
-    '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: cfg.FIRMENNAME, inLanguage: sprache === 'en' ? 'en' : 'de-DE', publisher: { '@id': abs('/#organisation') }
+    '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: cfg.FIRMENNAME, alternateName: [cfg.FIRMENNAME_KURZ, 'Clear Web Design Studio', 'clearwebstudio.de'], inLanguage: sprache === 'en' ? 'en' : 'de-DE', publisher: { '@id': abs('/#organisation') }
   }];
   const typen = [m.seitentyp === 'Article' ? 'WebPage' : (m.seitentyp || 'WebPage')];
   const sichtbareFaq = (m.faq || []).filter((f) => !f.gruppe);
@@ -573,13 +573,15 @@ function seiteRendern(s, modus, assets) {
   const beschreibung = m.beschreibung;
   const crumbHtml = crumbs.length ? `<nav class="brotkrumen" aria-label="${t.breadcrumb_label}"><ol class="wrap">${crumbs.map((c, i) => i === crumbs.length - 1 ? `<li><span aria-current="page">${esc(c.name)}</span></li>` : `<li><a href="${c.url}">${esc(c.name)}</a></li>`).join('')}</ol></nav>` : '';
 
-  const indexierbar = modus.indexierbar && m.index !== false;
+  // Englische Seiten werden nicht indexiert (Besucher sollen immer auf Deutsch ankommen), solange EN_INDEXIEREN nicht true ist
+  const enGesperrt = sprache === 'en' && cfgDe.EN_INDEXIEREN !== true;
+  const indexierbar = modus.indexierbar && m.index !== false && !enGesperrt;
   const robots = indexierbar ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
   const og = ogBildPfad(s);
   const sprachen = cfg.SPRACHEN.filter((x) => x.aktiv);
   const gegen = PAARE[s.url];
   const deUrl = sprache === 'de' ? s.url : gegen, enUrl = sprache === 'en' ? s.url : gegen;
-  const hreflang = (tEn && gegen && sprachen.length > 1) ? `<link rel="alternate" hreflang="de" href="${abs(deUrl)}">\n<link rel="alternate" hreflang="en" href="${abs(enUrl)}">\n<link rel="alternate" hreflang="x-default" href="${abs(deUrl)}">` : '';
+  const hreflang = (tEn && gegen && sprachen.length > 1 && cfgDe.EN_INDEXIEREN === true) ? `<link rel="alternate" hreflang="de" href="${abs(deUrl)}">\n<link rel="alternate" hreflang="en" href="${abs(enUrl)}">\n<link rel="alternate" hreflang="x-default" href="${abs(deUrl)}">` : '';
   const ziel = gegen || (sprache === 'de' ? '/en/' : '/');
   const sprachschalter = tEn ? `<div class="sprache" role="group" aria-label="${sprache === 'en' ? 'Language' : 'Sprache'}">${sprache === 'de' ? `<span class="sprache__aktiv" aria-current="true" lang="de">DE</span><a href="${ziel}" hreflang="en" lang="en" aria-label="English version">EN</a>` : `<a href="${ziel}" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a><span class="sprache__aktiv" aria-current="true" lang="en">EN</span>`}</div>` : '';
 
@@ -768,7 +770,7 @@ function baue() {
       ? `User-agent: *\nAllow: /\nDisallow: /kontakt/danke/\nDisallow: /kontakt/fehler/\n\nSitemap: ${abs('/sitemap.xml')}\n`
       : `# Go-live-Schutz aktiv: Diese Website ist noch nicht zur Indexierung freigegeben.\nUser-agent: *\nDisallow: /\n`);
     if (idx) {
-      const urls = seiten.filter((s) => s.meta.index !== false && !s.url.endsWith('.html'));
+      const urls = seiten.filter((s) => s.meta.index !== false && !s.url.endsWith('.html') && (cfgDe.EN_INDEXIEREN === true || !s.url.startsWith('/en/')));
       fs.writeFileSync(path.join(modus.ordner, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((s) => `  <url><loc>${abs(s.url)}</loc><lastmod>${s.meta.aenderung || HEUTE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
     }
     fs.writeFileSync(path.join(modus.ordner, 'llms.txt'), llmsTxt());
