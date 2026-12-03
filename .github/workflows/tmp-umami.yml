@@ -8,5 +8,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -sL https://cloud.umami.is/script.js | head -c 6000; echo; echo ====
-          for u in distinct-ids tracker-functions tracker-configuration; do echo "#### $u"; curl -sL https://umami.is/docs/$u | sed 's/<[^>]*>/ /g' | tr -s ' \n' | grep -oiE ".{0,400}(identify|distinct|session|auto-track|salt|unique).{0,400}" | head -20; done
+          curl -sL https://cloud.umami.is/script.js | tail -c +6000; echo; echo ====
+          for u in distinct-ids metric-definitions exclude-my-own-visits tracker-configuration sessions; do echo "#### $u"; curl -sL https://docs.umami.is/docs/$u | sed -n '/<main/,/<\/main>/p' | sed 's/<[^>]*>/ /g' | tr -s ' \n' | head -c 5000; echo; done
