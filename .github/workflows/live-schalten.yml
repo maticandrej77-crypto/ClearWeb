@@ -1,0 +1,74 @@
+# Baut die Website und lädt sie per SFTP auf den IONOS-Webspace.
+# Läuft automatisch bei jeder Änderung auf dem Branch "main" – oder per Knopf "Run workflow" unter Actions.
+#
+# Einmalig in GitHub eintragen (Repository → Settings → Secrets and variables → Actions → New repository secret):
+#   SFTP_SERVER    z. B. access-5022040322.webspace-host.com
+#   SFTP_BENUTZER  der SFTP-Benutzername aus IONOS (Hosting → SFTP & SSH)
+#   SFTP_PASSWORT  das SFTP-Passwort
+# Optional als Variable (Variables-Reiter): SFTP_ZIELORDNER (Standard ".", also der Ordner, der nach dem Anmelden geöffnet ist)
+# Die Zugangsdaten stehen nur verschlüsselt in GitHub, nie in den Projektdateien.
+name: Website live schalten
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: live-schalten
+  cancel-in-progress: false
+
+jobs:
+  hochladen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Website bauen
+        run: node build.js
+
+      - name: Prüfungen (SEO, Platzhalter-Schutz)
+        run: |
+          node tools/check-seo.js
+          node tests/golive-test.js
+
+      - name: Zugangsdaten vorhanden?
+        env:
+          SFTP_SERVER: ${{ secrets.SFTP_SERVER }}
+          SFTP_BENUTZER: ${{ secrets.SFTP_BENUTZER }}
+          SFTP_PASSWORT: ${{ secrets.SFTP_PASSWORT }}
+        run: |
+          if [ -z "$SFTP_SERVER" ] || [ -z "$SFTP_BENUTZER" ] || [ -z "$SFTP_PASSWORT" ]; then
+            echo "::error::SFTP_SERVER, SFTP_BENUTZER und SFTP_PASSWORT müssen unter Settings → Secrets and variables → Actions eingetragen sein."
+            exit 1
+          fi
+
+      - name: lftp installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Auf den Webspace hochladen
+        env:
+          SFTP_SERVER: ${{ secrets.SFTP_SERVER }}
+          SFTP_BENUTZER: ${{ secrets.SFTP_BENUTZER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORT }}
+          ZIEL: ${{ vars.SFTP_ZIELORDNER || '.' }}
+        run: |
+          # --delete entfernt auf dem Server Dateien, die es in der neuen Version nicht mehr gibt (z. B. alte Bilder).
+          # Ausgenommen sind Ordner/Dateien, die nicht zur Website gehören.
+          lftp -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            set net:timeout 30;
+            open --env-password -u \"$SFTP_BENUTZER\" sftp://$SFTP_SERVER;
+            mirror --reverse --delete --verbose --parallel=4 \
+              --exclude-glob .well-known/ \
+              --exclude-glob logs/ \
+              --exclude-glob cgi-bin/ \
+              dist/ \"$ZIEL\";
+            bye
+          "
