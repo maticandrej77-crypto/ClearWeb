@@ -59,17 +59,14 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORT }}
           ZIEL: ${{ vars.SFTP_ZIELORDNER || '.' }}
         run: |
+          # Unsichtbare Leerzeichen/Zeilenumbrüche aus den Secrets entfernen (häufig beim Einfügen am Handy).
+          SERVER="$(printf '%s' "$SFTP_SERVER" | tr -d '[:space:]')"
+          SERVER="${SERVER#sftp://}"; SERVER="${SERVER%/}"
+          BENUTZER="$(printf '%s' "$SFTP_BENUTZER" | tr -d '[:space:]')"
+          echo "Server: ${#SERVER} Zeichen, Benutzer: ${#BENUTZER} Zeichen (Werte werden nicht angezeigt)"
+          case "$BENUTZER" in *[!A-Za-z0-9._-]*) echo "::error::SFTP_BENUTZER enthält Sonderzeichen – bitte das Secret neu eintragen (nur z. B. su123456)."; exit 1;; esac
+          # Das Passwort kommt nur über die Umgebungsvariable LFTP_PASSWORD, nie über die Kommandozeile.
+          printf 'set sftp:auto-confirm yes\nset net:max-retries 2\nset net:timeout 30\nopen --env-password -u %s sftp://%s\n' "$BENUTZER" "$SERVER" > "$RUNNER_TEMP/verbindung.lftp"
           # --delete entfernt auf dem Server Dateien, die es in der neuen Version nicht mehr gibt (z. B. alte Bilder).
-          # Ausgenommen sind Ordner/Dateien, die nicht zur Website gehören.
-          lftp -e "
-            set sftp:auto-confirm yes;
-            set net:max-retries 3;
-            set net:timeout 30;
-            open --env-password -u \"$SFTP_BENUTZER\" sftp://$SFTP_SERVER;
-            mirror --reverse --delete --verbose --parallel=4 \
-              --exclude-glob .well-known/ \
-              --exclude-glob logs/ \
-              --exclude-glob cgi-bin/ \
-              dist/ \"$ZIEL\";
-            bye
-          "
+          # Ausgenommen sind Ordner, die nicht zur Website gehören.
+          lftp -e "source $RUNNER_TEMP/verbindung.lftp; mirror --reverse --delete --verbose --parallel=4 --exclude-glob .well-known/ --exclude-glob logs/ --exclude-glob cgi-bin/ dist/ $ZIEL; bye"
