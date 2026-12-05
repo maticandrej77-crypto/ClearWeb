@@ -12,6 +12,7 @@
           <li><a href="{{cfg.WHATSAPP_LINK}}" rel="noopener">{{@icon whatsapp}} WhatsApp</a></li>
           <li><a href="{{cfg.TELEFON_LINK}}">{{@icon phone}} {{cfg.TELEFON_INTERNATIONAL}}</a></li>
           <li><a href="mailto:{{cfg.EMAIL}}">{{@icon mail}} {{cfg.EMAIL}}</a></li>
+          {{#if cfg.GOOGLE_BEWERTEN_LINK}}<li><a href="{{cfg.GOOGLE_BEWERTEN_LINK}}" target="_blank" rel="noopener">{{@icon star}} Review us on Google</a></li>{{/if}}
         </ul>
       </div>
       <nav class="fuss__spalte" id="fussnav" aria-label="{{t.fuss.navigation}}">

@@ -32,4 +32,12 @@
   </div>
 </section>
 
+{{#if cfg.GOOGLE_BEWERTEN_LINK}}<section class="band" aria-labelledby="bw-google">
+  <div class="wrap">
+    <h2 id="bw-google">Sie waren zufrieden? Bewerten Sie uns auf Google</h2>
+    <p class="lead">Ihre Bewertung hilft anderen Selbstständigen und kleinen Unternehmen bei der Entscheidung – und uns dabei, besser gefunden zu werden. Es dauert nur eine Minute.</p>
+    <div class="btn-reihe"><a class="btn btn--primary magnet" href="{{cfg.GOOGLE_BEWERTEN_LINK}}" target="_blank" rel="noopener">{{@icon star}} Jetzt auf Google bewerten</a><a class="btn btn--ghost" href="{{cfg.GOOGLE_PROFIL_LINK}}" target="_blank" rel="noopener">{{@icon external}} Google-Profil ansehen</a></div>
+  </div>
+</section>{{/if}}
+
 {{@baustein cta-abschluss}}
