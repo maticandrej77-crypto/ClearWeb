@@ -573,7 +573,7 @@ function seiteRendern(s, modus, assets) {
   const beschreibung = m.beschreibung;
   const crumbHtml = crumbs.length ? `<nav class="brotkrumen" aria-label="${t.breadcrumb_label}"><ol class="wrap">${crumbs.map((c, i) => i === crumbs.length - 1 ? `<li><span aria-current="page">${esc(c.name)}</span></li>` : `<li><a href="${c.url}">${esc(c.name)}</a></li>`).join('')}</ol></nav>` : '';
 
-  // Englische Seiten werden nicht indexiert (Besucher sollen immer auf Deutsch ankommen), solange EN_INDEXIEREN nicht true ist
+  // Englische Seiten werden nur indexiert (mit hreflang, x-default = Deutsch), wenn EN_INDEXIEREN true ist
   const enGesperrt = sprache === 'en' && cfgDe.EN_INDEXIEREN !== true;
   const indexierbar = modus.indexierbar && m.index !== false && !enGesperrt;
   const robots = indexierbar ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';

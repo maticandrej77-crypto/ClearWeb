@@ -205,7 +205,7 @@
   "INDEXIERUNG_ERZWINGEN": true,
   "IMPRESSUM_BESTAETIGT": false,
   "GEWERBE_STATUS_BESTAETIGT": false,
-  "EN_INDEXIEREN": false,
+  "EN_INDEXIEREN": true,
   "SPRACHEN": [
     {
       "code": "de",

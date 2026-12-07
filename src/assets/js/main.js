@@ -675,7 +675,7 @@
   }
 
   /* ---------- Sprache: Englisch nur nach eigener Wahl ----------
-     Wer von außen (Google, Link, Lesezeichen) auf einer englischen Seite landet, kommt auf die deutsche Seite.
+     Wer von außen (Google, Link, Lesezeichen) mit deutschem Browser auf einer englischen Seite landet, kommt auf die deutsche Seite.
      Englisch bleibt, wenn man es selbst über den DE|EN-Schalter gewählt hat (gilt für den aktuellen Besuch). */
   $$('.sprache a[hreflang]').forEach(function (a) {
     a.addEventListener('click', function () { try { sessionStorage.setItem('cw-sprache-wahl', a.getAttribute('hreflang')); } catch (e) {} });

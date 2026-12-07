@@ -118,13 +118,19 @@ async function funktion(browser) {
   await ep.click('.kopf__innen > .sprache a[hreflang="en"]');
   await ep.waitForURL(/\/en\/pricing\/$/);
   pruefe('Schalter führt von /preise/ zur englischen Preisseite', ep.url().endsWith('/en/pricing/'));
-  pruefe('Englische Seite hat lang="en", ist nicht indexiert und ohne hreflang (Besucher kommen auf Deutsch an)', (await ep.getAttribute('html', 'lang')) === 'en' && (await ep.locator('link[rel="alternate"][hreflang]').count()) === 0 && /noindex/.test(await ep.getAttribute('meta[name="robots"]', 'content')));
+  if (cfgT.EN_INDEXIEREN === true) pruefe('Englische Seite hat lang="en", ist indexierbar und hat hreflang de/en/x-default (x-default = Deutsch)', (await ep.getAttribute('html', 'lang')) === 'en' && (await ep.locator('link[rel="alternate"][hreflang]').count()) === 3 && /\/preise\/$/.test(await ep.getAttribute('link[hreflang="x-default"]', 'href')) && !/noindex/.test(await ep.getAttribute('meta[name="robots"]', 'content')));
+  else pruefe('Englische Seite hat lang="en", ist nicht indexiert und ohne hreflang (Besucher kommen auf Deutsch an)', (await ep.getAttribute('html', 'lang')) === 'en' && (await ep.locator('link[rel="alternate"][hreflang]').count()) === 0 && /noindex/.test(await ep.getAttribute('meta[name="robots"]', 'content')));
   {
-    const fc = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 } });
+    const fc = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 }, locale: 'de-DE' });
     const fp = await fc.newPage();
     await fp.goto(LIVE + '/en/pricing/', { waitUntil: 'load' }); await fp.waitForURL(/\/preise\/$/, { timeout: 5000 }).catch(() => {});
-    pruefe('Direkter Aufruf einer englischen Seite (z. B. über einen Link) landet auf der deutschen Seite', new URL(fp.url()).pathname === '/preise/', fp.url());
+    pruefe('Direkter Aufruf einer englischen Seite mit deutschem Browser landet auf der deutschen Seite', new URL(fp.url()).pathname === '/preise/', fp.url());
     await fc.close();
+    const gc = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 900 }, locale: 'en-US' });
+    const gp = await gc.newPage();
+    await gp.goto(LIVE + '/en/pricing/', { waitUntil: 'load' }); await gp.waitForTimeout(1500);
+    pruefe('Direkter Aufruf einer englischen Seite mit englischem Browser bleibt auf Englisch', new URL(gp.url()).pathname === '/en/pricing/' && await gp.isVisible('h1'), gp.url());
+    await gc.close();
   }
   const enSeiten = seiten.filter((x) => x.url.startsWith('/en/'));
   let deutschReste = [];
