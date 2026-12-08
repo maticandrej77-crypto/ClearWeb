@@ -1102,3 +1102,32 @@ html.cw-umleitung body { visibility: hidden; }
 /* Hinweis „Anrufe pausiert“ (nutzt die Karte der Kurzanfrage) */
 .anruf-hinweis .btn-reihe { margin-top: 4px; }
 .anruf-hinweis .anruf-hinweis__zu { color: var(--tinte); border-color: rgba(10,16,32,.2); background: transparent; }
+
+/* ---------- Google-Bewertungen (hervorgehoben) ---------- */
+.gbw { margin-bottom: clamp(40px, 6vw, 72px); }
+.gbw__kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-bottom: 24px; }
+.gbw__badge { display: inline-flex; align-items: center; gap: 14px; padding: 12px 20px 12px 14px; border-radius: 999px; background: #fff; color: var(--tinte); box-shadow: 0 12px 40px -12px rgba(18, 230, 248, .35), var(--schatten-hell); }
+.gbw__badge .gbw__g { width: 34px; height: 34px; flex: none; }
+.gbw__wert { display: flex; align-items: center; gap: 8px; margin: 0; line-height: 1; }
+.gbw__wert strong { font-family: var(--schrift-titel); font-size: 1.7rem; font-weight: 700; }
+.gbw__label { margin: 4px 0 0; font-size: .82rem; color: var(--tinte-2); font-weight: 600; }
+.gbw__sterne { display: inline-flex; gap: 2px; }
+.gbw__sterne svg { width: 18px; height: 18px; fill: #FBBC04; }
+.gbw__grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .gbw__grid { grid-template-columns: repeat(2, 1fr); } .gbw__karte--gross { grid-column: 1 / -1; } }
+@media (min-width: 1040px) { .gbw__grid { grid-template-columns: repeat(3, 1fr); } .gbw__karte--gross { grid-column: span 2; } }
+.gbw__karte { position: relative; display: flex; flex-direction: column; gap: 16px; margin: 0; padding: clamp(20px, 3vw, 28px); border-radius: var(--radius); background: #fff; color: var(--tinte); box-shadow: var(--schatten-hell), 0 24px 60px -30px rgba(0, 128, 252, .45); border-top: 4px solid #FBBC04; }
+.gbw__karte--gross { background: linear-gradient(160deg, #fff 0%, #F1F8FF 100%); }
+.gbw__oben { display: flex; align-items: center; justify-content: space-between; }
+.gbw__oben .gbw__g { width: 22px; height: 22px; }
+.gbw__karte blockquote { margin: 0; flex: 1; }
+.gbw__karte blockquote p { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--tinte); }
+.gbw__karte--gross blockquote p { font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.55; font-weight: 500; }
+.gbw__karte--gross .gbw__sterne svg { width: 24px; height: 24px; }
+.gbw__karte figcaption { display: flex; align-items: center; gap: 12px; }
+.gbw__karte figcaption strong { display: block; font-size: .95rem; }
+.gbw__karte figcaption small { display: block; font-size: .8rem; color: var(--tinte-2); }
+.gbw__avatar { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--verlauf); color: #fff; font-weight: 700; }
+.gbw + .galerie__hinweis, .gbw .galerie__hinweis { margin-top: 18px; }
+.gbw .galerie__hinweis a { color: var(--cyan); }
+.gbw__zwischen { margin: 0 0 20px; font-size: clamp(1.15rem, 2vw, 1.4rem); color: #fff; }

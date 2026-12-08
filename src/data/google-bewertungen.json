@@ -1,0 +1,39 @@
+{
+  "_hinweis": "Echte Google-Rezensionen von https://g.page/r/CXHIuqikrT0cEBI. Nur wörtlich übernehmen (Kürzungen mit …), nichts umformulieren, keine erfundenen Bewertungen. Durchschnitt in site.config.json (GOOGLE_BEWERTUNG_SCHNITT) nur auf den Wert setzen, der aktuell auf Google steht. Kein Bewertungs-Schema (Google erlaubt keine eigenen Sterne-Snippets für das eigene Unternehmen).",
+  "stand": "2026-12-08",
+  "bewertungen": [
+    {
+      "name": "A. S.",
+      "sterne": 5,
+      "sprache": "de",
+      "gross": true,
+      "text": "Absolute Empfehlung – hervorragende Zusammenarbeit! Von der ersten Kontaktaufnahme bis zur finalen Umsetzung einfach top! Besonders beeindruckt hat mich die unglaublich schnelle und zuverlässige Umsetzung unserer Wünsche. … Die Kommunikation ist unkompliziert, freundlich und professionell. … Das Ergebnis hat unsere Erwartungen mehr als erfüllt. Genau so stellt man sich eine Zusammenarbeit vor!"
+    },
+    {
+      "name": "Gianni",
+      "zusatz": "Website für die Dolomiten · Italien",
+      "sterne": 5,
+      "sprache": "en",
+      "text": "Huge thanks to Andrej for building my website. Incredible eye for design, super responsive, and delivered beyond my expectations. … 10/10 experience!"
+    },
+    {
+      "name": "Karim T.",
+      "zusatz": "Alzoun Dienstleistungen",
+      "sterne": 5,
+      "sprache": "de",
+      "text": "Wir sind rundum zufrieden! Das Clearwebdesign Studio hat für Alzoun Dienstleistungen eine großartige, moderne Webseite erstellt. … Vielen Dank für die tolle Zusammenarbeit – klare 5 Sterne!"
+    },
+    {
+      "name": "Serdar A.",
+      "sterne": 5,
+      "sprache": "de",
+      "text": "Einfach genial und professionell. Hatte immer gute Ideen und preislich sehr fair, sehr hilfsbereit und immer erreichbar. Kann nur weiterempfehlen."
+    },
+    {
+      "name": "Brudax Music",
+      "sterne": 5,
+      "sprache": "de",
+      "text": "Danke für deine schöne Arbeit, sauber und ehrlich. Danke für alles."
+    }
+  ]
+}

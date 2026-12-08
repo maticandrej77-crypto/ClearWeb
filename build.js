@@ -60,6 +60,7 @@ const T = (k, de) => (get(t, k) !== undefined ? get(t, k) : de);
 const branchenDaten = liesJson(path.join(SRC, 'data', 'branchen.json'));
 const bewertungen = liesJson(path.join(SRC, 'data', 'bewertungen.json'));
 const referenzen = liesJson(path.join(SRC, 'data', 'referenzen.json'));
+const googleBewertungen = liesJson(path.join(SRC, 'data', 'google-bewertungen.json'));
 const ICONS = require('./src/vorlagen/icons.js');
 
 const domainOffen = istPlatzhalter(cfg.DOMAIN) || !cfg.DOMAIN;
@@ -182,6 +183,7 @@ const helfer = {
   },
   galerie(a) { return a[0] === 'band' ? renderBand() : renderGalerie(a[0] ? Number(a[0]) : 0); },
   referenzen() { return renderReferenzen(); },
+  googlebewertungen() { return renderGoogleBewertungen(); },
   kontaktformular() { return renderTpl(baustein('kontaktformular'), {}); },
   cfg: (a) => esc(get(cfg, a[0])),
   telefon: () => `<a href="${cfg.TELEFON_LINK}">${esc(cfg.TELEFON_ANZEIGE)}</a>`,
@@ -363,6 +365,26 @@ function renderBand() {
 ${reihen.map((r, n) => `<div class="rband__reihe rband__reihe--${n ? 'links' : 'rechts'}"><ul class="rband__spur">${r.map((b) => karte(b, false)).join('')}${r.map((b) => karte(b, true)).join('')}</ul></div>`).join('\n')}
 </div>
 <p class="galerie__hinweis">${icon('shield')} <span>${T('ui.bewertung_hinweis', 'Mit Zustimmung der Kunden veröffentlicht, persönliche Daten unkenntlich gemacht.')} ${T('ui.antippen', 'Antippen zum Vergrößern.')}</span></p>`;
+}
+
+function renderGoogleBewertungen() {
+  const liste = (googleBewertungen.bewertungen || []).filter((b) => b.aktiv !== false);
+  if (!liste.length) return '';
+  const g = '<svg class="gbw__g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  const stern = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>';
+  const sterne = (n) => `<span class="gbw__sterne" role="img" aria-label="${n} von 5 Sternen">${stern.repeat(n)}</span>`;
+  const schnitt = cfg.GOOGLE_BEWERTUNG_SCHNITT ? esc(cfg.GOOGLE_BEWERTUNG_SCHNITT) : '';
+  const kopf = `<div class="gbw__kopf reveal">
+  <div class="gbw__badge">${g}<div><p class="gbw__wert">${schnitt ? `<strong>${schnitt}</strong>` : ''}${sterne(5)}</p><p class="gbw__label">${schnitt ? 'von 5 Sternen · ' : ''}Bewertungen auf Google</p></div></div>
+  ${cfg.GOOGLE_PROFIL_LINK ? `<a class="btn btn--ghost" href="${cfg.GOOGLE_PROFIL_LINK}" target="_blank" rel="noopener">${icon('external')} Alle Bewertungen auf Google</a>` : ''}
+</div>`;
+  const karten = liste.map((b, i) => `<figure class="gbw__karte${b.gross ? ' gbw__karte--gross' : ''} reveal" style="--i:${i % 3}">
+  <div class="gbw__oben">${sterne(b.sterne || 5)}${g}</div>
+  <blockquote${b.sprache && b.sprache !== 'de' ? ` lang="${esc(b.sprache)}"` : ''}><p>„${esc(b.text)}“</p></blockquote>
+  <figcaption><span class="gbw__avatar" aria-hidden="true">${esc(b.name.trim().charAt(0).toUpperCase())}</span><span><strong>${esc(b.name)}</strong><small>${b.zusatz ? esc(b.zusatz) + ' · ' : ''}Google-Rezension</small></span></figcaption>
+</figure>`).join('');
+  return `<div class="gbw">${kopf}<div class="gbw__grid">${karten}</div>
+<p class="galerie__hinweis">${icon('shield')} <span>Echte Rezensionen von unserem Google-Unternehmensprofil, wörtlich übernommen (teilweise gekürzt).${cfg.GOOGLE_BEWERTEN_LINK ? ` <a href="${cfg.GOOGLE_BEWERTEN_LINK}" target="_blank" rel="noopener">Selbst eine Bewertung schreiben</a>` : ''}</span></p></div>`;
 }
 
 function renderReferenzen() {
