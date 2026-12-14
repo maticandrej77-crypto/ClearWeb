@@ -487,7 +487,7 @@ function orgSchema() {
     '@type': 'ProfessionalService',
     '@id': abs('/#organisation'),
     name: cfg.FIRMENNAME,
-    alternateName: [cfg.FIRMENNAME_KURZ, 'Clear Web Design Studio', 'Clear Web Design', 'ClearWeb Studio', 'clearwebstudio.de'],
+    alternateName: ['ClearWebStudio', 'Clear Web Studio', cfg.FIRMENNAME_KURZ, 'Clear Web Design Studio', 'Clear Web Design', 'ClearWeb Studio', 'clearwebstudio.de'],
     url: abs('/'),
     logo: { '@type': 'ImageObject', url: abs('/assets/img/icon-512.png'), width: 512, height: 512 },
     image: abs('/assets/img/og-image.jpg'),
@@ -511,7 +511,7 @@ function schemaFuer(s, crumbs, titel, beschreibung) {
   const m = s.meta;
   const url = abs(s.url);
   const graph = [orgSchema(), {
-    '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: cfg.FIRMENNAME, alternateName: [cfg.FIRMENNAME_KURZ, 'Clear Web Design Studio', 'clearwebstudio.de'], inLanguage: sprache === 'en' ? 'en' : 'de-DE', publisher: { '@id': abs('/#organisation') }
+    '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: cfg.FIRMENNAME, alternateName: ['ClearWebStudio', 'Clear Web Studio', cfg.FIRMENNAME_KURZ, 'Clear Web Design Studio', 'clearwebstudio.de'], inLanguage: sprache === 'en' ? 'en' : 'de-DE', publisher: { '@id': abs('/#organisation') }
   }];
   const typen = [m.seitentyp === 'Article' ? 'WebPage' : (m.seitentyp || 'WebPage')];
   const sichtbareFaq = (m.faq || []).filter((f) => !f.gruppe);

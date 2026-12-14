@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 const EMPFAENGER   = 'clearwebdesignstudio@gmail.com';
 const ABSENDER     = 'noreply@clearwebstudio.de';
-const GEHEIM       = 'c4c048fd68cef4219d4b2012e8c4829b43eb0bb1366d091c';      // zufälliger Schlüssel nur für das Zeit-Token, kein Passwort
+const GEHEIM       = 'f8ddd1190334d513e9255127c1d91602cdd241bd6604a46e';      // zufälliger Schlüssel nur für das Zeit-Token, kein Passwort
 const MIN_SEKUNDEN = 4;                 // schneller kann ein Mensch das Formular nicht ausfüllen
 const MAX_ALTER    = 7200;              // Token ist 2 Stunden gültig
 const MAX_PRO_SITZUNG = 3;              // höchstens 3 Anfragen …
