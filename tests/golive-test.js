@@ -78,6 +78,7 @@ Object.assign(cfg, {
   HOSTING_DOMAIN_HINWEIS: 'Test.', STAND_RECHTSTEXTE: '01.01.2027'
 });
 cfg.ANSCHRIFT_IMPRESSUM.plz = '15316';
+cfg.ANSCHRIFT_IMPRESSUM.strasse = 'Teststraße 1';
 cfg.KLEINUNTERNEHMER_HINWEIS = '';
 cfg.INKLUSIVLEISTUNGEN.forEach((x) => (x.bestaetigt = true));
 cfg.NICHT_ENTHALTEN.forEach((x) => (x.bestaetigt = true));
@@ -87,6 +88,7 @@ if (fs.existsSync(enPfad)) {
   const en = JSON.parse(fs.readFileSync(enPfad, 'utf8'));
   Object.assign(en.cfg, { FIRMENNAME_OFFIZIELL: 'Testfirma', GEWERBE_ANGABEN: 'Test', STEUERNUMMER_USTID: 'Test' });
   en.cfg.ANSCHRIFT_IMPRESSUM.plz = '15316';
+  en.cfg.ANSCHRIFT_IMPRESSUM.strasse = 'Teststraße 1';
   fs.writeFileSync(enPfad, JSON.stringify(en, null, 2));
   const ep = path.join(d, 'src', 'seiten-en', 'privacy.html');
   fs.writeFileSync(ep, fs.readFileSync(ep, 'utf8').replace(/to be added/g, 'Test Ltd'));

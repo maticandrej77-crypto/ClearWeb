@@ -129,7 +129,7 @@
   "cfg": {
     "UNTERTITEL": "AI Systems",
     "FIRMENNAME_OFFIZIELL": "Clearwebdesign Studio, owner Andrej Matic (legal form: to be added after business registration)",
-    "ANSCHRIFT_IMPRESSUM": { "plz": "(postcode: to be added)", "land": "Serbia" },
+    "ANSCHRIFT_IMPRESSUM": { "strasse": "(street: to be added)", "land": "Germany" },
     "GEWERBE_ANGABEN": "Business registration is in preparation. Register details and the competent authority: to be added after registration.",
     "STEUERNUMMER_USTID": "to be added",
     "STREITBEILEGUNG_TEXT": "We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.",

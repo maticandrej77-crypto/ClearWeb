@@ -17,11 +17,11 @@
   "EMAIL": "clearwebdesignstudio@gmail.com",
   "ABSENDER_EMAIL": "noreply@clearwebstudio.de",
   "ANSCHRIFT_IMPRESSUM": {
-    "strasse": "Goce Deceva 23",
-    "plz": "(PLZ: Angabe folgt)",
-    "ort": "Banja Koviljaca",
-    "land": "Serbien",
-    "land_code": "RS"
+    "strasse": "(Straße: Angabe folgt)",
+    "plz": "86368",
+    "ort": "Gersthofen",
+    "land": "Deutschland",
+    "land_code": "DE"
   },
   "GEWERBE_ANGABEN": "Die Gewerbeanmeldung ist in Vorbereitung. Registerangaben und zuständige Behörde: Angabe folgt nach der Anmeldung.",
   "STEUERNUMMER_USTID": "Angabe folgt",
